@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《鎮妖大唐》免費 AI 圖生影片工作室 (ZeroGPU 版)</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-panel: #121216;
+      --bg-input: #18181f;
+      --border: #27272a;
+      --amber: #f59e0b;
+      --amber-hover: #fbbf24;
+      --crimson: #dc2626;
+      --emerald: #10b981;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--crimson), var(--amber));
+      color: #fff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 6px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .header-actions { display: flex; gap: 10px; }
+    button {
+      cursor: pointer; border: none; border-radius: 8px; font-weight: 600;
+      font-size: 13px; padding: 8px 14px; transition: all 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-outline { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-amber { background: var(--amber); color: #09090b; font-weight: 700; }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-emerald { background: var(--emerald); color: #09090b; font-weight: 700; }
+    .btn-emerald:hover { filter: brightness(1.1); }
+    .main-grid {
+      display: grid; grid-template-columns: 420px 1fr; gap: 20px;
+      padding: 20px 24px; max-width: 1440px; width: 100%; margin: 0 auto; flex: 1;
+    }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card-title {
+      font-size: 14px; font-weight: 700; color: var(--amber);
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-main); border-radius: 8px; padding: 9px 12px; font-size: 13px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 5px 10px; border-radius: 6px; font-size: 12px;
+    }
+    .pill.active, .pill:hover { border-color: var(--amber); color: var(--amber); background: rgba(245,158,11,0.1); }
+    .preview-stage {
+      background: #050507; border: 1px solid var(--border); border-radius: 12px;
+      min-height: 460px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; position: relative; overflow: hidden; padding: 16px;
+    }
+    canvas, video {
+      max-height: 460px; max-width: 100%; border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8); background: #000;
+    }
+    .terminal {
+      background: #050507; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: #34d399; height: 150px; overflow-y: auto; line-height: 1.6;
+    }
+    .terminal .err { color: #f87171; }
+    .terminal .warn { color: #fbbf24; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">ZeroGPU 免費算力架構</span>
+      <h1>《鎮妖大唐》AI 圖生影片工作室</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" id="btnResetFrame">重置預設分鏡圖</button>
+      <button class="btn-outline" id="btnExportVideo">匯出本機預覽 (.webm)</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- 左側控制面板 -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. 分鏡劇本與角色鎖定</span>
+        <span style="font-size:11px; color:var(--text-muted);">第 1 集《子時宵禁》</span>
+      </div>
+
+      <div>
+        <label>快速載入預設分鏡與運鏡提示詞</label>
+        <div class="preset-pills" id="shotPresets">
+          <button type="button" class="pill active" data-shot="1">Shot 01 暴雨血轎</button>
+          <button type="button" class="pill" data-shot="2">Shot 02 銅鏡撕皮</button>
+          <button type="button" class="pill" data-shot="5">Shot 05 沈無咎重瞳</button>
+          <button type="button" class="pill" data-shot="10">Shot 10 蘇九娘鎖喉</button>
+        </div>
+      </div>
+
+      <div>
+        <label>上傳自訂分鏡基準圖（未上傳則自動使用左側分鏡圖）</label>
+        <input type="file" id="imageUpload" accept="image/*" />
+      </div>
+
+      <div>
+        <label>動態運鏡提示詞（Image-to-Video Prompt）</label>
+        <textarea id="promptText" rows="4">Slow 180-degree rotating overhead crane shot descending toward the glowing crimson bridal sedan floating silently above rain-slicked cobblestones, heavy torrential rain falling in slow motion, eerie green mist, James Wan horror atmosphere, 24fps</textarea>
+      </div>
+
+      <div class="card-title" style="margin-top:4px;">
+        <span>2. Hugging Face ZeroGPU 免費算力設定</span>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>選擇開源影片空間 (Space ID)</label>
+          <select id="spaceSelect">
+            <option value="Wan-AI/Wan2.2-I2V-A14B">Wan 2.2 14B (旗艦畫質)</option>
+            <option value="fffiloni/Wan2.2-I2V-Fast">Wan 2.2 Fast (極速出片)</option>
+            <option value="Lightricks/LTX-Video">LTX-Video (電影運鏡)</option>
+            <option value="custom">自訂 Space ID...</option>
+          </select>
+        </div>
+        <div>
+          <label>攝影機運鏡模式（本機引擎）</label>
+          <select id="cameraMove">
+            <option value="orbit">180° 懸疑環繞俯拍</option>
+            <option value="push">緩慢推進特寫 (Push-in)</option>
+            <option value="shake">驚悚手持微震 + 雷光</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="customSpaceBox" style="display:none;">
+        <label>輸入自訂 Hugging Face Space 名稱（格式：帳號/空間名）</label>
+        <input type="text" id="customSpaceInput" placeholder="例如：Wan-AI/Wan2.2-I2V-A14B" />
+      </div>
+
+      <div>
+        <label>Hugging Face Access Token（選填，免費帳號申請可提高每日額度）</label>
+        <input type="password" id="hfToken" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxx" />
+      </div>
+
+      <div class="row-2" style="margin-top:6px;">
+        <button type="button" class="btn-amber" id="btnCallZeroGPU">🚀 呼叫 ZeroGPU 生成 MP4</button>
+        <button type="button" class="btn-emerald" id="btnLocalRender">⚡ 本機即時運鏡預覽</button>
+      </div>
+    </section>
+
+    <!-- 右側預覽與終端監控 -->
+    <section class="card">
+      <div class="card-title">
+        <span>即時分鏡畫布與 AI 影片輸出區</span>
+        <span id="statusBadge" style="font-size:12px; color:#34d399;">● 系統就緒</span>
+      </div>
+
+      <div class="preview-stage">
+        <canvas id="renderCanvas" width="450" height="800"></canvas>
+        <video id="aiVideoPlayer" controls loop style="display:none;"></video>
+      </div>
+
+      <div>
+        <label>即時系統與 API 執行日誌（排查連線與排隊狀態）</label>
+        <div class="terminal" id="logTerminal"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const terminal = document.getElementById("logTerminal");
+    function log(msg, type = "info") {
+      const time = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+      const div = document.createElement("div");
+      if (type === "err") div.className = "err";
+      if (type === "warn") div.className = "warn";
+      div.textContent = `[${time}] ${msg}`;
+      terminal.appendChild(div);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+    window.onerror = (msg) => log(`系統錯誤: ${msg}`, "err");
+
+    const SHOTS = {
+      1: {
+        title: "SHOT 01｜暴雨長安血轎浮空",
+        sub: "「長安宵禁，禁的不是活人，是披著人皮的百鬼。」",
+        color1: "#2b0909", color2: "#090d16", accent: "#ef4444",
+        prompt: "Slow 180-degree rotating overhead crane shot descending toward the glowing crimson bridal sedan floating silently above rain-slicked cobblestones, heavy torrential rain falling in slow motion, eerie green mist, James Wan horror atmosphere, 24fps"
+      },
+      2: {
+        title: "SHOT 02｜銅鏡前新娘撕人皮",
+        sub: "丹蔻纖指按住臉側，整張畫皮緩緩剝離...",
+        color1: "#3b0a14", color2: "#140808", accent: "#f59e0b",
+        prompt: "Extreme close-up macro push-in shot, pale bride's crimson-nailed fingers slowly peeling away the glowing translucent human face skin from her cheek while gazing into the ancient bronze mirror, golden-crimson demonic energy, 24fps"
+      },
+      5: {
+        title: "SHOT 05｜大理寺義莊・陰陽重瞳覺醒",
+        sub: "沈無咎摘下斗笠，左黑右金重瞳看穿畫皮妖氣",
+        color1: "#0f172a", color2: "#1e1b18", accent: "#fbbf24",
+        prompt: "Dramatic medium close-up push-in shot of young coroner Shen Wujiu removing his bamboo hat, revealing his heterochromatic left black and right glowing golden double-pupil eye, eerie green corpse mist swirling in dark mortuary, 24fps"
+      },
+      10: {
+        title: "SHOT 10｜停屍房反轉・蘇九娘鎖喉",
+        sub: "「小仵作，你這雙能看穿畫皮的眼睛……借奴家一用可好？」",
+        color1: "#310b1c", color2: "#09090b", accent: "#f43f5e",
+        prompt: "Suspenseful over-the-shoulder shot, seductive fox demon Su Jiuniang in crimson and pearl-white Tang silk robes wrapping her pale hands around Shen Wujiu's throat from behind, golden eye flare, dramatic chiaroscuro lighting, 24fps"
+      }
+    };
+
+    let currentShot = SHOTS[1];
+    let uploadedImage = null;
+    let animFrameId = null;
+
+    const canvas = document.getElementById("renderCanvas");
+    const ctx = canvas.getContext("2d");
+    const videoPlayer = document.getElementById("aiVideoPlayer");
+
+    const rainDrops = Array.from({ length: 70 }, () => ({
+      x: Math.random() * 450,
+      y: Math.random() * 800,
+      len: 12 + Math.random() * 20,
+      speed: 8 + Math.random() * 10
+    }));
+
+    function drawScene(tick = 0, moveType = "none") {
+      videoPlayer.style.display = "none";
+      canvas.style.display = "block";
+      ctx.save();
+
+      let scale = 1.0;
+      let offsetX = 0;
+      let offsetY = 0;
+      if (moveType === "push") {
+        scale = 1.0 + Math.min(tick * 0.0008, 0.22);
+      } else if (moveType === "orbit") {
+        scale = 1.08;
+        offsetX = Math.sin(tick * 0.02) * 18;
+        offsetY = Math.cos(tick * 0.015) * 10;
+      } else if (moveType === "shake") {
+        scale = 1.05;
+        offsetX = (Math.random() - 0.5) * 6;
+        offsetY = (Math.random() - 0.5) * 6;
+      }
+
+      ctx.translate(canvas.width / 2 + offsetX, canvas.height / 2 + offsetY);
+      ctx.scale(scale, scale);
+      ctx.translate(-canvas.width / 2, -canvas.height / 2);
+
+      if (uploadedImage) {
+        const ratio = Math.max(canvas.width / uploadedImage.width, canvas.height / uploadedImage.height);
+        const w = uploadedImage.width * ratio;
+        const h = uploadedImage.height * ratio;
+        ctx.drawImage(uploadedImage, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, currentShot.color2);
+        grad.addColorStop(0.5, currentShot.color1);
+        grad.addColorStop(1, "#050507");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const pulse = 130 + Math.sin(tick * 0.05) * 20;
+        const rad = ctx.createRadialGradient(225, 360, 10, 225, 360, pulse);
+        rad.addColorStop(0, currentShot.accent + "66");
+        rad.addColorStop(1, "transparent");
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+        ctx.fillStyle = currentShot.accent;
+        ctx.font = "bold 15px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("《鎮妖大唐與畫皮長安》9:16 豎屏分鏡", 225, 340);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(currentShot.title, 225, 380);
+
+        ctx.fillStyle = "#d4d4d8";
+        ctx.font = "13px sans-serif";
+        ctx.fillText(currentShot.sub, 225, 415);
+      }
+
+      if (moveType !== "none") {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+        ctx.lineWidth = 1.2;
+        rainDrops.forEach(d => {
+          d.y += d.speed;
+          d.x -= 1.5;
+          if (d.y > 800) { d.y = -20; d.x = Math.random() * 450; }
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - 3, d.y + d.len);
+          ctx.stroke();
+        });
+      }
+
+      ctx.restore();
+    }
+
+    drawScene(0, "none");
+    log("工作室初始化完成。請上傳分鏡圖或直接測試生成。");
+
+    document.querySelectorAll("#shotPresets .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#shotPresets .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const id = btn.getAttribute("data-shot");
+        currentShot = SHOTS[id];
+        document.getElementById("promptText").value = currentShot.prompt;
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        drawScene(0, "none");
+        log(`已切換至 ${currentShot.title}`);
+      });
+    });
+
+    document.getElementById("imageUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImage = img;
+          drawScene(0, "none");
+          log(`已載入自訂分鏡圖：${file.name} (${img.width}x${img.height})`);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnResetFrame").addEventListener("click", () => {
+      uploadedImage = null;
+      document.getElementById("imageUpload").value = "";
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      drawScene(0, "none");
+      log("已重置為預設分鏡基準圖。");
+    });
+
+    document.getElementById("spaceSelect").addEventListener("change", (e) => {
+      document.getElementById("customSpaceBox").style.display = e.target.value === "custom" ? "block" : "none";
+    });
+
+    document.getElementById("btnLocalRender").addEventListener("click", () => {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      const moveType = document.getElementById("cameraMove").value;
+      let tick = 0;
+      log(`啟動本機 2.5D 運鏡引擎（模式：${moveType}）...`);
+      document.getElementById("statusBadge").textContent = "● 正在渲染本機預覽";
+      function loop() {
+        tick++;
+        drawScene(tick, moveType);
+        animFrameId = requestAnimationFrame(loop);
+      }
+      loop();
+    });
+
+    document.getElementById("btnExportVideo").addEventListener("click", () => {
+      if (!canvas.captureStream) {
+        log("目前瀏覽器不支援 Canvas 錄影匯出。", "err");
+        return;
+      }
+      log("開始錄製 4 秒本機動態分鏡影片 (.webm)...");
+      const moveType = document.getElementById("cameraMove").value;
+      let tick = 0;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      function loop() { tick++; drawScene(tick, moveType); animFrameId = requestAnimationFrame(loop); }
+      loop();
+
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "zhenyao_preview.webm";
+        a.click();
+        log("本機預覽影片已匯出下載 (zhenyao_preview.webm)！");
+      };
+      recorder.start();
+      setTimeout(() => recorder.stop(), 4000);
+    });
+
+    document.getElementById("btnCallZeroGPU").addEventListener("click", async () => {
+      const sel = document.getElementById("spaceSelect").value;
+      const spaceId = sel === "custom" ? document.getElementById("customSpaceInput").value.trim() : sel;
+      const hfToken = document.getElementById("hfToken").value.trim();
+      const prompt = document.getElementById("promptText").value.trim();
+
+      if (!spaceId) {
+        log("請輸入有效的 Hugging Face Space ID！", "err");
+        return;
+      }
+
+      log(`正在動態載入 Gradio Client 並連接節點：${spaceId} ...`, "warn");
+      document.getElementById("statusBadge").textContent = "● 連接 ZeroGPU 中...";
+
+      try {
+        const { Client } = await import("https://cdn.jsdelivr.net/npm/@gradio/client/+esm");
+        const client = await Client.connect(spaceId, hfToken ? { hf_token: hfToken } : {});
+        log("成功連上 Hugging Face ZeroGPU 空間！正在準備基準圖與排隊算圖...");
+
+        const imageBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+
+        const result = await client.predict("/predict", {
+          image: imageBlob,
+          prompt: prompt,
+          negative_prompt: "blurry motion, flickering, watermark, deformed face",
+          steps: 4,
+          seed: Math.floor(Math.random() * 100000)
+        });
+
+        const videoData = result.data[0];
+        const videoUrl = typeof videoData === "string" ? videoData : videoData.url;
+
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        canvas.style.display = "none";
+        videoPlayer.style.display = "block";
+        videoPlayer.src = videoUrl;
+        videoPlayer.play();
+
+        document.getElementById("statusBadge").textContent = "● AI 影片生成完成";
+        log(`🎉 生成成功！可直接右鍵另存 MP4 影片。`);
+      } catch (err) {
+        document.getElementById("statusBadge").textContent = "● 連線受限或排隊滿載";
+        log(`呼叫失敗：${err.message}`, "err");
+        log("提示：若您在預覽視窗測試，請先將此檔存為 index.html 上傳至 GitHub Pages；若在正式網址失敗，代表該公開 Space 目前 ZeroGPU 額度滿載或 API 端點名稱不同。", "warn");
+      }
+    });
+  </script>
+</body>
+</html>
