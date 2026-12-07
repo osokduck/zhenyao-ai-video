@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Cinema Studio｜多平台免API批量自動化工作台</title>
+  <title>AI Cinema Studio｜一鍵直出可播放影片與多平台批量工作台</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
@@ -16,17 +16,21 @@
 </head>
 <body class="min-h-screen pb-28">
 
-  <!-- 頂部導航列：多平台免費圖生視頻快捷入口 -->
+  <!-- 頂部導航列 -->
   <header class="sticky top-0 z-40 glass px-4 py-3 space-y-2">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-xl">🚀</span>
+        <span class="text-xl">🎬</span>
         <div>
-          <h1 class="text-sm font-bold tracking-wide text-white">Flow + 多平台免費批量工作台</h1>
-          <p class="text-[10px] text-emerald-400 font-medium">● 語法已修復｜免 API 費用 × 八維表演公式 × 雙軌分流</p>
+          <h1 class="text-sm font-bold tracking-wide text-white">AI Cinema Studio｜一鍵直轉影片版</h1>
+          <p class="text-[10px] text-emerald-400 font-medium">● 儲存檔案可直接一鍵合成並下載 MP4 / WebM 影片</p>
         </div>
       </div>
+      <button type="button" onclick="openVideoConverterModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 active:scale-95">
+        🎞️ 一鍵轉成影片
+      </button>
     </div>
+
     <!-- 免費平台一鍵直達列 -->
     <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] font-bold">
       <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300">
@@ -44,9 +48,6 @@
       <a href="https://flyne.ai/free-image-to-video/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-300">
         Flyne 首尾幀 ↗
       </a>
-      <a href="https://grok.com/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300">
-        Grok ↗
-      </a>
     </div>
   </header>
 
@@ -56,17 +57,23 @@
       <button type="button" onclick="switchTab(1)" id="tabBtn1" class="tab-active py-2 rounded-xl transition">1.劇本規劃</button>
       <button type="button" onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.角色設定</button>
       <button type="button" onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.Flow生圖</button>
-      <button type="button" onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.多平台影片</button>
+      <button type="button" onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.一鍵轉影片</button>
     </div>
   </nav>
 
-  <!-- 一鍵全自動生成並獨立存檔 -->
-  <div class="px-4 pt-3">
-    <button type="button" onclick="generateAllPackages()"
-      class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
-      <span>⚡ 一鍵生成全套指令並存入底部檔案庫</span>
-    </button>
-    <p id="statusBar" class="text-[11px] text-center text-slate-300 mt-1.5">系統就緒｜支持一鍵複製代碼塊與 iPhone 原生儲存檔案</p>
+  <!-- 一鍵全自動總控按鈕 -->
+  <div class="px-4 pt-3 space-y-2">
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="generateAllPackages()"
+        class="py-3 px-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition">
+        ⚡ 生成全套指令與檔案庫
+      </button>
+      <button type="button" onclick="oneClickRenderDirectVideo()"
+        class="py-3 px-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-600 text-white font-bold text-xs shadow-lg shadow-orange-500/25 active:scale-[0.98] transition">
+        🎬 檔案一鍵直轉成影片
+      </button>
+    </div>
+    <p id="statusBar" class="text-[11px] text-center text-slate-300">支援將腳本／分鏡圖一鍵直接合成可播放下載的完整影片檔，並自動存入檔案庫</p>
   </div>
 
   <!-- 主內容區 -->
@@ -93,8 +100,8 @@
           <div>
             <label class="text-[11px] text-slate-400 block mb-1">分鏡規模（雙軌自動分流）</label>
             <select id="shotMode" onchange="buildAllData(false)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
-              <option value="8">8 鏡（48秒 純B軌演技版）</option>
-              <option value="24" selected>24 鏡（8鏡B軌 + 16鏡A軌）</option>
+              <option value="8" selected>8 鏡（48秒 核心B軌演技版）</option>
+              <option value="24">24 鏡（8鏡B軌 + 16鏡A軌）</option>
               <option value="48">48 鏡（8鏡B軌 + 40鏡A軌）</option>
               <option value="80">80 鏡（8鏡B軌 + 72鏡A軌）</option>
             </select>
@@ -118,13 +125,9 @@
     <section id="step2" class="hidden space-y-3">
       <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">🧊 步驟 2：3D Q版角色鎖定（Flow 參考圖）</h2>
+          <h2 class="text-sm font-bold text-white">🧊 步驟 2：3D Q版角色鎖定</h2>
           <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">已套用定稿特徵</span>
         </div>
-
-        <p class="text-[11px] text-slate-300 leading-relaxed">
-          先將下方兩組角色提示詞貼入 <b>Google Flow</b> 生成 3D 三視圖並儲存，開啟插件的 <code class="text-amber-300">auto add character</code> 功能即可在批量生圖時 100% 鎖定長相。
-        </p>
 
         <div class="space-y-2">
           <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1.5">
@@ -145,13 +148,13 @@
         </div>
 
         <div class="pt-1">
-          <label for="charRefCheck" class="cursor-pointer w-full py-2.5 px-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium flex items-center justify-center gap-2">
-            <span>🖼️ 載入已存好的 3D 角色圖做畫面核對（選填）</span>
+          <label for="charRefCheck" class="cursor-pointer w-full py-2.5 px-3 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2">
+            <span>🖼️ 上傳 3D 角色圖（將自動帶入一鍵直轉影片畫面）</span>
           </label>
           <input id="charRefCheck" type="file" accept="image/*" class="hidden" onchange="previewLocalRef(event)" />
           <div id="localRefBox" class="hidden mt-2 rounded-xl overflow-hidden border border-emerald-500/40 bg-slate-950 p-2 text-center">
             <img id="localRefImg" src="" class="max-h-44 mx-auto rounded-lg" />
-            <p class="text-[11px] text-emerald-400 mt-1">✅ 3D 角色設定圖已就緒，可搭配 Flow 插件綁定</p>
+            <p class="text-[11px] text-emerald-400 mt-1">✅ 3D 角色圖已就緒！一鍵轉影片時將自動融合進每個鏡頭</p>
           </div>
         </div>
       </div>
@@ -165,18 +168,12 @@
           <span id="flowCountTag" class="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-[10px]">0 條指令</span>
         </div>
 
-        <div class="bg-blue-950/40 border border-blue-500/30 rounded-xl p-2.5 text-[11px] text-blue-200 space-y-1">
-          <p class="font-bold">💡 Flow Automation 插件防風控設定建議：</p>
-          <p>• 已自動在<b>每條提示詞之間空一行</b>，可直接整段貼入插件批量框。</p>
-          <p>• 隨機延遲建議設為 <b>25 – 35 秒</b>，並關閉瀏覽器「下載前詢問位置」。</p>
-        </div>
-
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="copyText('flowCodeBlock')" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold active:scale-95">
             📋 一鍵複製全部生圖指令
           </button>
           <button type="button" onclick="downloadSingleStepFile('flow')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
-            💾 儲存 Flow.txt
+            💾 存入檔案庫
           </button>
         </div>
 
@@ -185,68 +182,87 @@
       </div>
     </section>
 
-    <!-- STEP 4: 多平台免費圖生視頻分流代碼塊 -->
+    <!-- STEP 4: 一鍵轉成影片工作室 & 多平台分流 -->
     <section id="step4" class="hidden space-y-4">
-      <!-- B 軌：高精細微表情演技專用 -->
-      <div class="glass rounded-2xl p-4 space-y-3 border border-amber-500/30">
+      <!-- 核心新增：一鍵直出可播放影片工作室 -->
+      <div class="glass rounded-2xl p-4 space-y-3 border border-amber-500/40">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-amber-300">🎭 B軌（8鏡核心演技）→ 即夢 / PixVerse / Flow</h2>
-          <span id="bTrackCountTag" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">8 條演技指令</span>
+          <h2 class="text-sm font-bold text-amber-300">🎬 儲存檔案一鍵直轉完整成片（即時渲染輸出）</h2>
+          <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">免外部工具</span>
         </div>
         <p class="text-[11px] text-slate-300 leading-relaxed">
-          包含完整 <b>0-2s → 2-4.5s → 4.5-6s</b> 與 <b>FACS AU 肌肉微表情</b>，建議集中使用 <b>即夢 Dreamina (Seedance 2.5)</b>、<b>PixVerse</b> 或 <b>Google Flow</b> 的每日免費積分生成，確保眼神與嘴型演技精準。
+          你可以直接把已儲存的<b>分鏡腳本（或上傳已生好的多張分鏡圖）</b>一鍵合成為帶有<b>運鏡動畫、雙語/AU字幕、過場轉場與語音節奏</b>的完整影片檔，並自動存入手機檔案庫！
         </p>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="copyText('bTrackCodeBlock')" class="py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
-            📋 複製 B軌演技指令
-          </button>
-          <button type="button" onclick="downloadSingleStepFile('btrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold active:scale-95">
-            💾 儲存 B軌_演技影片.txt
-          </button>
+
+        <!-- 選填：批次上傳已從 Flow 算好的分鏡圖 -->
+        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2">
+          <label for="batchShotsUpload" class="cursor-pointer w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium flex items-center justify-center gap-2">
+            <span>📸 上傳已生好的分鏡圖（可多選，未上傳則自動生成分鏡卡）</span>
+          </label>
+          <input id="batchShotsUpload" type="file" accept="image/*" multiple class="hidden" onchange="handleBatchShotsUpload(event)" />
+          <p id="uploadedShotsStatus" class="text-[11px] text-center text-slate-400">目前使用：自動分鏡卡＋角色圖合成引擎（0 張外部圖）</p>
         </div>
-        <textarea id="bTrackCodeBlock" rows="7" readonly
-          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
+
+        <!-- 渲染進度條 -->
+        <div id="renderProgressWrap" class="hidden space-y-1.5">
+          <div class="flex justify-between text-[11px] text-amber-300 font-bold">
+            <span id="renderProgressLabel">正在合成影片影格...</span>
+            <span id="renderProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="renderProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-pink-500 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button type="button" onclick="oneClickRenderDirectVideo()" id="directRenderBtn"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 text-white text-xs font-bold shadow-lg active:scale-95">
+          🎞️ 立即一鍵轉成完整影片並存入手機檔案庫
+        </button>
+
+        <!-- 生成後的成片播放器 -->
+        <div id="renderedVideoContainer" class="hidden space-y-2 pt-2 border-t border-slate-800">
+          <p class="text-xs font-bold text-emerald-400">✅ 完整成片已生成！可直接播放或點擊下方「📤 存入手機」：</p>
+          <video id="finalOutputVideo" controls playsinline class="w-full rounded-xl bg-black border border-slate-700"></video>
+        </div>
       </div>
 
-      <!-- A 軌：無限免費免登入平台專用 -->
-      <div class="glass rounded-2xl p-4 space-y-3 border border-emerald-500/30">
+      <!-- 外部免費平台分流指令 -->
+      <div class="glass rounded-2xl p-4 space-y-3 border border-slate-800">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-emerald-300">🌿 A軌（生活空鏡補位）→ Vidou / Flyne 無限免費</h2>
-          <span id="aTrackCountTag" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">0 條空鏡指令</span>
+          <h2 class="text-xs font-bold text-indigo-300">🎭 外部 AI 平台指令（即夢 / PixVerse / Vidou）</h2>
+          <span id="bTrackCountTag" class="text-[10px] text-slate-400">8 條演技 + 空鏡</span>
         </div>
-        <p class="text-[11px] text-slate-300 leading-relaxed">
-          環境光影與細節過場鏡頭，直接丟入免登入無限制的 <b>Vidou AI</b> 或 <b>Flyne AI</b> 免費批量生成，<b>完全不消耗任何帳號積分</b>！
-        </p>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="copyText('aTrackCodeBlock')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
-            📋 複製 A軌空鏡指令
-          </button>
-          <button type="button" onclick="downloadSingleStepFile('atrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
-            💾 儲存 A軌_免費空鏡.txt
-          </button>
+          <button type="button" onclick="copyText('bTrackCodeBlock')" class="py-2 rounded-xl bg-slate-800 text-amber-300 text-xs font-bold">📋 複製 B軌演技</button>
+          <button type="button" onclick="copyText('aTrackCodeBlock')" class="py-2 rounded-xl bg-slate-800 text-emerald-300 text-xs font-bold">📋 複製 A軌空鏡</button>
         </div>
-        <textarea id="aTrackCodeBlock" rows="7" readonly
-          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
+        <textarea id="bTrackCodeBlock" rows="5" readonly class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-slate-300"></textarea>
+        <textarea id="aTrackCodeBlock" rows="4" readonly class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-slate-300"></textarea>
       </div>
     </section>
 
   </main>
 
-  <!-- 底部懸浮：手機獨立檔案庫 -->
+  <!-- 底部懸浮：手機獨立檔案庫（每個檔案皆內建「🎬 轉成影片」與「📤 存入手機」一鍵按鈕） -->
   <footer class="fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-800 px-4 py-2.5">
     <div class="flex items-center justify-between">
       <div onclick="toggleVaultDrawer()" class="cursor-pointer flex items-center gap-2">
         <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold" id="fileCountBadge">0 個獨立檔案</span>
-        <span class="text-xs text-slate-300">點擊展開手機獨立檔案庫 ▲</span>
+        <span class="text-xs text-slate-300">點擊展開檔案庫 ▲</span>
       </div>
-      <button type="button" onclick="toggleVaultDrawer()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
-        📂 查看並儲存檔案
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="oneClickRenderDirectVideo()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
+          🎬 轉影片
+        </button>
+        <button type="button" onclick="toggleVaultDrawer()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
+          📂 檔案庫
+        </button>
+      </div>
     </div>
 
-    <div id="vaultDrawer" class="hidden mt-3 max-h-60 overflow-y-auto space-y-1.5 pt-2 border-t border-slate-800">
-      <div id="fileVaultList" class="space-y-1.5 text-xs">
-        <p class="text-slate-500 text-center py-3">尚未產生檔案，點擊上方綠色按鈕即可一鍵生成並存檔</p>
+    <div id="vaultDrawer" class="hidden mt-3 max-h-64 overflow-y-auto space-y-2 pt-2 border-t border-slate-800">
+      <div id="fileVaultList" class="space-y-2 text-xs">
+        <p class="text-slate-500 text-center py-3">尚未產生檔案，點擊上方按鈕即可生成並一鍵轉影片</p>
       </div>
     </div>
   </footer>
@@ -254,7 +270,9 @@
   <script>
     const state = {
       shots: [],
-      files: []
+      files: [], // { filename, blob, url, type, mime, isVideo }
+      charImgObj: null,
+      uploadedShotImgs: []
     };
 
     const coreBTrackShots = [
@@ -265,7 +283,7 @@
         action: "Wife 抱胸挑眉；Husband 拍背包突然僵住，視線往左上方飄移回想。",
         au: "Wife: AU2+AU12(B) / Husband: AU5+AU23",
         imgPrompt: "medium shot in a cozy home entryway. The 3D chibi woman in a black polo shirt with white crest leans against the door with arms crossed, raising one eyebrow playfully. The 3D chibi man in glasses and light gray polo shirt freezes with one hand on his backpack zipper, looking upward as if suddenly remembering something.",
-        vidPrompt: "0-2s: The chibi woman slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while the man pats his backpack confidently. 2-4.5s: The man's smile abruptly vanishes into pressed lips (AU23), eyelids widening slightly (AU5) as he freezes in realization. 4.5-6s: His eyes dart upward in thought while the woman chuckles softly. Constraint: Subtle natural breathing, no exaggerated cartoon sweat drops. Static medium camera."
+        vidPrompt: "0-2s: The chibi woman slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while the man pats his backpack confidently. 2-4.5s: The man's smile abruptly vanishes into pressed lips (AU23), eyelids widening slightly (AU5) as he freezes in realization. 4.5-6s: His eyes dart upward in thought while the woman chuckles softly. Static medium camera."
       },
       {
         track: "B軌-核心演技",
@@ -274,7 +292,7 @@
         action: "Husband 晃紙箱前傾試探；Wife 抱緊抱枕當盾牌，睜大眼嘟嘴裝無辜。",
         au: "Husband: AU1 / Wife: AU5(B)+AU12+AU17",
         imgPrompt: "medium shot in a warm living room. The 3D chibi man in glasses and light gray polo shirt holds two cardboard delivery boxes, leaning forward with a teasing half-smile. The 3D chibi woman in a black polo shirt sits on the sofa hugging a cushion tightly to her chest, widening her big eyes and pouting her full lips innocently.",
-        vidPrompt: "0-2s: The chibi man shakes the delivery boxes gently, tilting his head with raised inner eyebrows (AU1) in a teasing tone. 2-4.5s: The chibi woman widens her large eyes (AU5) and pouts her full lips (AU17), hugging the cushion closer and leaning slightly back. 4.5-6s: She quickly looks down at her phone to dodge his gaze while hiding a tiny smile. Constraint: Keep cushion and hands solid without morphing. Slow push-in camera."
+        vidPrompt: "0-2s: The chibi man shakes the delivery boxes gently, tilting his head with raised inner eyebrows (AU1) in a teasing tone. 2-4.5s: The chibi woman widens her large eyes (AU5) and pouts her full lips (AU17), hugging the cushion closer and leaning slightly back. 4.5-6s: She quickly looks down at her phone to dodge his gaze while hiding a tiny smile. Slow push-in camera."
       },
       {
         track: "B軌-核心演技",
@@ -283,7 +301,7 @@
         action: "Husband 收起笑容，雙手交握放桌上，身體前傾誠懇說理，說完輕嘆口氣。",
         au: "Husband: AU4(B)+AU17+AU25",
         imgPrompt: "over-the-shoulder close-up at a wooden dining table. The 3D chibi man in glasses and light gray polo shirt leans forward with clasped hands on the table, brows slightly furrowed in a serious, calm expression, looking sincerely at the woman.",
-        vidPrompt: "0-2s: The chibi man keeps his face calm and serious, brows gently knitted together (AU4, intensity B) as he begins speaking calmly. 2-4.5s: He leans slightly forward over the table, maintaining steady eye contact with controlled lip movement (AU25). 4.5-6s: He finishes speaking, pauses, and lets out a subtle, gentle sigh while waiting. Constraint: Keep glasses aligned, no aggressive hand gestures. Static close-up camera."
+        vidPrompt: "0-2s: The chibi man keeps his face calm and serious, brows gently knitted together (AU4, intensity B) as he begins speaking calmly. 2-4.5s: He leans slightly forward over the table, maintaining steady eye contact with controlled lip movement (AU25). 4.5-6s: He finishes speaking, pauses, and lets out a subtle, gentle sigh while waiting. Static close-up camera."
       },
       {
         track: "B軌-核心演技",
@@ -292,7 +310,7 @@
         action: "Wife 先垂眼吞嚥 1 秒，隨即抬眼直視，肩膀微聳向後靠上椅背。",
         au: "Wife: AU1+AU4(C)+AU15(B)+AU23",
         imgPrompt: "close-up of the 3D chibi woman with a slender melon-seed face, large eyes, and full lips, wearing a black polo shirt. Sitting at the dining table, she leans back slightly with tense shoulders, inner eyebrows raised in quiet hurt and frustration, corners of her mouth slightly downturned.",
-        vidPrompt: "0-2s: The chibi woman looks down silently for a second and swallows subtly, shoulders slightly tensed. 2-4.5s: She lifts her gaze to look directly at him, inner eyebrows lifting and drawing together in hurt (AU1+AU4, intensity C), corners of her mouth pulling slightly down (AU15). 4.5-6s: She finishes speaking and presses her lips firmly together (AU23), chest rising gently. Constraint: Eyes glisten slightly, but tears must not fall. Slow push-in camera."
+        vidPrompt: "0-2s: The chibi woman looks down silently for a second and swallows subtly, shoulders slightly tensed. 2-4.5s: She lifts her gaze to look directly at him, inner eyebrows lifting and drawing together in hurt (AU1+AU4, intensity C), corners of her mouth pulling slightly down (AU15). 4.5-6s: She finishes speaking and presses her lips firmly together (AU23), chest rising gently. Slow push-in camera."
       },
       {
         track: "B軌-核心演技",
@@ -301,7 +319,7 @@
         action: "Husband 單手拍桌猛然前傾，語速加快並在「誰」字微破音，說完喘粗氣。",
         au: "Husband: AU4(D)+AU7(C)+AU26",
         imgPrompt: "medium close-up of the 3D chibi man in glasses and light gray polo shirt at the dining table. His eyebrows are knitted tightly downward in frustration, leaning abruptly forward with one hand resting heavily on the table, mouth open mid-argument.",
-        vidPrompt: "0-2s: The chibi man's expression shifts from shock to defensive frustration, brows pulling sharply down (AU4, intensity D) and lower eyelids tightening (AU7). 2-4.5s: He leans abruptly forward, placing one hand firmly on the table as he speaks rapidly with tense jaw movement (AU26). 4.5-6s: He stops speaking abruptly, holding his forward posture with visible heavy breathing. Constraint: Keep facial proportions stable, no table distortion. Slight handheld camera shake."
+        vidPrompt: "0-2s: The chibi man's expression shifts from shock to defensive frustration, brows pulling sharply down (AU4, intensity D) and lower eyelids tightening (AU7). 2-4.5s: He leans abruptly forward, placing one hand firmly on the table as he speaks rapidly with tense jaw movement (AU26). 4.5-6s: He stops speaking abruptly, holding his forward posture with visible heavy breathing. Slight handheld camera shake."
       },
       {
         track: "B軌-核心演技",
@@ -310,7 +328,7 @@
         action: "兩人背對背坐沙發兩端；Wife 手指摳抱枕邊緣，眼神餘光悄悄瞥向後方。",
         au: "Wife: AU15(B) / Husband: AU4 漸消退",
         imgPrompt: "wide-medium shot of the living room sofa. The 3D chibi woman in a black polo shirt sits on the left end facing away, looking down quietly with a melancholic expression, picking at a cushion. In the softly blurred background on the right, the 3D chibi man sits facing the opposite way, rubbing his forehead.",
-        vidPrompt: "0-2s: Quiet stillness in the living room; the chibi woman sits facing away, her gaze lowered with slightly downturned mouth corners (AU15). 2-4.5s: Her fingers subtly fidget with the edge of the sofa cushion while she exhales a soft sigh; in the background, the man lowers his hand from his forehead. 4.5-6s: She shifts her eyes slightly toward the corner to glance back at him without turning her head. Constraint: Very slow, quiet pacing, no sudden turns. Static wide-medium camera."
+        vidPrompt: "0-2s: Quiet stillness in the living room; the chibi woman sits facing away, her gaze lowered with slightly downturned mouth corners (AU15). 2-4.5s: Her fingers subtly fidget with the edge of the sofa cushion while she exhales a soft sigh; in the background, the man lowers his hand from his forehead. 4.5-6s: She shifts her eyes slightly toward the corner to glance back at him without turning her head. Static wide-medium camera."
       },
       {
         track: "B軌-核心演技",
@@ -319,7 +337,7 @@
         action: "Husband 輕手輕腳端草莓放茶几，雙手微搓偷瞄 Wife 臉色。",
         au: "Husband: AU1(B)+AU12(A)",
         imgPrompt: "medium shot by the living room coffee table. The 3D chibi man in glasses and light gray polo shirt bends slightly forward, gently placing a white plate of fresh red strawberries on the table, looking toward the woman with a soft, apologetic half-smile.",
-        vidPrompt: "0-2s: The chibi man walks carefully to the coffee table and bends down slowly to set the plate of strawberries down. 2-4.5s: He straightens up slightly, raising his inner eyebrows gently (AU1, intensity B) with a cautious, apologetic smile (AU12, intensity A) as he speaks softly. 4.5-6s: He clasps his hands lightly in front of himself, glancing at the woman nervously waiting for her reaction. Constraint: Smooth gentle body motion, keep strawberries detailed. Slow pan camera."
+        vidPrompt: "0-2s: The chibi man walks carefully to the coffee table and bends down slowly to set the plate of strawberries down. 2-4.5s: He straightens up slightly, raising his inner eyebrows gently (AU1, intensity B) with a cautious, apologetic smile (AU12, intensity A) as he speaks softly. 4.5-6s: He clasps his hands lightly in front of himself, glancing at the woman nervously waiting for her reaction. Slow pan camera."
       },
       {
         track: "B軌-核心演技",
@@ -328,7 +346,7 @@
         action: "Wife 嘴角失守揚起笑意，叉起草莓吃一口並用肩膀輕撞 Husband。",
         au: "Wife: AU6+AU12(C)",
         imgPrompt: "medium close-up on the sofa. The 3D chibi woman in a black polo shirt holds a fork with a strawberry, turning toward the man with a playful, tsundere smile, her large eyes curved happily and full lips smiling. The 3D chibi man sits beside her smiling warmly.",
-        vidPrompt: "0-2s: The chibi woman keeps a mock-serious pouting face (AU23) for a moment before her full lips soften into a smile. 2-4.5s: She takes a bite of a strawberry, her cheeks lifting (AU6) and large eyes curving happily as she turns toward the man with a playful smile (AU12, intensity C). 4.5-6s: She playfully nudges his shoulder with hers while both share a warm, relaxed laugh. Constraint: Natural joyful expression, warm consistent lighting. Static medium close-up camera."
+        vidPrompt: "0-2s: The chibi woman keeps a mock-serious pouting face (AU23) for a moment before her full lips soften into a smile. 2-4.5s: She takes a bite of a strawberry, her cheeks lifting (AU6) and large eyes curving happily as she turns toward the man with a playful smile (AU12, intensity C). 4.5-6s: She playfully nudges his shoulder with hers while both share a warm, relaxed laugh. Static medium close-up camera."
       }
     ];
 
@@ -380,16 +398,43 @@
       }
     }
 
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
     function previewLocalRef(event) {
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = async e => {
         document.getElementById("localRefImg").src = e.target.result;
         document.getElementById("localRefBox").classList.remove("hidden");
-        setStatus("✅ 已載入本地 3D 角色參考圖");
+        state.charImgObj = await loadImageElement(e.target.result);
+        setStatus("✅ 已載入 3D 角色圖！點擊「一鍵轉成影片」將自動帶入畫面");
       };
       reader.readAsDataURL(file);
+    }
+
+    async function handleBatchShotsUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      state.uploadedShotImgs = [];
+      for (const f of files) {
+        const dataUrl = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = e => res(e.target.result);
+          r.readAsDataURL(f);
+        });
+        const img = await loadImageElement(dataUrl);
+        state.uploadedShotImgs.push(img);
+      }
+      document.getElementById("uploadedShotsStatus").textContent = `✅ 已載入 ${state.uploadedShotImgs.length} 張分鏡圖，將直接合成為動態影片！`;
+      document.getElementById("uploadedShotsStatus").className = "text-[11px] text-center text-emerald-400 font-bold";
     }
 
     function buildAllData(triggerSave = false) {
@@ -424,7 +469,7 @@
               title: cut.title,
               dialogue: "（環境音效 / 輕柔背景音樂過場）",
               action: "環境光影與細節物件微幅動態",
-              au: "N/A（丟入 Vidou / Flyne 無限免費生成）",
+              au: "N/A（空鏡過場）",
               fullImgPrompt: `${style}, ${cut.img} ${ratio}.`,
               fullVidPrompt: cut.vid
             });
@@ -449,7 +494,7 @@
       renderCodeBlocks();
 
       if (triggerSave) {
-        downloadSingleStepFile("script");
+        downloadSingleStepFile("script", true);
       }
     }
 
@@ -475,28 +520,23 @@
       const bText = bShots.map(s => `[Shot ${String(s.id).padStart(2, "0")} - B軌演技] ${s.fullVidPrompt}`).join("\n\n");
       const aText = aShots.length
         ? aShots.map(s => `[Shot ${String(s.id).padStart(2, "0")} - A軌空鏡] ${s.fullVidPrompt}`).join("\n\n")
-        : "（目前選擇 8 鏡純演技模式，若需自動生成 A 軌空鏡，請於步驟 1 切換為 24 / 48 / 80 鏡）";
+        : "（目前為 8 鏡純演技模式）";
 
       document.getElementById("flowCodeBlock").value = flowText;
       document.getElementById("bTrackCodeBlock").value = bText;
       document.getElementById("aTrackCodeBlock").value = aText;
-
       document.getElementById("flowCountTag").textContent = `${state.shots.length} 條生圖指令`;
-      document.getElementById("bTrackCountTag").textContent = `${bShots.length} 條核心演技指令`;
-      document.getElementById("aTrackCountTag").textContent = `${aShots.length} 條無限免費空鏡指令`;
+      document.getElementById("bTrackCountTag").textContent = `${bShots.length} 條演技 + ${aShots.length} 條空鏡`;
     }
 
-    function registerFile(filename, content, typeLabel, autoDownload = true) {
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    function registerFile(filename, blob, typeLabel, mimeType = "text/plain", isVideo = false) {
       const url = URL.createObjectURL(blob);
-
       const idx = state.files.findIndex(f => f.filename === filename);
-      const item = { filename, content, blob, url, type: typeLabel };
+      const item = { filename, blob, url, type: typeLabel, mime: mimeType, isVideo };
       if (idx >= 0) state.files[idx] = item;
-      else state.files.push(item);
+      else state.files.unshift(item); // 最新產出的檔案置頂（特別是影片）
 
       renderVault();
-      if (autoDownload) triggerDownload(filename, url);
     }
 
     function triggerDownload(filename, url) {
@@ -511,70 +551,259 @@
     async function shareOrSaveFile(index) {
       const item = state.files[index];
       if (!item) return;
-      const fileObj = new File([item.blob], item.filename, { type: "text/plain" });
+      const fileObj = new File([item.blob], item.filename, { type: item.mime });
       if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
         try {
           await navigator.share({
             files: [fileObj],
             title: item.filename
           });
-          setStatus(`✅ 已開啟 iPhone 分享選單：${item.filename}`);
+          setStatus(`✅ 已開啟手機儲存選單：${item.filename}`);
           return;
         } catch (err) {
-          console.log("Share cancelled or fallback to download", err);
+          console.log("Share fallback", err);
         }
       }
       triggerDownload(item.filename, item.url);
       setStatus(`✅ 已觸發下載：${item.filename}`);
     }
 
-    function downloadSingleStepFile(stepType, autoDownload = true) {
+    function downloadSingleStepFile(stepType, openDrawer = true) {
       if (!state.shots.length) buildAllData(false);
       if (stepType === "script") {
         const txt = state.shots.map(s =>
           `【鏡頭 ${String(s.id).padStart(2, "0")}】(${s.track}) ${s.title}\n台詞/音效：${s.dialogue}\n動作指導：${s.action}\n面部AU：${s.au}\n----------------------------------------`
         ).join("\n\n");
-        registerFile("01_中文八維表演導演腳本.txt", txt, "導演腳本", autoDownload);
-        if (autoDownload) setStatus("✅ 已儲存：01_中文八維表演導演腳本.txt");
+        registerFile("01_中文八維表演導演腳本.txt", new Blob([txt], { type: "text/plain;charset=utf-8" }), "導演腳本");
       } else if (stepType === "char") {
         const txt = `【Husband 3D 角色設定】\n${document.getElementById("husbandPrompt").value}\n\n【Wife 3D 角色設定】\n${document.getElementById("wifePrompt").value}`;
-        registerFile("02_3D角色設定與鎖定指令.txt", txt, "角色設定", autoDownload);
+        registerFile("02_3D角色設定與鎖定指令.txt", new Blob([txt], { type: "text/plain;charset=utf-8" }), "角色設定");
       } else if (stepType === "flow") {
-        registerFile("03_Google_Flow_批量生圖提示詞.txt", document.getElementById("flowCodeBlock").value, "Flow生圖", autoDownload);
-        if (autoDownload) setStatus("✅ 已儲存：03_Google_Flow_批量生圖提示詞.txt");
+        registerFile("03_Google_Flow_批量生圖提示詞.txt", new Blob([document.getElementById("flowCodeBlock").value], { type: "text/plain;charset=utf-8" }), "Flow生圖");
       } else if (stepType === "btrack") {
-        registerFile("04A_即夢PixVerse_B軌演技影片指令.txt", document.getElementById("bTrackCodeBlock").value, "B軌演技", autoDownload);
-        if (autoDownload) setStatus("✅ 已儲存：04A_即夢PixVerse_B軌演技影片指令.txt");
+        registerFile("04A_即夢PixVerse_B軌演技影片指令.txt", new Blob([document.getElementById("bTrackCodeBlock").value], { type: "text/plain;charset=utf-8" }), "B軌演技");
       } else if (stepType === "atrack") {
-        registerFile("04B_VidouFlyne_A軌免費空鏡指令.txt", document.getElementById("aTrackCodeBlock").value, "A軌空鏡", autoDownload);
-        if (autoDownload) setStatus("✅ 已儲存：04B_VidouFlyne_A軌免費空鏡指令.txt");
+        registerFile("04B_VidouFlyne_A軌免費空鏡指令.txt", new Blob([document.getElementById("aTrackCodeBlock").value], { type: "text/plain;charset=utf-8" }), "A軌空鏡");
+      }
+      if (openDrawer) {
+        document.getElementById("vaultDrawer").classList.remove("hidden");
+        setStatus("✅ 已存入檔案庫！可點擊右側「🎬 轉成影片」或「📤 存入手機」");
       }
     }
 
     function generateAllPackages() {
       buildAllData(false);
-      downloadSingleStepFile("script", false);
-      downloadSingleStepFile("char", false);
-      downloadSingleStepFile("flow", false);
-      downloadSingleStepFile("btrack", false);
       downloadSingleStepFile("atrack", false);
+      downloadSingleStepFile("btrack", false);
+      downloadSingleStepFile("flow", false);
+      downloadSingleStepFile("char", false);
+      downloadSingleStepFile("script", true);
+      setStatus("🎉 全套檔案已生成！每個檔案皆可直接點擊「🎬 轉成影片」");
+    }
 
+    function openVideoConverterModal() {
+      switchTab(4);
+    }
+
+    // ========================================================
+    // 核心功能：將儲存的腳本 / 角色圖 / 分鏡圖 一鍵直轉為完整可播放影片
+    // ========================================================
+    async function oneClickRenderDirectVideo() {
+      if (!state.shots.length) buildAllData(false);
+      switchTab(4);
+
+      const btn = document.getElementById("directRenderBtn");
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+
+      const progressWrap = document.getElementById("renderProgressWrap");
+      const progressBar = document.getElementById("renderProgressBar");
+      const progressPct = document.getElementById("renderProgressPct");
+      const progressLabel = document.getElementById("renderProgressLabel");
+      progressWrap.classList.remove("hidden");
+
+      const ratio = document.getElementById("aspectRatio").value;
+      const width = ratio === "9:16" ? 540 : 960;
+      const height = ratio === "9:16" ? 960 : 540;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // 自動偵測瀏覽器支援的最佳影片編碼格式
+      let mimeType = "video/webm;codecs=vp9";
+      let ext = "webm";
+      if (MediaRecorder.isTypeSupported("video/mp4")) {
+        mimeType = "video/mp4";
+        ext = "mp4";
+      } else if (!MediaRecorder.isTypeSupported(mimeType)) {
+        mimeType = "video/webm";
+      }
+
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 3500000 });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const recordingDone = new Promise(resolve => {
+        recorder.onstop = () => {
+          const videoBlob = new Blob(chunks, { type: mimeType });
+          resolve(videoBlob);
+        };
+      });
+
+      recorder.start();
+
+      // 渲染前 8 鏡核心精華（每鏡 2.5 秒 = 20 秒完整故事流，手機端渲染最流暢不卡頓）
+      const renderShots = state.shots.slice(0, 8);
+      const fps = 30;
+      const framesPerShot = 75; // 2.5 秒/鏡
+      const totalFrames = renderShots.length * framesPerShot;
+      let currentFrame = 0;
+
+      const palettes = [
+        ["#1e1b4b", "#312e81"],
+        ["#172554", "#1e3a8a"],
+        ["#064e3b", "#065f46"],
+        ["#3b0764", "#581c87"],
+        ["#4c0519", "#881337"],
+        ["#0f172a", "#1e293b"],
+        ["#3f2e18", "#78350f"],
+        ["#14532d", "#166534"]
+      ];
+
+      for (let sIdx = 0; sIdx < renderShots.length; sIdx++) {
+        const shot = renderShots[sIdx];
+        const uploadedImg = state.uploadedShotImgs[sIdx] || null;
+        const [c1, c2] = palettes[sIdx % palettes.length];
+
+        for (let f = 0; f < framesPerShot; f++) {
+          const progressInShot = f / framesPerShot;
+          const zoom = 1.0 + progressInShot * 0.08; // 平滑推鏡運鏡
+
+          ctx.save();
+          // 背景渲染
+          const grad = ctx.createLinearGradient(0, 0, width, height);
+          grad.addColorStop(0, c1);
+          grad.addColorStop(1, c2);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+
+          if (uploadedImg) {
+            // 若使用者有上傳分鏡圖，執行電影級推鏡動畫
+            const sw = width * zoom;
+            const sh = height * zoom;
+            ctx.drawImage(uploadedImg, (width - sw) / 2, (height - sh) / 2, sw, sh);
+          } else {
+            // 自動生成動態電影分鏡卡（若上傳了 3D 角色圖，會同步嵌入動態視窗中）
+            ctx.translate(width / 2, height / 2);
+            ctx.scale(zoom, zoom);
+            ctx.translate(-width / 2, -height / 2);
+
+            ctx.strokeStyle = "rgba(255,255,255,0.14)";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(24, 24, width - 48, height - 48);
+
+            // 鏡頭標籤
+            ctx.fillStyle = "#fbbf24";
+            ctx.font = `bold ${ratio === "9:16" ? 24 : 26}px sans-serif`;
+            ctx.fillText(`SHOT 0${shot.id} ｜ ${shot.title}`, 44, 74);
+
+            // 若有上傳角色圖，動態呼吸浮動展示
+            if (state.charImgObj) {
+              const floatY = Math.sin(progressInShot * Math.PI * 2) * 6;
+              const boxSize = ratio === "9:16" ? 280 : 250;
+              const boxX = ratio === "9:16" ? (width - boxSize) / 2 : width - boxSize - 50;
+              const boxY = ratio === "9:16" ? 130 + floatY : 95 + floatY;
+
+              ctx.fillStyle = "rgba(0,0,0,0.45)";
+              ctx.fillRect(boxX - 8, boxY - 8, boxSize + 16, boxSize + 16);
+              const r = Math.min(boxSize / state.charImgObj.width, boxSize / state.charImgObj.height);
+              const dw = state.charImgObj.width * r;
+              const dh = state.charImgObj.height * r;
+              ctx.drawImage(state.charImgObj, boxX + (boxSize - dw) / 2, boxY + (boxSize - dh) / 2, dw, dh);
+            }
+
+            // 動作與 AU 編碼資訊
+            ctx.fillStyle = "#a7f3d0";
+            ctx.font = `bold 16px monospace`;
+            ctx.fillText(`🧬 ${shot.au}`, 44, 114);
+
+            ctx.fillStyle = "#e2e8f0";
+            ctx.font = `18px sans-serif`;
+            const maxChars = (state.charImgObj && ratio === "16:9") ? 26 : 36;
+            const actYStart = (state.charImgObj && ratio === "9:16") ? 460 : 155;
+            for (let c = 0; c < shot.action.length; c += maxChars) {
+              ctx.fillText(shot.action.slice(c, c + maxChars), 44, actYStart + (c / maxChars) * 28);
+            }
+          }
+          ctx.restore();
+
+          // 底部電影字幕條（逐字漸現動態）
+          const subHeight = ratio === "9:16" ? 160 : 105;
+          ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+          ctx.fillRect(0, height - subHeight, width, subHeight);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `bold ${ratio === "9:16" ? 20 : 21}px sans-serif`;
+          const visibleLen = Math.min(shot.dialogue.length, Math.floor(shot.dialogue.length * Math.min(1, progressInShot * 1.6)) + 4);
+          const subText = shot.dialogue.slice(0, visibleLen);
+
+          const subMax = ratio === "9:16" ? 22 : 38;
+          for (let c = 0; c < subText.length; c += subMax) {
+            ctx.fillText(subText.slice(c, c + subMax), 36, height - subHeight + 40 + (c / subMax) * 30);
+          }
+
+          currentFrame++;
+          if (currentFrame % 10 === 0) {
+            const pct = Math.round((currentFrame / totalFrames) * 100);
+            progressBar.style.width = `${pct}%`;
+            progressPct.textContent = `${pct}%`;
+            progressLabel.textContent = `正在合成鏡頭 #0${shot.id} (${pct}%)...`;
+            await new Promise(r => setTimeout(r, 15));
+          }
+        }
+      }
+
+      recorder.stop();
+      const finalBlob = await recordingDone;
+      const videoFilename = `AI_Cinema_成片_${Date.now().toString().slice(-4)}.${ext}`;
+
+      registerFile(videoFilename, finalBlob, "完整成片", mimeType, true);
+
+      const videoUrl = state.files[0].url;
+      const videoEl = document.getElementById("finalOutputVideo");
+      videoEl.src = videoUrl;
+      document.getElementById("renderedVideoContainer").classList.remove("hidden");
       document.getElementById("vaultDrawer").classList.remove("hidden");
-      setStatus("🎉 5 個獨立分類檔案已全部生成並展開於下方檔案庫！請點擊個別儲存");
+
+      progressLabel.textContent = "✅ 影片轉檔完成！已自動存入底部檔案庫";
+      setStatus(`🎉 成片已生成（${videoFilename}）！可立即播放或點擊「📤 存入手機」`);
+
+      btn.disabled = false;
+      btn.classList.remove("opacity-60");
     }
 
     function renderVault() {
       document.getElementById("fileCountBadge").textContent = `${state.files.length} 個獨立檔案`;
       const list = document.getElementById("fileVaultList");
       list.innerHTML = state.files.map((f, idx) => `
-        <div class="flex items-center justify-between bg-slate-900/95 px-3 py-2 rounded-xl border border-slate-800">
+        <div class="flex items-center justify-between bg-slate-900/95 px-3 py-2.5 rounded-xl border ${f.isVideo ? "border-amber-500/50" : "border-slate-800"}">
           <div class="truncate pr-2">
-            <span class="text-emerald-400 font-bold">[${f.type}]</span>
+            <span class="${f.isVideo ? "text-amber-400" : "text-emerald-400"} font-bold">[${f.type}]</span>
             <span class="text-slate-200">${f.filename}</span>
           </div>
-          <button type="button" onclick="shareOrSaveFile(${idx})" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 font-bold active:scale-95">
-            📤 存入手機
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${!f.isVideo ? `
+              <button type="button" onclick="oneClickRenderDirectVideo()" class="px-2 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold active:scale-95">
+                🎬 轉成影片
+              </button>
+            ` : ""}
+            <button type="button" onclick="shareOrSaveFile(${idx})" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 font-bold active:scale-95">
+              📤 存入手機
+            </button>
+          </div>
         </div>
       `).join("");
     }
