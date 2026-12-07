@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Cinema Studio Pro｜八維表演全自動工作台</title>
+  <title>AI Cinema Studio Pro｜3D角色與八維演技全自動引擎</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     body { background-color: #0b0f19; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .glass { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass { background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .tab-active { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4); }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
@@ -22,38 +22,37 @@
       <span class="text-xl">🎬</span>
       <div>
         <h1 class="text-sm font-bold tracking-wide text-white">AI Cinema Studio Pro</h1>
-        <p id="modeBadge" class="text-[10px] text-emerald-400">● 混合雙模式就緒（角色圖鎖定修復版）</p>
+        <p id="modeBadge" class="text-[10px] text-amber-400">● 請先設定 Gemini API Key 啟用真 3D 與 Veo 影片</p>
       </div>
     </div>
     <div class="flex items-center gap-2">
       <button onclick="openPreviewModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-medium active:scale-95">
         🎬 預覽成片
       </button>
-      <button onclick="toggleSettings()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium active:scale-95">
-        ⚙️ API 設定
+      <button onclick="toggleSettings()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold active:scale-95">
+        🔑 填 API Key
       </button>
     </div>
   </header>
 
   <!-- API 設定抽屜 -->
-  <section id="settingsPanel" class="hidden px-4 pt-3">
-    <div class="glass rounded-2xl p-4 space-y-3 border border-indigo-500/30">
+  <section id="settingsPanel" class="px-4 pt-3">
+    <div class="glass rounded-2xl p-4 space-y-3 border border-indigo-500/40">
       <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold text-indigo-300">🔑 Google AI Studio API 設定（僅存於本機）</h2>
-        <button onclick="toggleSettings()" class="text-xs text-slate-400">✕ 關閉</button>
+        <h2 class="text-xs font-bold text-indigo-300">🔑 Google AI Studio API 設定（真 3D 算圖與 Veo 影片引擎）</h2>
+        <button onclick="toggleSettings()" class="text-xs text-slate-400">✕ 收合</button>
       </div>
-      <input id="apiKeyInput" type="password" placeholder="貼上你的 Gemini API Key (AIzaSy...)"
-        class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500" />
+      <input id="apiKeyInput" type="password" placeholder="貼上你的 Google Gemini API Key (AIzaSy...)"
+        class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500" />
       <div class="flex items-center justify-between text-xs">
-        <label class="flex items-center gap-2 text-slate-300">
-          <input id="mockModeToggle" type="checkbox" checked class="accent-indigo-500 w-4 h-4" />
-          <span>免金鑰工作台 / 本地模擬渲染模式</span>
-        </label>
-        <button onclick="saveSettings()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">儲存設定</button>
+        <span class="text-[11px] text-slate-400">金鑰僅存在你手機瀏覽器本機，安全不外流</span>
+        <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold active:scale-95">儲存並啟用</button>
       </div>
-      <p class="text-[11px] text-slate-400 leading-relaxed">
-        關閉「免金鑰模式」並填入 API Key 後，將真實調用 <b>gemini-2.5-flash</b>（八維腳本）與 <b>gemini-2.5-flash-image</b>（強制帶入角色參考圖生成分鏡）。
-      </p>
+      <div class="text-[11px] text-slate-300 bg-slate-900/80 p-2.5 rounded-xl space-y-1">
+        <p>• <b>步驟 2 角色圖</b>：自動套用 <code class="text-amber-300">3D Blind-Box Vinyl Toy Render</code> 3D建模指令</p>
+        <p>• <b>步驟 3 分鏡圖</b>：將上傳角色圖＋動作＋AU表情送入 <code class="text-indigo-300">gemini-2.5-flash-image</code> 重繪演戲</p>
+        <p>• <b>步驟 4 影片檔</b>：將分鏡首幀＋動態時間軸送入 <code class="text-purple-300">veo-2.0-generate-001</code> 生成真實MP4</p>
+      </div>
     </div>
   </section>
 
@@ -61,9 +60,9 @@
   <nav class="px-4 pt-3">
     <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 text-[11px] font-medium">
       <button onclick="switchTab(1)" id="tabBtn1" class="tab-active py-2 rounded-xl transition">1.八維腳本</button>
-      <button onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.角色圖檔</button>
-      <button onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.分鏡畫像</button>
-      <button onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.生成影片</button>
+      <button onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.3D角色</button>
+      <button onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.分鏡演戲</button>
+      <button onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.Veo影片</button>
     </div>
   </nav>
 
@@ -71,9 +70,9 @@
   <div class="px-4 pt-3">
     <button onclick="runFullPipeline()" id="runAllBtn"
       class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
-      <span>⚡ 一鍵全自動執行 1～4 步並獨立存檔</span>
+      <span>⚡ 一鍵全自動執行 1～4 步（真3D分鏡＋Veo動態影片）</span>
     </button>
-    <p id="statusBar" class="text-[11px] text-center text-slate-400 mt-1.5">準備就緒｜請先在步驟 2 上傳相簿角色圖，再執行全自動生成</p>
+    <p id="statusBar" class="text-[11px] text-center text-slate-300 mt-1.5">準備就緒｜請先在上方填入 Google API Key 後開始生成</p>
   </div>
 
   <!-- 主內容區 -->
@@ -98,14 +97,14 @@
           <div>
             <label class="text-[11px] text-slate-400 block mb-1">分鏡數量（每鏡 6 秒）</label>
             <select id="shotCount" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
-              <option value="4">4 鏡（24 秒精華版）</option>
-              <option value="8" selected>8 鏡（48 秒完整起承轉合）</option>
+              <option value="4" selected>4 鏡（24 秒精華版）</option>
+              <option value="8">8 鏡（48 秒完整起承轉合）</option>
             </select>
           </div>
           <div>
-            <label class="text-[11px] text-slate-400 block mb-1">視覺風格鎖定</label>
-            <input id="visualStyle" type="text" value="3D 盲盒公仔渲染質感 (3D chibi blind-box style)"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <label class="text-[11px] text-slate-400 block mb-1">3D 建模渲染規範（已鎖定）</label>
+            <input id="visualStyle" type="text" value="3D blind-box chibi vinyl toy, Pixar C4D Octane render, soft studio lighting"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-emerald-300" />
           </div>
         </div>
         <button onclick="generateScript()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold active:scale-95">
@@ -116,74 +115,83 @@
       <div id="scriptResultList" class="space-y-2.5"></div>
     </section>
 
-    <!-- STEP 2: 角色圖檔建立與手機上傳 -->
+    <!-- STEP 2: 3D 角色圖檔建立與手機上傳 -->
     <section id="step2" class="hidden space-y-3">
       <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">🧑‍🎨 步驟 2：角色圖檔建立與一致性鎖定</h2>
-          <span id="charBindBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">● 等待載入角色圖</span>
+          <h2 class="text-sm font-bold text-white">🧊 步驟 2：3D Q版角色建模與定裝圖</h2>
+          <span id="charBindBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">● 等待建立 3D 角色</span>
         </div>
 
         <textarea id="charDesc" rows="3"
-          class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white leading-relaxed">3D Q版盲盒夫妻三視圖：左側男生短黑髮、黑框眼鏡、淺灰Polo衫配深色胸章；右側女生瓜子臉、大眼睛、豐厚嘴唇、側分深棕長直髮、黑色Polo衫配白色胸章。</textarea>
+          class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white leading-relaxed">3D blind-box chibi vinyl toy character turnaround sheet (front, side, back view) on clean studio gray background: On the left, a cute 3D chibi man with short neat black hair, rectangular black-rimmed glasses, light gray polo shirt with dark chest crest, dark pants. On the right, a cute 3D chibi woman with slender melon-seed face, large expressive eyes, fuller lips, side-swept long straight dark brown hair, black polo shirt with white chest crest, dark blue pants. Smooth 3D clay subsurface scattering, Blender Cycles render.</textarea>
 
         <div class="grid grid-cols-2 gap-2">
           <label for="mobileCharUpload"
             class="cursor-pointer py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 active:scale-95">
-            <span>📤 從手機相簿上傳</span>
+            <span>📤 上傳照片轉 3D / 帶入</span>
           </label>
           <input id="mobileCharUpload" type="file" accept="image/*" class="hidden" onchange="handleCharImageUpload(event)" />
 
           <button onclick="generateCharacterImage()"
             class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold active:scale-95">
-            🎨 AI 生成角色三視圖
+            🧊 AI 生成 3D 三視圖
           </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-[11px] text-slate-300 bg-slate-900/80 px-3 py-2 rounded-xl">
+          <input id="convertUploadTo3D" type="checkbox" checked class="accent-emerald-500 w-4 h-4" />
+          <label for="convertUploadTo3D">上傳真人/平面照片時，自動先用 Gemini 轉繪為「3D Q版盲盒三視圖」再進分鏡</label>
         </div>
 
         <div id="charPreviewCard" class="rounded-xl bg-slate-900/90 border border-slate-700 p-3 space-y-2">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-300 font-medium">當前鎖定角色參考圖</span>
+            <span class="text-slate-300 font-medium">當前鎖定 3D 角色參考圖</span>
             <span id="charStatusTag" class="text-amber-400">尚未載入圖檔</span>
           </div>
           <div id="charImgContainer" class="w-full aspect-video rounded-lg bg-slate-950 flex items-center justify-center overflow-hidden border border-slate-800">
-            <span class="text-xs text-slate-500">請從手機相簿上傳，或點擊 AI 生成角色圖</span>
+            <span class="text-xs text-slate-500">請從手機相簿上傳照片，或點擊 AI 生成 3D 三視圖</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STEP 3: 自動帶入腳本與角色圖生成分鏡畫像 -->
+    <!-- STEP 3: 自動帶入腳本、動作、AU表情與 3D 角色圖生成分鏡 -->
     <section id="step3" class="hidden space-y-3">
       <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">🖼️ 步驟 3：分鏡畫像生成</h2>
-          <span id="refStatusPill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px]">未綁定角色圖</span>
+          <h2 class="text-sm font-bold text-white">🖼️ 步驟 3：3D 分鏡畫像（重繪動作與微表情）</h2>
+          <span id="refStatusPill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px]">未綁定 3D 角色</span>
         </div>
 
-        <!-- 步驟3頂部直接顯示已綁定的角色參考縮圖，讓使用者確認100%帶入 -->
         <div id="step3RefBanner" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30">
           <img id="step3RefThumb" src="" class="w-14 h-14 rounded-lg object-cover border border-emerald-400/50 shrink-0" />
           <div class="text-[11px] space-y-0.5">
-            <p class="text-emerald-300 font-bold">✅ 已成功鎖定你的角色參考圖！</p>
-            <p class="text-slate-300">生成每一張分鏡畫像時，都會自動帶入左側這張角色圖維持人物外觀一致。</p>
+            <p class="text-emerald-300 font-bold">✅ 已鎖定 3D 角色外觀！</p>
+            <p class="text-slate-300">AI 將根據每鏡的「肢體動作＋FACS AU 表情」讓角色重新擺姿勢與演戲。</p>
           </div>
         </div>
 
         <button onclick="generateAllStoryboards()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold active:scale-95">
-          🖼️ 批量生成所有分鏡畫像並自動下載 (.png)
+          🖼️ 批量生成 3D 演技分鏡圖並自動下載 (.png)
         </button>
       </div>
       <div id="storyboardGrid" class="grid grid-cols-1 gap-3"></div>
     </section>
 
-    <!-- STEP 4: 自動帶入腳本、角色圖與分鏡圖生成影片 -->
+    <!-- STEP 4: Google Veo 2 真實圖生視頻（注入動作與表情時間軸） -->
     <section id="step4" class="hidden space-y-3">
       <div class="glass rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-bold text-white">🎥 步驟 4：八維微表情動態影片生成</h2>
-        <p class="text-[11px] text-slate-400">自動結合帶入角色後的分鏡首幀圖 ＋ FACS AU 面部肌肉編碼動態指令，逐鏡渲染影片並獨立儲存至手機檔案。</p>
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🎥 步驟 4：Google Veo 2 動態演技影片生成</h2>
+          <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px]">Veo 2.0 引擎</span>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          將步驟 3 的 <b>3D 分鏡首幀圖</b> ＋ <b>八維動態時間軸（眼神轉移、嘴部說話、眉毛AU變化、身體動作）</b>送入 Google Veo 2，生成真實會動、會演戲的 MP4 影片並自動存入手機。
+        </p>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="generateAllVideos()" class="py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold active:scale-95">
-            🎬 批量生成所有影片 (.mp4)
+            🎬 呼叫 Veo 批量生成影片
           </button>
           <button onclick="openPreviewModal()" class="py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
             ▶️ 開啟全片連播預覽
@@ -200,7 +208,7 @@
     <div class="flex items-center justify-between">
       <div onclick="toggleVaultDrawer()" class="cursor-pointer flex items-center gap-2">
         <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold" id="fileCountBadge">0 個獨立檔案</span>
-        <span class="text-xs text-slate-300">點擊展開手機防攔截檔案庫 ▲</span>
+        <span class="text-xs text-slate-300">點擊展開手機獨立檔案庫 ▲</span>
       </div>
       <button onclick="downloadAllSequential()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
         ⬇️ 依序全存手機
@@ -219,15 +227,16 @@
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="text-amber-400 font-bold text-sm">🎬 成片連播預覽模式</span>
-        <span id="previewShotIndicator" class="text-xs text-slate-400">1 / 8</span>
+        <span id="previewShotIndicator" class="text-xs text-slate-400">1 / 4</span>
       </div>
       <button onclick="closePreviewModal()" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs">✕ 關閉</button>
     </div>
 
     <div class="my-auto flex flex-col items-center justify-center space-y-3">
       <div id="previewStage" class="relative w-full max-w-md aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl flex items-center justify-center">
-        <img id="previewImage" src="" alt="分鏡預覽" class="w-full h-full object-cover transition-transform duration-[4000ms] scale-105" />
-        <div id="subtitleOverlay" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3 text-center space-y-1">
+        <video id="previewVideo" src="" playsinline muted class="hidden w-full h-full object-cover"></video>
+        <img id="previewImage" src="" alt="分鏡預覽" class="w-full h-full object-cover transition-transform duration-[4000ms]" />
+        <div id="subtitleOverlay" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/65 to-transparent p-3 text-center space-y-1">
           <p id="previewDialogue" class="text-sm font-bold text-white drop-shadow"></p>
           <p id="previewDirectorNote" class="text-[11px] text-amber-300"></p>
         </div>
@@ -252,13 +261,12 @@
   <script>
     const state = {
       apiKey: localStorage.getItem('gemini_api_key') || '',
-      mockMode: localStorage.getItem('gemini_mock_mode') !== 'false',
       charImageBase64: null,
       charDataUrl: null,
       charMimeType: 'image/png',
       scripts: [],
-      storyboards: [],
-      videos: [],
+      storyboards: [], // { shotId, url, base64, mimeType }
+      videos: [],      // { shotId, url }
       files: [],
       previewIdx: 0,
       isPlaying: false,
@@ -268,21 +276,64 @@
     };
 
     const defaultShots = [
-      { id: 1, title: '拌嘴起手式：玄關出門前', time: '00:00-00:06', dialogue: 'Wife：「你確定環保袋有放包包？」 Husband：「拜託，我是那種會忘記的人嗎——呃，等一下。」', action: 'Wife 抱胸挑眉；Husband 拍背包突然僵住，視線往左上方飄移回想。', au: 'Wife: AU2+AU12(B) / Husband: AU5+AU23', camera: '中景固定鏡頭，暖晨光', prompt: '3D chibi blind-box style, medium shot in cozy entryway, chibi woman in black polo shirt crossing arms raising one eyebrow playfully, chibi man in glasses and gray polo shirt freezing with hand on backpack zipper looking up, warm morning sunlight' },
-      { id: 2, title: '玩笑試探：沙發快遞攻防', time: '00:06-00:12', dialogue: 'Husband：「這兩個箱子……該不會又是買一送一吧？」 Wife：「這是幫家裡省錢，你不懂啦！」', action: 'Husband 晃紙箱前傾試探；Wife 抱緊抱枕當盾牌，睜大眼嘟嘴裝無辜。', au: 'Husband: AU1 / Wife: AU5(B)+AU12+AU17', camera: '緩慢推進中景', prompt: '3D chibi blind-box style, warm living room, chibi man in glasses holding two delivery boxes leaning forward teasingly, chibi woman in black polo shirt on sofa hugging cushion widening big eyes and pouting full lips' },
-      { id: 3, title: '觀念溝通（起）：餐桌記帳分歧', time: '00:12-00:18', dialogue: 'Husband：「我不是不讓你買，只是這個月固定支出真的超標了。」', action: 'Husband 收起笑容，雙手交握放桌上，身體前傾誠懇說理，說完輕嘆口氣。', au: 'Husband: AU4(B)+AU17+AU25', camera: '過肩特寫鏡頭', prompt: '3D chibi blind-box style, wooden dining table close-up, chibi man in glasses and gray polo shirt with clasped hands on table, brows slightly furrowed in calm serious expression, warm evening lamp light' },
-      { id: 4, title: '觀念溝通（承）：情緒價值反擊', time: '00:18-00:24', dialogue: 'Wife：「你每次只看數字！我買的這些哪一樣不是為了這個家？」', action: 'Wife 先垂眼吞嚥 1 秒，隨即抬眼直視，肩膀微聳向後靠上椅背。', au: 'Wife: AU1+AU4(C)+AU15(B)+AU23', camera: '慢推臉部特寫', prompt: '3D chibi blind-box style, close-up of chibi woman with slender melon-seed face, large eyes, full lips, black polo shirt, inner eyebrows raised in quiet hurt and frustration, corners of mouth slightly downturned' },
-      { id: 5, title: '吵架升溫（轉）：防禦機制爆發', time: '00:24-00:30', dialogue: 'Husband：「我省吃儉用是為了誰？上個月你說要換家電我也沒說半句話啊！」', action: 'Husband 單手拍桌猛然前傾，語速加快並在「誰」字微破音，說完喘粗氣。', au: 'Husband: AU4(D)+AU7(C)+AU26', camera: '微手持晃動中特寫', prompt: '3D chibi blind-box style, medium close-up of chibi man in glasses at dining table, eyebrows knitted sharply downward in frustration, leaning forward with one hand heavily on table, mouth open mid-argument' },
-      { id: 6, title: '吵架冷戰：背對背沉默低氣壓', time: '00:30-00:36', dialogue: '（無台詞｜時鐘滴答聲與極輕鼻息嘆氣）', action: '兩人背對背坐沙發兩端；Wife 手指摳抱枕邊緣，眼神餘光悄悄瞥向後方。', au: 'Wife: AU15(B) / Husband: AU4 漸消退', camera: '靜態廣角中景', prompt: '3D chibi blind-box style, wide medium shot of sofa, chibi woman in black polo shirt sitting facing away looking down melancholically, chibi man blurred in background rubbing forehead, quiet evening mood' },
-      { id: 7, title: '破冰和解：一盤草莓的無聲台階', time: '00:36-00:42', dialogue: 'Husband：「……剛才語氣太衝了，吃點水果，你最愛的草莓。」', action: 'Husband 輕手輕腳端草莓放茶几，雙手微搓偷瞄 Wife 臉色。', au: 'Husband: AU1(B)+AU12(A)', camera: '緩慢橫移中景', prompt: '3D chibi blind-box style, living room coffee table, chibi man in glasses and gray polo shirt bending down gently placing a white plate of fresh red strawberries, soft apologetic half-smile' },
-      { id: 8, title: '甜蜜收尾：嘴硬心軟的拌嘴和解', time: '00:42-00:48', dialogue: 'Wife：「哼，看在草莓的份上原諒你……下不為例喔！」', action: 'Wife 嘴角失守揚起笑意，叉起草莓吃一口並用肩膀輕撞 Husband。', au: 'Wife: AU6+AU12(C)', camera: '暖光雙人中特寫', prompt: '3D chibi blind-box style, medium close-up on sofa, chibi woman in black polo shirt holding fork with strawberry turning toward chibi man with playful happy smile, both laughing warmly in golden light' }
+      {
+        id: 1,
+        title: '拌嘴起手式：玄關出門前',
+        time: '00:00-00:06',
+        dialogue: 'Wife：「你確定環保袋有放包包？」 Husband：「拜託，我是那種會忘記的人嗎——呃，等一下。」',
+        action: 'Wife 雙手抱胸靠門邊挑眉；Husband 拍背包突然僵住，手停在拉鍊上，視線往左上方飄移回想。',
+        au: 'Wife: AU2(eyebrow raise)+AU12(smirk) / Husband: AU5(wide eyes)+AU23(pressed lips)',
+        camera: 'Medium shot in warm sunlit home entryway',
+        motionPrompt: '0-2s: The 3D chibi woman crosses her arms and slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while speaking, as the 3D chibi man pats his backpack confidently. 2-4.5s: The man suddenly freezes, his smile drops into tightly pressed lips (AU23) and eyelids widen (AU5) in realization. 4.5-6s: His eyes dart upward in thought while his hand stays frozen on the zipper. Smooth 3D Pixar-style character animation, natural blinking and breathing.'
+      },
+      {
+        id: 2,
+        title: '玩笑試探：沙發快遞攻防',
+        time: '00:06-00:12',
+        dialogue: 'Husband：「這兩個箱子……該不會又是買一送一吧？」 Wife：「這是幫家裡省錢，你不懂啦！」',
+        action: 'Husband 提著兩個紙箱身體前傾試探；Wife 坐在沙發上抱緊抱枕當盾牌，睜大眼睛嘟起厚嘴唇裝無辜。',
+        au: 'Husband: AU1(inner brow raise) / Wife: AU5(big eyes)+AU17(pouting full lips)',
+        camera: 'Medium shot in cozy warm living room with sofa',
+        motionPrompt: '0-2s: The 3D chibi man holds two cardboard boxes and leans forward teasingly with raised inner eyebrows (AU1) while talking. 2-4.5s: The 3D chibi woman hugs a sofa cushion tightly to her chest, widening her big expressive eyes (AU5) and pouting her full lips (AU17) playfully as she replies. 4.5-6s: She glances sideways hiding a tiny smile. Fluid 3D character animation, soft indoor lighting.'
+      },
+      {
+        id: 3,
+        title: '觀念溝通（起）：餐桌記帳分歧',
+        time: '00:12-00:18',
+        dialogue: 'Husband：「我不是不讓你買，只是這個月固定支出真的超標了。」',
+        action: 'Husband 收起笑容，雙手交握放在餐桌上，身體前傾誠懇說理，說完輕嘆一口氣。',
+        au: 'Husband: AU4(brow furrow B)+AU17+AU25(controlled speech)',
+        camera: 'Over-the-shoulder close-up at wooden dining table',
+        motionPrompt: '0-2s: At the dining table, the 3D chibi man clasps his hands together, his brows gently knitted together (AU4) in a calm, serious expression as he begins speaking. 2-4.5s: He leans slightly forward maintaining steady eye contact with natural, controlled lip movement (AU25). 4.5-6s: He finishes speaking, pauses, and lets out a gentle sigh with subtle shoulder drop. Realistic 3D facial micro-expressions.'
+      },
+      {
+        id: 4,
+        title: '觀念溝通（承）：情緒價值反擊',
+        time: '00:18-00:24',
+        dialogue: 'Wife：「你每次只看數字！我買的這些哪一樣不是為了這個家？」',
+        action: 'Wife 先垂眼沉默 1 秒，隨即抬眼直視，肩膀微聳向後靠上椅背，眉內側抬起帶委屈與不滿。',
+        au: 'Wife: AU1+AU4(hurt frown C)+AU15(downturned mouth corners)+AU23',
+        camera: 'Slow push-in close-up on the 3D chibi woman at dining table',
+        motionPrompt: '0-2s: The 3D chibi woman looks down silently for a second, shoulders tensing slightly. 2-4.5s: She lifts her gaze sharply to look at him, her inner eyebrows raising and drawing together in hurt frustration (AU1+AU4), corners of her full lips pulling slightly down (AU15) as she speaks passionately. 4.5-6s: She presses her lips firmly together (AU23) with gentle chest breathing. Expressive 3D character acting.'
+      }
     ];
 
     window.onload = () => {
       document.getElementById('apiKeyInput').value = state.apiKey;
-      document.getElementById('mockModeToggle').checked = state.mockMode;
       updateModeBadge();
+      if (state.apiKey) {
+        document.getElementById('settingsPanel').classList.add('hidden');
+      }
     };
+
+    function checkApiKey() {
+      if (!state.apiKey) {
+        document.getElementById('settingsPanel').classList.remove('hidden');
+        alert('請先在上方填入你的 Google AI Studio API Key，才能啟用「真 3D 角色建模」與「Veo 2 動態影片生成」喔！');
+        return false;
+      }
+      return true;
+    }
 
     function toggleSettings() {
       document.getElementById('settingsPanel').classList.toggle('hidden');
@@ -290,22 +341,22 @@
 
     function saveSettings() {
       state.apiKey = document.getElementById('apiKeyInput').value.trim();
-      state.mockMode = document.getElementById('mockModeToggle').checked;
       localStorage.setItem('gemini_api_key', state.apiKey);
-      localStorage.setItem('gemini_mock_mode', state.mockMode);
       updateModeBadge();
-      toggleSettings();
-      setStatus('✅ 設定已儲存至手機本地瀏覽器');
+      if (state.apiKey) {
+        document.getElementById('settingsPanel').classList.add('hidden');
+        setStatus('✅ API Key 已儲存！已啟用真 3D 角色建模與 Veo 2 影片引擎');
+      }
     }
 
     function updateModeBadge() {
       const badge = document.getElementById('modeBadge');
-      if (!state.mockMode && state.apiKey) {
-        badge.textContent = '● 真實 Gemini 多圖參考生圖模式';
-        badge.className = 'text-[10px] text-indigo-400';
+      if (state.apiKey) {
+        badge.textContent = '● 真 3D 算圖 ＋ Veo 2 影片引擎已連線';
+        badge.className = 'text-[10px] text-emerald-400 font-bold';
       } else {
-        badge.textContent = '● 免金鑰工作台 / 本地角色合成模式';
-        badge.className = 'text-[10px] text-emerald-400';
+        badge.textContent = '● 請先設定 Gemini API Key 啟用真 3D 與 Veo 影片';
+        badge.className = 'text-[10px] text-amber-400';
       }
     }
 
@@ -327,7 +378,6 @@
       document.getElementById('statusBar').textContent = msg;
     }
 
-    // 輔助：非同步載入圖片（解決 Canvas 畫不出非同步圖片的核心問題）
     function loadImageAsync(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -379,11 +429,11 @@
     }
 
     async function downloadAllSequential() {
-      if (!state.files.length) return alert('目前還沒有生成任何檔案喔！請先點擊「一鍵全自動執行」。');
+      if (!state.files.length) return alert('目前還沒有生成任何檔案喔！');
       setStatus(`⏳ 正在依序獨立下載 ${state.files.length} 個檔案...`);
       for (let i = 0; i < state.files.length; i++) {
         triggerSingleDownload(state.files[i].filename, state.files[i].url);
-        await new Promise(r => setTimeout(r, 650));
+        await new Promise(r => setTimeout(r, 700));
       }
       setStatus(`✅ 已完成 ${state.files.length} 個獨立檔案下載！`);
     }
@@ -394,11 +444,20 @@
     async function generateScript() {
       const count = parseInt(document.getElementById('shotCount').value, 10);
       const topic = document.getElementById('storyPrompt').value.trim();
-      setStatus('⏳ 正在套用 Foyege 八維表演公式生成分鏡腳本...');
+      setStatus('⏳ 正在透過 Gemini 生成八維微表情與動作分鏡腳本...');
 
-      if (!state.mockMode && state.apiKey) {
+      if (state.apiKey) {
         try {
-          const sysPrompt = `你是一位精通 Foyege 八維表演法則與 FACS 面部動作編碼(AU)的 AI 電影導演。請根據主題生成 ${count} 個分鏡(每鏡6秒)，嚴格回傳 JSON 陣列，每個物件包含 id, title, time, dialogue, action, au, camera, prompt(英文生圖提示詞)。`;
+          const sysPrompt = `你是一位精通 Foyege 八維表演法則與 FACS 面部動作編碼(AU)的 3D 動畫導演。請根據主題生成 ${count} 個分鏡(每鏡6秒)，嚴格回傳 JSON 陣列，每個物件包含：
+- id: 數字 1~${count}
+- title: 鏡頭標題
+- time: 時間段如 "00:00-00:06"
+- dialogue: 人物台詞與語氣停頓
+- action: 具體物理肢體動作與視線變化（供生圖擺姿勢用）
+- au: FACS AU 面部肌肉編碼與強度（如 AU1+AU4(C), AU15）
+- camera: 英文運鏡與場景描述
+- motionPrompt: 英文 0-6 秒分段表演動態指令（供 Veo 2 圖生視頻用，需包含 0-2s, 2-4.5s, 4.5-6s 動作與表情變化）`;
+
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${state.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -408,25 +467,26 @@
             })
           });
           const data = await res.json();
+          if (data.error) throw new Error(data.error.message);
           const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
           state.scripts = JSON.parse(rawText);
         } catch (e) {
           console.error(e);
+          setStatus(`⚠️ 腳本 API 錯誤 (${e.message})，改用內建八維腳本範本`);
           state.scripts = defaultShots.slice(0, count);
         }
       } else {
-        await new Promise(r => setTimeout(r, 400));
         state.scripts = defaultShots.slice(0, count);
       }
 
       renderScripts();
 
       const txtContent = state.scripts.map(s =>
-        `【鏡頭 0${s.id}】${s.title} (${s.time})\n鏡頭手法：${s.camera}\n台詞/旁白：${s.dialogue}\n人物動作：${s.action}\n面部AU編碼：${s.au}\n英文Prompt：${s.prompt}\n----------------------------------------`
+        `【鏡頭 0${s.id}】${s.title} (${s.time})\n運鏡與場景：${s.camera}\n台詞/旁白：${s.dialogue}\n人物動作：${s.action}\n面部AU編碼：${s.au}\nVeo動態指令：${s.motionPrompt}\n----------------------------------------`
       ).join('\n\n');
       const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
       registerAndDownloadFile('01_八維表演完整腳本.txt', URL.createObjectURL(blob), '腳本');
-      setStatus('✅ 步驟 1 完成！腳本已獨立下載並儲存');
+      setStatus('✅ 步驟 1 完成！八維腳本已獨立存檔');
     }
 
     function renderScripts() {
@@ -435,7 +495,7 @@
         <div class="glass rounded-2xl p-3.5 space-y-1.5 border border-slate-800">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-indigo-300">#0${s.id} ${s.title}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${s.camera}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${s.time}</span>
           </div>
           <p class="text-xs text-white font-medium">${s.dialogue}</p>
           <p class="text-[11px] text-slate-300">🎭 動作：${s.action}</p>
@@ -445,12 +505,11 @@
     }
 
     // ==========================================
-    // 步驟 2：手機相簿上傳修復 + 同步更新步驟 3 綁定狀態
+    // 步驟 2：3D Q版角色建模（支援相簿照片轉 3D 三視圖）
     // ==========================================
     function handleCharImageUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-      setStatus('⏳ 正在讀取並解碼手機相簿角色圖...');
 
       const reader = new FileReader();
       reader.onload = async function(e) {
@@ -465,171 +524,290 @@
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
 
-          const dataUrl = canvas.toDataURL('image/png');
-          state.charDataUrl = dataUrl;
-          state.charImageBase64 = dataUrl.split(',')[1];
+          const rawDataUrl = canvas.toDataURL('image/png');
+          const rawBase64 = rawDataUrl.split(',')[1];
+          const shouldConvert3D = document.getElementById('convertUploadTo3D').checked;
+
+          // 若勾選「自動轉繪為 3D Q版盲盒三視圖」，則呼叫 Gemini 將上傳照片建模成 3D 公仔
+          if (shouldConvert3D && state.apiKey) {
+            setStatus('🧊 正在根據你上傳的照片進行「3D Q版盲盒公仔建模」...');
+            const style = document.getElementById('visualStyle').value;
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [
+                    { inlineData: { mimeType: 'image/png', data: rawBase64 } },
+                    { text: `Transform the person(s) in this uploaded photo into a 3D blind-box chibi vinyl toy character turnaround sheet (front view, side view, back view) on a clean neutral studio background. Keep their exact hairstyles, glasses, facial features, and outfits, rendered in ${style}, smooth clay subsurface scattering, Blender Cycles Octane 3D render.` }
+                  ]
+                }],
+                generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+              })
+            });
+            const data = await res.json();
+            const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+            if (part) {
+              const convertedUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+              state.charDataUrl = convertedUrl;
+              state.charImageBase64 = part.inlineData.data;
+              state.charMimeType = part.inlineData.mimeType || 'image/png';
+              updateCharacterPreviewUI(convertedUrl, '已將上傳照片建模為 3D Q版角色！');
+              registerAndDownloadFile('02_3D建模角色三視圖.png', convertedUrl, '3D角色');
+              setStatus('✅ 3D 角色建模完成！已自動存檔並綁定至分鏡演戲引擎');
+              return;
+            }
+          }
+
+          // 若未勾選轉 3D（例如你上傳的本來就是 3D 三視圖），則直接鎖定原圖
+          state.charDataUrl = rawDataUrl;
+          state.charImageBase64 = rawBase64;
           state.charMimeType = 'image/png';
-
-          updateCharacterPreviewUI(dataUrl, `已上傳相簿圖檔 (${w}×${h})`);
-          registerAndDownloadFile('02_鎖定角色參考圖.png', dataUrl, '角色圖');
-          setStatus('✅ 角色圖上傳並綁定成功！步驟 3 生成分鏡將完整帶入此圖');
+          updateCharacterPreviewUI(rawDataUrl, `已鎖定上傳角色圖 (${w}×${h})`);
+          registerAndDownloadFile('02_鎖定角色參考圖.png', rawDataUrl, '3D角色');
+          setStatus('✅ 角色圖已綁定！步驟 3 將根據此角色重新擺出動作與表情');
         } catch (err) {
-          alert('圖片讀取失敗，請換一張 JPG 或 PNG 照片試試看！');
+          alert('圖片處理失敗：' + err.message);
         }
       };
       reader.readAsDataURL(file);
     }
 
     function updateCharacterPreviewUI(dataUrl, label) {
-      // 更新步驟 2 UI
       document.getElementById('charImgContainer').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-contain" />`;
       document.getElementById('charStatusTag').textContent = `✅ ${label}`;
       document.getElementById('charStatusTag').className = 'text-emerald-400 font-bold';
-      document.getElementById('charBindBadge').textContent = '🔗 已綁定角色參考圖';
+      document.getElementById('charBindBadge').textContent = '🔗 已鎖定 3D 角色';
       document.getElementById('charBindBadge').className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
 
-      // 同步更新步驟 3 頂部確認橫幅與縮圖
-      document.getElementById('refStatusPill').textContent = '🔗 已綁定步驟2角色圖';
+      document.getElementById('refStatusPill').textContent = '🔗 已綁定 3D 角色參考';
       document.getElementById('refStatusPill').className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
       document.getElementById('step3RefBanner').classList.remove('hidden');
       document.getElementById('step3RefThumb').src = dataUrl;
     }
 
     async function generateCharacterImage() {
+      if (!checkApiKey()) return;
       const desc = document.getElementById('charDesc').value.trim();
-      setStatus('⏳ 正在建立 3D 角色設定三視圖...');
-      let dataUrl = '';
+      const style = document.getElementById('visualStyle').value.trim();
+      setStatus('🧊 正在呼叫 Gemini 3D 渲染引擎建立角色三視圖...');
 
-      if (!state.mockMode && state.apiKey) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `Character turnaround sheet, front side back view, clean studio background: ${desc}` }] }],
-              generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
-            })
-          });
-          const data = await res.json();
-          const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-          if (part) {
-            state.charMimeType = part.inlineData.mimeType || 'image/png';
-            dataUrl = `data:${state.charMimeType};base64,${part.inlineData.data}`;
-          }
-        } catch (e) { console.error(e); }
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${desc}. Rendered in ${style}, high-detail 3D character modeling sheet.` }] }],
+            generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+          })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+        const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!part) throw new Error('模型未回傳圖片，請確認 API Key 權限或稍後重試');
+
+        state.charMimeType = part.inlineData.mimeType || 'image/png';
+        state.charImageBase64 = part.inlineData.data;
+        state.charDataUrl = `data:${state.charMimeType};base64,${state.charImageBase64}`;
+
+        updateCharacterPreviewUI(state.charDataUrl, '3D 角色三視圖已生成並鎖定');
+        registerAndDownloadFile('02_3D角色設定三視圖.png', state.charDataUrl, '3D角色');
+        setStatus('✅ 步驟 2 完成！3D 角色三視圖已獨立存檔');
+      } catch (e) {
+        alert('生成 3D 角色失敗：' + e.message);
+        setStatus('❌ 3D 角色生成失敗：' + e.message);
       }
-
-      if (!dataUrl) {
-        dataUrl = await createStylizedCanvasCard('角色設定三視圖 (Character Sheet)', desc, '#1e1b4b', '#4f46e5', null);
-      }
-
-      state.charDataUrl = dataUrl;
-      state.charImageBase64 = dataUrl.split(',')[1];
-      updateCharacterPreviewUI(dataUrl, 'AI 角色三視圖已生成並鎖定');
-      registerAndDownloadFile('02_角色設定三視圖.png', dataUrl, '角色圖');
-      setStatus('✅ 步驟 2 完成！角色圖已獨立存檔並綁定至分鏡管線');
     }
 
     // ==========================================
-    // 步驟 3：真正非同步帶入角色圖生成分鏡畫像
+    // 步驟 3：強制重繪「3D 動作＋FACS AU 微表情」分鏡畫像
     // ==========================================
     async function generateAllStoryboards() {
+      if (!checkApiKey()) return;
       if (!state.scripts.length) await generateScript();
-      if (!state.charDataUrl) await generateCharacterImage();
+      if (!state.charImageBase64) await generateCharacterImage();
 
       state.storyboards = [];
       const grid = document.getElementById('storyboardGrid');
       grid.innerHTML = '';
+      const style = document.getElementById('visualStyle').value.trim();
+      const ratio = document.getElementById('aspectRatio').value;
 
       for (let i = 0; i < state.scripts.length; i++) {
         const s = state.scripts[i];
-        setStatus(`⏳ 正在生成分鏡圖 ${i + 1}/${state.scripts.length}（已帶入你的角色圖）...`);
-        let imgUrl = '';
+        setStatus(`🖼️ 正在渲染 3D 演技分鏡 ${i + 1}/${state.scripts.length}（重繪動作與表情）...`);
 
-        if (!state.mockMode && state.apiKey) {
-          try {
-            const parts = [
-              { inlineData: { mimeType: state.charMimeType, data: state.charImageBase64 } },
-              { text: `Use the exact characters shown in the attached reference image (keep their exact faces, hair, glasses, and outfits). Generate a cinematic movie frame for this scene: ${s.prompt}` }
-            ];
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts }],
-                generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
-              })
-            });
-            const data = await res.json();
-            const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-            if (imgPart) {
-              imgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
-            } else {
-              console.warn('API 未回傳圖片，改用本地角色合成引擎:', data);
-            }
-          } catch (e) { console.error(e); }
-        }
+        try {
+          // 關鍵指令：明確要求 AI 不要直接複製參考圖的站姿，而是讓角色在全新場景中做出對應的動作與面部 AU 表情
+          const actPrompt = `You are a 3D animated film director. Look at the attached 3D character reference sheet to keep the characters' exact 3D chibi blind-box faces, hair, glasses, and polo shirts consistent.
+DO NOT copy the static turnaround pose. Instead, POSE and ANIMATE the 3D characters inside a full 3D environment performing this specific scene:
+- Scene & Camera (${ratio}): ${s.camera}
+- Character Body Action & Pose: ${s.action}
+- Facial Micro-Expressions (FACS AU): ${s.au}
+- Art Style: ${style}, cinematic volumetric lighting, depth of field, rich 3D environment background, no text overlays.`;
 
-        // 本地渲染或備援時，使用 await 確保 100% 畫入你上傳的角色圖
-        if (!imgUrl) {
-          await new Promise(r => setTimeout(r, 250));
-          imgUrl = await createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#4338ca', state.charDataUrl);
-        }
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { inlineData: { mimeType: state.charMimeType, data: state.charImageBase64 } },
+                  { text: actPrompt }
+                ]
+              }],
+              generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+            })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error.message);
+          const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (!imgPart) throw new Error(`鏡頭 #0${s.id} 未回傳圖片`);
 
-        state.storyboards.push({ shotId: s.id, url: imgUrl });
-        const filename = `03_分鏡畫像_0${s.id}.png`;
-        registerAndDownloadFile(filename, imgUrl, '分鏡圖');
+          const mime = imgPart.inlineData.mimeType || 'image/png';
+          const b64 = imgPart.inlineData.data;
+          const imgUrl = `data:${mime};base64,${b64}`;
 
-        grid.innerHTML += `
-          <div class="glass rounded-2xl overflow-hidden border border-slate-800">
-            <img src="${imgUrl}" class="w-full aspect-video object-cover" />
-            <div class="p-3 flex items-center justify-between text-xs">
-              <span class="font-bold text-white">#0${s.id} ${s.title}</span>
-              <span class="text-emerald-400 text-[10px]">🔗 已帶入角色圖</span>
+          state.storyboards.push({ shotId: s.id, url: imgUrl, base64: b64, mimeType: mime });
+          registerAndDownloadFile(`03_3D分鏡畫像_0${s.id}.png`, imgUrl, '3D分鏡');
+
+          grid.innerHTML += `
+            <div class="glass rounded-2xl overflow-hidden border border-slate-800">
+              <img src="${imgUrl}" class="w-full aspect-video object-cover" />
+              <div class="p-3 space-y-1 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-white">#0${s.id} ${s.title}</span>
+                  <span class="text-emerald-400 text-[10px]">🧊 3D 動作與表情已重繪</span>
+                </div>
+                <p class="text-[11px] text-amber-300 font-mono">${s.au}</p>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } catch (e) {
+          console.error(e);
+          alert(`生成分鏡 #0${s.id} 失敗：${e.message}`);
+          break;
+        }
       }
-      setStatus('✅ 步驟 3 完成！所有帶入角色的分鏡畫像已獨立儲存');
+      if (state.storyboards.length === state.scripts.length) {
+        setStatus('✅ 步驟 3 完成！所有 3D 演技分鏡圖已獨立存檔');
+      }
     }
 
     // ==========================================
-    // 步驟 4：生成影片
+    // 步驟 4：串接 Google Veo 2 真實「圖生視頻」API（帶入動作與表情時間軸）
     // ==========================================
     async function generateAllVideos() {
+      if (!checkApiKey()) return;
       if (!state.storyboards.length) await generateAllStoryboards();
+      if (!state.storyboards.length) return;
+
       state.videos = [];
       const grid = document.getElementById('videoGrid');
       grid.innerHTML = '';
+      const ratio = document.getElementById('aspectRatio').value;
 
       for (let i = 0; i < state.scripts.length; i++) {
         const s = state.scripts[i];
         const sb = state.storyboards[i];
-        setStatus(`⏳ 正在渲染動態影片 ${i + 1}/${state.scripts.length}...`);
+        setStatus(`🎬 正在送出鏡頭 ${i + 1}/${state.scripts.length} 至 Google Veo 2 生成動態演技影片...`);
 
-        const videoBlobUrl = await renderAnimatedClipBlob(sb.url, s);
-        state.videos.push({ shotId: s.id, url: videoBlobUrl });
+        try {
+          // 1. 發起 Veo 2 圖生視頻長任務請求 (predictLongRunning)
+          const veoPayload = {
+            instances: [{
+              prompt: `${s.motionPrompt} Dialogue context: ${s.dialogue}. Maintain 3D blind-box chibi character consistency from the initial frame.`,
+              image: {
+                bytesBase64Encoded: sb.base64,
+                mimeType: sb.mimeType
+              }
+            }],
+            parameters: {
+              aspectRatio: ratio,
+              personGeneration: 'allow_adult',
+              durationSeconds: 6
+            }
+          };
 
-        const filename = `04_動態影片_0${s.id}.mp4`;
-        registerAndDownloadFile(filename, videoBlobUrl, '影片');
+          const initRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predictLongRunning?key=${state.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(veoPayload)
+          });
+          const initData = await initRes.json();
+          if (initData.error) throw new Error(initData.error.message);
 
-        grid.innerHTML += `
-          <div class="glass rounded-2xl overflow-hidden border border-purple-500/30">
-            <video src="${videoBlobUrl}" controls loop playsinline class="w-full aspect-video bg-black"></video>
-            <div class="p-3 flex items-center justify-between text-xs">
-              <span class="font-bold text-purple-300">🎬 鏡頭 #0${s.id} 動態成片</span>
-              <span class="text-slate-400 text-[11px]">${s.time}</span>
+          const operationName = initData.name;
+          if (!operationName) throw new Error('Veo 2 未回傳任務識別碼，請確認 API Key 已開通 Veo 2 權限');
+
+          // 2. 輪詢等待 Veo 2 渲染完成（通常需 30~60 秒）
+          let videoUri = null;
+          let attempts = 0;
+          while (!videoUri && attempts < 36) {
+            attempts++;
+            setStatus(`⏳ Veo 2 正在算圖渲染鏡頭 ${i + 1}/${state.scripts.length}（注入微表情與動作中，已等待 ${attempts * 5} 秒）...`);
+            await new Promise(r => setTimeout(r, 5000));
+
+            const pollRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${operationName}?key=${state.apiKey}`);
+            const pollData = await pollRes.json();
+            if (pollData.error) throw new Error(pollData.error.message);
+
+            if (pollData.done) {
+              const samples = pollData.response?.generateVideoResponse?.generatedSamples || pollData.response?.predictions;
+              videoUri = samples?.[0]?.video?.uri || samples?.[0]?.bytesBase64Encoded;
+              if (!videoUri) throw new Error('Veo 2 渲染完成但未包含影片網址（可能觸發安全過濾）');
+            }
+          }
+
+          if (!videoUri) throw new Error('Veo 2 算圖逾時，請稍後再試');
+
+          // 3. 下載 MP4 影片 Blob 並自動獨立存入手機
+          let finalVideoUrl = '';
+          if (videoUri.startsWith('http')) {
+            const vidFetch = await fetch(`${videoUri}&key=${state.apiKey}`);
+            const vidBlob = await vidFetch.blob();
+            finalVideoUrl = URL.createObjectURL(vidBlob);
+          } else {
+            // Base64 fallback
+            const byteChars = atob(videoUri);
+            const byteNumbers = new Array(byteChars.length);
+            for (let j = 0; j < byteChars.length; j++) byteNumbers[j] = byteChars.charCodeAt(j);
+            const vidBlob = new Blob([new Uint8Array(byteNumbers)], { type: 'video/mp4' });
+            finalVideoUrl = URL.createObjectURL(vidBlob);
+          }
+
+          state.videos.push({ shotId: s.id, url: finalVideoUrl });
+          registerAndDownloadFile(`04_Veo動態演技影片_0${s.id}.mp4`, finalVideoUrl, 'Veo影片');
+
+          grid.innerHTML += `
+            <div class="glass rounded-2xl overflow-hidden border border-purple-500/40">
+              <video src="${finalVideoUrl}" controls loop playsinline class="w-full aspect-video bg-black"></video>
+              <div class="p-3 space-y-1 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-purple-300">🎬 Veo 2 動態成片 #0${s.id}</span>
+                  <span class="text-emerald-400 text-[10px]">✅ 真實動作與表情已生成</span>
+                </div>
+                <p class="text-[11px] text-slate-300">${s.dialogue}</p>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } catch (e) {
+          console.error(e);
+          alert(`Veo 2 生成影片 #0${s.id} 失敗：${e.message}`);
+          setStatus(`❌ 影片生成中斷：${e.message}`);
+          break;
+        }
       }
-      setStatus('🎉 全部 1～4 步全自動完成！所有獨立檔案已存入手機');
+
+      if (state.videos.length === state.scripts.length) {
+        setStatus('🎉 全部 1～4 步完成！真 3D 分鏡與 Veo 2 動態演技影片皆已存入手機');
+      }
     }
 
     async function runFullPipeline() {
+      if (!checkApiKey()) return;
       const btn = document.getElementById('runAllBtn');
       btn.disabled = true;
       btn.classList.add('opacity-60');
@@ -637,7 +815,7 @@
         switchTab(1);
         await generateScript();
         switchTab(2);
-        if (!state.charDataUrl) await generateCharacterImage();
+        if (!state.charImageBase64) await generateCharacterImage();
         switchTab(3);
         await generateAllStoryboards();
         switchTab(4);
@@ -649,16 +827,12 @@
     }
 
     // ==========================================
-    // 🎬 互動式影片預覽模式
+    // 🎬 互動式影片預覽模式（優先播放 Veo 真實 MP4 影片）
     // ==========================================
     async function openPreviewModal() {
       if (!state.scripts.length) await generateScript();
-      if (!state.storyboards.length) {
-        state.storyboards = [];
-        for (const s of state.scripts) {
-          const url = await createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#4338ca', state.charDataUrl);
-          state.storyboards.push({ shotId: s.id, url });
-        }
+      if (!state.storyboards.length && !state.videos.length) {
+        return alert('請先執行步驟 3 生成 3D 分鏡畫像，或執行步驟 4 生成 Veo 動態影片後再開啟預覽！');
       }
       state.previewIdx = 0;
       document.getElementById('previewModal').classList.remove('hidden');
@@ -670,6 +844,8 @@
       document.getElementById('previewModal').classList.add('hidden');
       clearTimeout(state.previewTimer);
       state.isPlaying = false;
+      const vid = document.getElementById('previewVideo');
+      vid.pause();
       window.speechSynthesis?.cancel();
     }
 
@@ -689,15 +865,26 @@
 
       const s = state.scripts[idx];
       const sb = state.storyboards[idx];
+      const vd = state.videos[idx];
       document.getElementById('previewShotIndicator').textContent = `${idx + 1} / ${state.scripts.length}`;
 
-      const img = document.getElementById('previewImage');
-      img.style.transform = 'scale(1.0)';
-      img.src = sb.url;
-      setTimeout(() => { img.style.transform = 'scale(1.08)'; }, 50);
+      const vidEl = document.getElementById('previewVideo');
+      const imgEl = document.getElementById('previewImage');
+
+      if (vd && vd.url) {
+        imgEl.classList.add('hidden');
+        vidEl.classList.remove('hidden');
+        vidEl.src = vd.url;
+        vidEl.play().catch(() => {});
+      } else if (sb && sb.url) {
+        vidEl.pause();
+        vidEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        imgEl.src = sb.url;
+      }
 
       document.getElementById('previewDialogue').textContent = s.dialogue;
-      document.getElementById('previewDirectorNote').textContent = `🎭 ${s.camera} ｜ 🧬 ${s.au}`;
+      document.getElementById('previewDirectorNote').textContent = `🎭 ${s.action} ｜ 🧬 ${s.au}`;
       applySubtitleVisibility();
 
       if (state.ttsEnabled && 'speechSynthesis' in window) {
@@ -713,13 +900,15 @@
           const next = (state.previewIdx + 1) % state.scripts.length;
           playPreviewShot(next);
         }
-      }, 4500);
+      }, 6000);
     }
 
     function togglePlayPreview() {
+      const vidEl = document.getElementById('previewVideo');
       if (state.isPlaying) {
         state.isPlaying = false;
         clearTimeout(state.previewTimer);
+        vidEl.pause();
         window.speechSynthesis?.cancel();
         document.getElementById('playPauseBtn').textContent = '▶️ 繼續播放';
       } else {
@@ -756,107 +945,6 @@
       state.ttsEnabled = !state.ttsEnabled;
       document.getElementById('ttsBtn').textContent = state.ttsEnabled ? '🔊 語音試聽：開' : '🔇 語音試聽：關';
       if (!state.ttsEnabled) window.speechSynthesis?.cancel();
-    }
-
-    // 非同步繪製分鏡圖（確保角色圖 100% 完整繪入並保持原比例不變形）
-    async function createStylizedCanvasCard(headerText, bodyText, bg1, bg2, refDataUrl = null) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 960;
-      canvas.height = 540;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, 960, 540);
-      grad.addColorStop(0, bg1);
-      grad.addColorStop(1, bg2);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 960, 540);
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(24, 24, 912, 492);
-
-      // 等比例完整繪入上傳的角色圖
-      if (refDataUrl) {
-        try {
-          const refImg = await loadImageAsync(refDataUrl);
-          const boxX = 590, boxY = 55, boxW = 320, boxH = 360;
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
-          ctx.fillRect(boxX - 8, boxY - 8, boxW + 16, boxH + 46);
-          ctx.strokeStyle = '#10b981';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(boxX - 8, boxY - 8, boxW + 16, boxH + 46);
-
-          const ratio = Math.min(boxW / refImg.width, boxH / refImg.height);
-          const drawW = refImg.width * ratio;
-          const drawH = refImg.height * ratio;
-          const drawX = boxX + (boxW - drawW) / 2;
-          const drawY = boxY + (boxH - drawH) / 2;
-          ctx.drawImage(refImg, drawX, drawY, drawW, drawH);
-
-          ctx.fillStyle = '#34d399';
-          ctx.font = 'bold 16px sans-serif';
-          ctx.fillText('🔗 已帶入鎖定角色參考圖', boxX + 55, boxY + boxH + 24);
-        } catch (e) {
-          console.error('繪製角色參考圖失敗:', e);
-        }
-      }
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.fillText(headerText, 48, 82);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '19px sans-serif';
-      const maxChars = refDataUrl ? 24 : 40;
-      const lines = bodyText.split('\n');
-      let y = 138;
-      lines.forEach(line => {
-        for (let i = 0; i < line.length; i += maxChars) {
-          ctx.fillText(line.slice(i, i + maxChars), 48, y);
-          y += 32;
-        }
-      });
-
-      return canvas.toDataURL('image/png');
-    }
-
-    function renderAnimatedClipBlob(imgUrl, shotData) {
-      return new Promise(async resolve => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 640;
-        canvas.height = 360;
-        const ctx = canvas.getContext('2d');
-        const img = await loadImageAsync(imgUrl);
-
-        const stream = canvas.captureStream(24);
-        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-        const chunks = [];
-        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-        recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: 'video/mp4' });
-          resolve(URL.createObjectURL(blob));
-        };
-
-        recorder.start();
-        let frame = 0;
-        const totalFrames = 36;
-        const timer = setInterval(() => {
-          const scale = 1 + (frame / totalFrames) * 0.08;
-          const w = 640 * scale, h = 360 * scale;
-          ctx.drawImage(img, (640 - w) / 2, (360 - h) / 2, w, h);
-          ctx.fillStyle = 'rgba(0,0,0,0.6)';
-          ctx.fillRect(0, 305, 640, 55);
-          ctx.fillStyle = '#fff';
-          ctx.font = 'bold 14px sans-serif';
-          ctx.fillText(shotData.dialogue.slice(0, 42), 20, 336);
-
-          frame++;
-          if (frame >= totalFrames) {
-            clearInterval(timer);
-            recorder.stop();
-          }
-        }, 40);
-      });
     }
   </script>
 </body>
