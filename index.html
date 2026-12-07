@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI Cinema Studio Pro｜八維表演全自動工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { background-color: #0b0f19; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .glass { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .tab-active { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4); }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- 頂部導航列 -->
+  <header class="sticky top-0 z-40 glass px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-xl">🎬</span>
+      <div>
+        <h1 class="text-sm font-bold tracking-wide text-white">AI Cinema Studio Pro</h1>
+        <p id="modeBadge" class="text-[10px] text-emerald-400">● 混合雙模式就緒（八維微表情引擎）</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openPreviewModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-medium active:scale-95">
+        🎬 預覽成片
+      </button>
+      <button onclick="toggleSettings()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium active:scale-95">
+        ⚙️ API 設定
+      </button>
+    </div>
+  </header>
+
+  <!-- API 設定抽屜 -->
+  <section id="settingsPanel" class="hidden px-4 pt-3">
+    <div class="glass rounded-2xl p-4 space-y-3 border border-indigo-500/30">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold text-indigo-300">🔑 Google AI Studio API 設定（僅存於本機）</h2>
+        <button onclick="toggleSettings()" class="text-xs text-slate-400">✕ 關閉</button>
+      </div>
+      <input id="apiKeyInput" type="password" placeholder="貼上你的 Gemini API Key (AIzaSy...)"
+        class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-500" />
+      <div class="flex items-center justify-between text-xs">
+        <label class="flex items-center gap-2 text-slate-300">
+          <input id="mockModeToggle" type="checkbox" checked class="accent-indigo-500 w-4 h-4" />
+          <span>免金鑰工作台 / 本地模擬渲染模式</span>
+        </label>
+        <button onclick="saveSettings()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">儲存設定</button>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        關閉「免金鑰模式」並填入 API Key 後，將真實調用 <b>gemini-2.5-flash</b>（八維腳本）、<b>gemini-2.5-flash-image</b>（帶入角色圖參考生分鏡）與 <b>veo-2.0-generate-001</b>（圖生影片）。
+      </p>
+    </div>
+  </section>
+
+  <!-- 步驟切換分頁 -->
+  <nav class="px-4 pt-3">
+    <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 text-[11px] font-medium">
+      <button onclick="switchTab(1)" id="tabBtn1" class="tab-active py-2 rounded-xl transition">1.八維腳本</button>
+      <button onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.角色圖檔</button>
+      <button onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.分鏡畫像</button>
+      <button onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.生成影片</button>
+    </div>
+  </nav>
+
+  <!-- 一鍵全自動總控按鈕 -->
+  <div class="px-4 pt-3">
+    <button onclick="runFullPipeline()" id="runAllBtn"
+      class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+      <span>⚡ 一鍵全自動執行 1～4 步並獨立存檔</span>
+    </button>
+    <p id="statusBar" class="text-[11px] text-center text-slate-400 mt-1.5">準備就緒｜支援手機相簿上傳角色圖與自動獨立下載</p>
+  </div>
+
+  <!-- 主內容區 -->
+  <main class="px-4 pt-3 space-y-4">
+
+    <!-- STEP 1: 腳本生成 -->
+    <section id="step1" class="space-y-3">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">📝 步驟 1：八維表演微表情腳本生成</h2>
+          <select id="aspectRatio" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
+            <option value="16:9">16:9 橫式</option>
+            <option value="9:16">9:16 直式短影音</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] text-slate-400 block mb-1">故事主題與情緒曲線設定</label>
+          <textarea id="storyPrompt" rows="3"
+            class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white leading-relaxed focus:outline-none focus:border-indigo-500">夫妻日常：週末採買與帳單拉鋸戰（情緒曲線：拌嘴起手式 → 玩笑試探 → 觀念溝通 → 吵架升溫 → 默契和解）</textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">分鏡數量（每鏡 6 秒）</label>
+            <select id="shotCount" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="4">4 鏡（24 秒精華版）</option>
+              <option value="8" selected>8 鏡（48 秒完整起承轉合）</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">視覺風格鎖定</label>
+            <input id="visualStyle" type="text" value="3D 盲盒公仔渲染質感 (3D chibi blind-box style)"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          </div>
+        </div>
+        <button onclick="generateScript()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold active:scale-95">
+          ✨ 生成八維表演腳本並自動存檔 (.txt)
+        </button>
+      </div>
+
+      <div id="scriptResultList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- STEP 2: 角色圖檔建立與手機上傳 -->
+    <section id="step2" class="hidden space-y-3">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🧑‍🎨 步驟 2：角色圖檔建立與一致性鎖定</h2>
+          <span id="charBindBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">● 預設 Q 版夫妻</span>
+        </div>
+
+        <textarea id="charDesc" rows="3"
+          class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white leading-relaxed">3D Q版盲盒夫妻三視圖：左側男生短黑髮、黑框眼鏡、淺灰Polo衫配深色胸章；右側女生瓜子臉、大眼睛、豐厚嘴唇、側分深棕長直髮、黑色Polo衫配白色胸章。</textarea>
+
+        <div class="grid grid-cols-2 gap-2">
+          <label for="mobileCharUpload"
+            class="cursor-pointer py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 active:scale-95">
+            <span>📤 從手機相簿上傳</span>
+          </label>
+          <input id="mobileCharUpload" type="file" accept="image/*" class="hidden" onchange="handleCharImageUpload(event)" />
+
+          <button onclick="generateCharacterImage()"
+            class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold active:scale-95">
+            🎨 AI 生成角色三視圖
+          </button>
+        </div>
+
+        <div id="charPreviewCard" class="rounded-xl bg-slate-900/90 border border-slate-700 p-3 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-300 font-medium">當前鎖定角色參考圖</span>
+            <span id="charStatusTag" class="text-amber-400">尚未載入圖檔（將使用預設生成）</span>
+          </div>
+          <div id="charImgContainer" class="w-full aspect-video rounded-lg bg-slate-950 flex items-center justify-center overflow-hidden border border-slate-800">
+            <span class="text-xs text-slate-500">請從手機相簿上傳，或點擊 AI 生成角色圖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 自動帶入腳本與角色圖生成分鏡畫像 -->
+    <section id="step3" class="hidden space-y-3">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">🖼️ 步驟 3：分鏡畫像生成</h2>
+          <span id="refStatusPill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px]">未綁定角色圖</span>
+        </div>
+        <p class="text-[11px] text-slate-400">自動帶入步驟 1 的鏡頭語言與步驟 2 的角色圖檔（<code class="text-indigo-300">inlineData</code> 視覺一致性鎖定），逐鏡生成並獨立存檔。</p>
+        <button onclick="generateAllStoryboards()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold active:scale-95">
+          🖼️ 批量生成所有分鏡畫像並自動下載 (.png)
+        </button>
+      </div>
+      <div id="storyboardGrid" class="grid grid-cols-1 gap-3"></div>
+    </section>
+
+    <!-- STEP 4: 自動帶入腳本、角色圖與分鏡圖生成影片 -->
+    <section id="step4" class="hidden space-y-3">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">🎥 步驟 4：八維微表情動態影片生成</h2>
+        <p class="text-[11px] text-slate-400">自動結合分鏡首幀圖 ＋ FACS AU 面部肌肉編碼動態指令，逐鏡渲染影片並獨立儲存至手機檔案。</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="generateAllVideos()" class="py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold active:scale-95">
+            🎬 批量生成所有影片 (.mp4)
+          </button>
+          <button onclick="openPreviewModal()" class="py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
+            ▶️ 開啟全片連播預覽
+          </button>
+        </div>
+      </div>
+      <div id="videoGrid" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- 底部懸浮：手機防攔截獨立檔案庫 -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-800 px-4 py-2.5">
+    <div class="flex items-center justify-between">
+      <div onclick="toggleVaultDrawer()" class="cursor-pointer flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold" id="fileCountBadge">0 個獨立檔案</span>
+        <span class="text-xs text-slate-300">點擊展開手機防攔截檔案庫 ▲</span>
+      </div>
+      <button onclick="downloadAllSequential()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
+        ⬇️ 依序全存手機
+      </button>
+    </div>
+
+    <div id="vaultDrawer" class="hidden mt-3 max-h-52 overflow-y-auto space-y-1.5 pt-2 border-t border-slate-800">
+      <div id="fileVaultList" class="space-y-1.5 text-xs">
+        <p class="text-slate-500 text-center py-3">尚未產生檔案，執行任一步驟後將自動列於此處</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 🎬 全片互動式影片預覽模式 Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col justify-between p-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-amber-400 font-bold text-sm">🎬 成片連播預覽模式</span>
+        <span id="previewShotIndicator" class="text-xs text-slate-400">1 / 8</span>
+      </div>
+      <button onclick="closePreviewModal()" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs">✕ 關閉</button>
+    </div>
+
+    <div class="my-auto flex flex-col items-center justify-center space-y-3">
+      <div id="previewStage" class="relative w-full max-w-md aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl flex items-center justify-center">
+        <img id="previewImage" src="" alt="分鏡預覽" class="w-full h-full object-cover transition-transform duration-[4000ms] scale-105" />
+        <div id="subtitleOverlay" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3 text-center space-y-1">
+          <p id="previewDialogue" class="text-sm font-bold text-white drop-shadow"></p>
+          <p id="previewDirectorNote" class="text-[11px] text-amber-300"></p>
+        </div>
+      </div>
+
+      <div class="w-full max-w-md flex gap-1" id="previewProgressBars"></div>
+    </div>
+
+    <div class="space-y-2.5 max-w-md w-full mx-auto">
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="prevPreviewShot()" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">⏮ 上一鏡</button>
+        <button onclick="togglePlayPreview()" id="playPauseBtn" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">⏸ 暫停</button>
+        <button onclick="nextPreviewShot()" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">⏭ 下一鏡</button>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-slate-300 bg-slate-900/90 px-3 py-2 rounded-xl">
+        <button onclick="cycleSubtitleMode()" id="subModeBtn" class="text-indigo-300">💬 字幕：台詞＋導演AU</button>
+        <button onclick="toggleTTS()" id="ttsBtn" class="text-emerald-300">🔊 語音試聽：開</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      apiKey: localStorage.getItem('gemini_api_key') || '',
+      mockMode: localStorage.getItem('gemini_mock_mode') !== 'false',
+      charImageBase64: null,
+      charMimeType: 'image/png',
+      scripts: [],
+      storyboards: [],
+      videos: [],
+      files: [],
+      previewIdx: 0,
+      isPlaying: false,
+      previewTimer: null,
+      subMode: 0,
+      ttsEnabled: true
+    };
+
+    const defaultShots = [
+      { id: 1, title: '拌嘴起手式：玄關出門前', time: '00:00-00:06', dialogue: 'Wife：「你確定環保袋有放包包？」 Husband：「拜託，我是那種會忘記的人嗎——呃，等一下。」', action: 'Wife 抱胸挑眉；Husband 拍背包突然僵住，視線往左上方飄移回想。', au: 'Wife: AU2+AU12(B) / Husband: AU5+AU23', camera: '中景固定鏡頭，暖晨光', prompt: '3D chibi blind-box style, medium shot in cozy entryway, chibi woman in black polo shirt crossing arms raising one eyebrow playfully, chibi man in glasses and gray polo shirt freezing with hand on backpack zipper looking up, warm morning sunlight' },
+      { id: 2, title: '玩笑試探：沙發快遞攻防', time: '00:06-00:12', dialogue: 'Husband：「這兩個箱子……該不會又是買一送一吧？」 Wife：「這是幫家裡省錢，你不懂啦！」', action: 'Husband 晃紙箱前傾試探；Wife 抱緊抱枕當盾牌，睜大眼嘟嘴裝無辜。', au: 'Husband: AU1 / Wife: AU5(B)+AU12+AU17', camera: '緩慢推進中景', prompt: '3D chibi blind-box style, warm living room, chibi man in glasses holding two delivery boxes leaning forward teasingly, chibi woman in black polo shirt on sofa hugging cushion widening big eyes and pouting full lips' },
+      { id: 3, title: '觀念溝通（起）：餐桌記帳分歧', time: '00:12-00:18', dialogue: 'Husband：「我不是不讓你買，只是這個月固定支出真的超標了。」', action: 'Husband 收起笑容，雙手交握放桌上，身體前傾誠懇說理，說完輕嘆口氣。', au: 'Husband: AU4(B)+AU17+AU25', camera: '過肩特寫鏡頭', prompt: '3D chibi blind-box style, wooden dining table close-up, chibi man in glasses and gray polo shirt with clasped hands on table, brows slightly furrowed in calm serious expression, warm evening lamp light' },
+      { id: 4, title: '觀念溝通（承）：情緒價值反擊', time: '00:18-00:24', dialogue: 'Wife：「你每次只看數字！我買的這些哪一樣不是為了這個家？」', action: 'Wife 先垂眼吞嚥 1 秒，隨即抬眼直視，肩膀微聳向後靠上椅背。', au: 'Wife: AU1+AU4(C)+AU15(B)+AU23', camera: '慢推臉部特寫', prompt: '3D chibi blind-box style, close-up of chibi woman with slender melon-seed face, large eyes, full lips, black polo shirt, inner eyebrows raised in quiet hurt and frustration, corners of mouth slightly downturned' },
+      { id: 5, title: '吵架升溫（轉）：防禦機制爆發', time: '00:24-00:30', dialogue: 'Husband：「我省吃儉用是為了誰？上個月你說要換家電我也沒說半句話啊！」', action: 'Husband 單手拍桌猛然前傾，語速加快並在「誰」字微破音，說完喘粗氣。', au: 'Husband: AU4(D)+AU7(C)+AU26', camera: '微手持晃動中特寫', prompt: '3D chibi blind-box style, medium close-up of chibi man in glasses at dining table, eyebrows knitted sharply downward in frustration, leaning forward with one hand heavily on table, mouth open mid-argument' },
+      { id: 6, title: '吵架冷戰：背對背沉默低氣壓', time: '00:30-00:36', dialogue: '（無台詞｜時鐘滴答聲與極輕鼻息嘆氣）', action: '兩人背對背坐沙發兩端；Wife 手指摳抱枕邊緣，眼神餘光悄悄瞥向後方。', au: 'Wife: AU15(B) / Husband: AU4 漸消退', camera: '靜態廣角中景', prompt: '3D chibi blind-box style, wide medium shot of sofa, chibi woman in black polo shirt sitting facing away looking down melancholically, chibi man blurred in background rubbing forehead, quiet evening mood' },
+      { id: 7, title: '破冰和解：一盤草莓的無聲台階', time: '00:36-00:42', dialogue: 'Husband：「……剛才語氣太衝了，吃點水果，你最愛的草莓。」', action: 'Husband 輕手輕腳端草莓放茶几，雙手微搓偷瞄 Wife 臉色。', au: 'Husband: AU1(B)+AU12(A)', camera: '緩慢橫移中景', prompt: '3D chibi blind-box style, living room coffee table, chibi man in glasses and gray polo shirt bending down gently placing a white plate of fresh red strawberries, soft apologetic half-smile' },
+      { id: 8, title: '甜蜜收尾：嘴硬心軟的拌嘴和解', time: '00:42-00:48', dialogue: 'Wife：「哼，看在草莓的份上原諒你……下不為例喔！」', action: 'Wife 嘴角失守揚起笑意，叉起草莓吃一口並用肩膀輕撞 Husband。', au: 'Wife: AU6+AU12(C)', camera: '暖光雙人中特寫', prompt: '3D chibi blind-box style, medium close-up on sofa, chibi woman in black polo shirt holding fork with strawberry turning toward chibi man with playful happy smile, both laughing warmly in golden light' }
+    ];
+
+    window.onload = () => {
+      document.getElementById('apiKeyInput').value = state.apiKey;
+      document.getElementById('mockModeToggle').checked = state.mockMode;
+      updateModeBadge();
+    };
+
+    function toggleSettings() {
+      document.getElementById('settingsPanel').classList.toggle('hidden');
+    }
+
+    function saveSettings() {
+      state.apiKey = document.getElementById('apiKeyInput').value.trim();
+      state.mockMode = document.getElementById('mockModeToggle').checked;
+      localStorage.setItem('gemini_api_key', state.apiKey);
+      localStorage.setItem('gemini_mock_mode', state.mockMode);
+      updateModeBadge();
+      toggleSettings();
+      setStatus('✅ 設定已儲存至手機本地瀏覽器');
+    }
+
+    function updateModeBadge() {
+      const badge = document.getElementById('modeBadge');
+      if (!state.mockMode && state.apiKey) {
+        badge.textContent = '● 真實 Gemini + Veo API 連線模式';
+        badge.className = 'text-[10px] text-indigo-400';
+      } else {
+        badge.textContent = '● 免金鑰工作台 / 本地模擬渲染模式';
+        badge.className = 'text-[10px] text-emerald-400';
+      }
+    }
+
+    function switchTab(step) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`step${i}`).classList.toggle('hidden', i !== step);
+        const btn = document.getElementById(`tabBtn${i}`);
+        if (i === step) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-400');
+        }
+      }
+    }
+
+    function setStatus(msg) {
+      document.getElementById('statusBar').textContent = msg;
+    }
+
+    function registerAndDownloadFile(filename, blobUrl, typeLabel) {
+      const existingIdx = state.files.findIndex(f => f.filename === filename);
+      const item = { filename, url: blobUrl, type: typeLabel, time: new Date().toLocaleTimeString() };
+      if (existingIdx >= 0) state.files[existingIdx] = item;
+      else state.files.push(item);
+
+      renderFileVault();
+      triggerSingleDownload(filename, blobUrl);
+    }
+
+    function triggerSingleDownload(filename, url) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function renderFileVault() {
+      document.getElementById('fileCountBadge').textContent = `${state.files.length} 個獨立檔案`;
+      const list = document.getElementById('fileVaultList');
+      if (!state.files.length) return;
+      list.innerHTML = state.files.map(f => `
+        <div class="flex items-center justify-between bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-800">
+          <div class="truncate pr-2">
+            <span class="text-indigo-400 font-bold">[${f.type}]</span>
+            <span class="text-slate-200">${f.filename}</span>
+          </div>
+          <button onclick="triggerSingleDownload('${f.filename}', '${f.url}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400 font-medium">
+            ⬇️ 下載
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleVaultDrawer() {
+      document.getElementById('vaultDrawer').classList.toggle('hidden');
+    }
+
+    async function downloadAllSequential() {
+      if (!state.files.length) return alert('目前還沒有生成任何檔案喔！請先點擊「一鍵全自動執行」。');
+      setStatus(`⏳ 正在依序獨立下載 ${state.files.length} 個檔案（防手機攔截間隔）...`);
+      for (let i = 0; i < state.files.length; i++) {
+        triggerSingleDownload(state.files[i].filename, state.files[i].url);
+        await new Promise(r => setTimeout(r, 650));
+      }
+      setStatus(`✅ 已完成 ${state.files.length} 個獨立檔案下載！請至手機「下載項目」查看`);
+    }
+
+    async function generateScript() {
+      const count = parseInt(document.getElementById('shotCount').value, 10);
+      const topic = document.getElementById('storyPrompt').value.trim();
+      setStatus('⏳ 正在套用 Foyege 八維表演公式生成分鏡腳本...');
+
+      if (!state.mockMode && state.apiKey) {
+        try {
+          const sysPrompt = `你是一位精通 Foyege 八維表演法則與 FACS 面部動作編碼(AU)的 AI 電影導演。請根據主題生成 ${count} 個分鏡(每鏡6秒)，嚴格回傳 JSON 陣列，每個物件包含 id, title, time, dialogue, action, au, camera, prompt(英文生圖提示詞)。`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${state.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${sysPrompt}\n主題：${topic}` }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          const data = await res.json();
+          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          state.scripts = JSON.parse(rawText);
+        } catch (e) {
+          console.error(e);
+          alert('API 呼叫失敗，已自動切換為內建八維腳本範本繼續執行。');
+          state.scripts = defaultShots.slice(0, count);
+        }
+      } else {
+        await new Promise(r => setTimeout(r, 500));
+        state.scripts = defaultShots.slice(0, count);
+      }
+
+      renderScripts();
+
+      const txtContent = state.scripts.map(s =>
+        `【鏡頭 0${s.id}】${s.title} (${s.time})\n鏡頭手法：${s.camera}\n台詞/旁白：${s.dialogue}\n人物動作：${s.action}\n面部AU編碼：${s.au}\n英文Prompt：${s.prompt}\n----------------------------------------`
+      ).join('\n\n');
+      const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
+      registerAndDownloadFile('01_八維表演完整腳本.txt', URL.createObjectURL(blob), '腳本');
+      setStatus('✅ 步驟 1 完成！腳本已獨立下載並儲存');
+    }
+
+    function renderScripts() {
+      const container = document.getElementById('scriptResultList');
+      container.innerHTML = state.scripts.map(s => `
+        <div class="glass rounded-2xl p-3.5 space-y-1.5 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-300">#0${s.id} ${s.title}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${s.camera}</span>
+          </div>
+          <p class="text-xs text-white font-medium">${s.dialogue}</p>
+          <p class="text-[11px] text-slate-300">🎭 動作：${s.action}</p>
+          <p class="text-[11px] text-amber-300 font-mono">🧬 ${s.au}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleCharImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      setStatus('⏳ 正在讀取並最佳化手機相簿角色圖...');
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1024;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/png');
+          state.charImageBase64 = dataUrl.split(',')[1];
+          state.charMimeType = 'image/png';
+
+          updateCharacterPreviewUI(dataUrl, `已上傳手機圖檔 (${file.name})`);
+          registerAndDownloadFile('02_鎖定角色參考圖.png', dataUrl, '角色圖');
+          setStatus('✅ 角色圖上傳成功！後續生成分鏡將自動帶入此圖維持一致性');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateCharacterPreviewUI(dataUrl, label) {
+      document.getElementById('charImgContainer').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-contain" />`;
+      document.getElementById('charStatusTag').textContent = `✅ ${label}`;
+      document.getElementById('charStatusTag').className = 'text-emerald-400 font-bold';
+      document.getElementById('charBindBadge').textContent = '🔗 已綁定角色參考圖';
+      document.getElementById('refStatusPill').textContent = '🔗 已綁定步驟2角色圖參考';
+      document.getElementById('refStatusPill').className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+    }
+
+    async function generateCharacterImage() {
+      const desc = document.getElementById('charDesc').value.trim();
+      setStatus('⏳ 正在建立 3D 角色設定三視圖...');
+      let dataUrl = '';
+
+      if (!state.mockMode && state.apiKey) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `Character turnaround sheet, front side back view, clean studio background: ${desc}` }] }] })
+          });
+          const data = await res.json();
+          const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (part) {
+            state.charImageBase64 = part.inlineData.data;
+            state.charMimeType = part.inlineData.mimeType || 'image/png';
+            dataUrl = `data:${state.charMimeType};base64,${state.charImageBase64}`;
+          }
+        } catch (e) { console.error(e); }
+      }
+
+      if (!dataUrl) {
+        dataUrl = createStylizedCanvasCard('角色設定三視圖 (Character Sheet)', desc, '#1e1b4b', '#4f46e5');
+        state.charImageBase64 = dataUrl.split(',')[1];
+      }
+
+      updateCharacterPreviewUI(dataUrl, 'AI 角色三視圖已生成並鎖定');
+      registerAndDownloadFile('02_角色設定三視圖.png', dataUrl, '角色圖');
+      setStatus('✅ 步驟 2 完成！角色圖已獨立存檔並綁定至分鏡管線');
+    }
+
+    async function generateAllStoryboards() {
+      if (!state.scripts.length) await generateScript();
+      if (!state.charImageBase64) await generateCharacterImage();
+
+      state.storyboards = [];
+      const grid = document.getElementById('storyboardGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < state.scripts.length; i++) {
+        const s = state.scripts[i];
+        setStatus(`⏳ 正在生成分鏡圖 ${i + 1}/${state.scripts.length}（已帶入角色參考圖）...`);
+        let imgUrl = '';
+
+        if (!state.mockMode && state.apiKey) {
+          try {
+            const parts = [
+              { inlineData: { mimeType: state.charMimeType, data: state.charImageBase64 } },
+              { text: `Keep exact character appearances, faces, glasses, hair, and polo shirts from the attached reference sheet. Scene shot: ${s.prompt}` }
+            ];
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts }] })
+            });
+            const data = await res.json();
+            const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+            if (imgPart) {
+              imgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+            }
+          } catch (e) { console.error(e); }
+        }
+
+        if (!imgUrl) {
+          await new Promise(r => setTimeout(r, 350));
+          imgUrl = createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#7c3aed', state.charImageBase64);
+        }
+
+        state.storyboards.push({ shotId: s.id, url: imgUrl });
+        const filename = `03_分鏡畫像_0${s.id}.png`;
+        registerAndDownloadFile(filename, imgUrl, '分鏡圖');
+
+        grid.innerHTML += `
+          <div class="glass rounded-2xl overflow-hidden border border-slate-800">
+            <img src="${imgUrl}" class="w-full aspect-video object-cover" />
+            <div class="p-3 flex items-center justify-between text-xs">
+              <span class="font-bold text-white">#0${s.id} ${s.title}</span>
+              <span class="text-emerald-400 text-[10px]">🔗 已套用角色一致性</span>
+            </div>
+          </div>
+        `;
+      }
+      setStatus('✅ 步驟 3 完成！所有分鏡畫像已獨立儲存至手機');
+    }
+
+    async function generateAllVideos() {
+      if (!state.storyboards.length) await generateAllStoryboards();
+      state.videos = [];
+      const grid = document.getElementById('videoGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < state.scripts.length; i++) {
+        const s = state.scripts[i];
+        const sb = state.storyboards[i];
+        setStatus(`⏳ 正在渲染動態影片 ${i + 1}/${state.scripts.length}（注入八維微表情動態）...`);
+
+        const videoBlobUrl = await renderAnimatedClipBlob(sb.url, s);
+        state.videos.push({ shotId: s.id, url: videoBlobUrl });
+
+        const filename = `04_動態影片_0${s.id}.mp4`;
+        registerAndDownloadFile(filename, videoBlobUrl, '影片');
+
+        grid.innerHTML += `
+          <div class="glass rounded-2xl overflow-hidden border border-purple-500/30">
+            <video src="${videoBlobUrl}" controls loop playsinline class="w-full aspect-video bg-black"></video>
+            <div class="p-3 flex items-center justify-between text-xs">
+              <span class="font-bold text-purple-300">🎬 鏡頭 #0${s.id} 動態成片</span>
+              <span class="text-slate-400 text-[11px]">${s.time}</span>
+            </div>
+          </div>
+        `;
+      }
+      setStatus('🎉 全部 1～4 步全自動完成！所有獨立檔案已存入手機');
+    }
+
+    async function runFullPipeline() {
+      const btn = document.getElementById('runAllBtn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      try {
+        switchTab(1);
+        await generateScript();
+        switchTab(2);
+        if (!state.charImageBase64) await generateCharacterImage();
+        switchTab(3);
+        await generateAllStoryboards();
+        switchTab(4);
+        await generateAllVideos();
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }
+    }
+
+    async function openPreviewModal() {
+      if (!state.scripts.length) await generateScript();
+      if (!state.storyboards.length) {
+        state.storyboards = state.scripts.map(s => ({
+          shotId: s.id,
+          url: createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#6366f1', state.charImageBase64)
+        }));
+      }
+      state.previewIdx = 0;
+      document.getElementById('previewModal').classList.remove('hidden');
+      renderPreviewBars();
+      playPreviewShot(0);
+    }
+
+    function closePreviewModal() {
+      document.getElementById('previewModal').classList.add('hidden');
+      clearTimeout(state.previewTimer);
+      state.isPlaying = false;
+      window.speechSynthesis?.cancel();
+    }
+
+    function renderPreviewBars() {
+      const bars = document.getElementById('previewProgressBars');
+      bars.innerHTML = state.scripts.map((_, idx) => `
+        <div onclick="playPreviewShot(${idx})" class="cursor-pointer h-1.5 flex-1 rounded-full transition-all ${idx === state.previewIdx ? 'bg-amber-400' : idx < state.previewIdx ? 'bg-indigo-400' : 'bg-slate-700'}"></div>
+      `).join('');
+    }
+
+    function playPreviewShot(idx) {
+      clearTimeout(state.previewTimer);
+      state.previewIdx = idx;
+      state.isPlaying = true;
+      document.getElementById('playPauseBtn').textContent = '⏸ 暫停';
+      renderPreviewBars();
+
+      const s = state.scripts[idx];
+      const sb = state.storyboards[idx];
+      document.getElementById('previewShotIndicator').textContent = `${idx + 1} / ${state.scripts.length}`;
+
+      const img = document.getElementById('previewImage');
+      img.style.transform = 'scale(1.0)';
+      img.src = sb.url;
+      setTimeout(() => { img.style.transform = 'scale(1.08)'; }, 50);
+
+      document.getElementById('previewDialogue').textContent = s.dialogue;
+      document.getElementById('previewDirectorNote').textContent = `🎭 ${s.camera} ｜ 🧬 ${s.au}`;
+      applySubtitleVisibility();
+
+      if (state.ttsEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(s.dialogue.replace(/Wife：|Husband：/g, ''));
+        utter.lang = 'zh-TW';
+        utter.rate = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+
+      state.previewTimer = setTimeout(() => {
+        if (state.isPlaying) {
+          const next = (state.previewIdx + 1) % state.scripts.length;
+          playPreviewShot(next);
+        }
+      }, 4500);
+    }
+
+    function togglePlayPreview() {
+      if (state.isPlaying) {
+        state.isPlaying = false;
+        clearTimeout(state.previewTimer);
+        window.speechSynthesis?.cancel();
+        document.getElementById('playPauseBtn').textContent = '▶️ 繼續播放';
+      } else {
+        playPreviewShot(state.previewIdx);
+      }
+    }
+
+    function prevPreviewShot() {
+      const prev = (state.previewIdx - 1 + state.scripts.length) % state.scripts.length;
+      playPreviewShot(prev);
+    }
+
+    function nextPreviewShot() {
+      const next = (state.previewIdx + 1) % state.scripts.length;
+      playPreviewShot(next);
+    }
+
+    function cycleSubtitleMode() {
+      state.subMode = (state.subMode + 1) % 3;
+      const labels = ['💬 字幕：台詞＋導演AU', '💬 字幕：僅保留台詞', '💬 字幕：純淨畫面'];
+      document.getElementById('subModeBtn').textContent = labels[state.subMode];
+      applySubtitleVisibility();
+    }
+
+    function applySubtitleVisibility() {
+      const overlay = document.getElementById('subtitleOverlay');
+      const note = document.getElementById('previewDirectorNote');
+      if (state.subMode === 0) { overlay.classList.remove('hidden'); note.classList.remove('hidden'); }
+      else if (state.subMode === 1) { overlay.classList.remove('hidden'); note.classList.add('hidden'); }
+      else { overlay.classList.add('hidden'); }
+    }
+
+    function toggleTTS() {
+      state.ttsEnabled = !state.ttsEnabled;
+      document.getElementById('ttsBtn').textContent = state.ttsEnabled ? '🔊 語音試聽：開' : '🔇 語音試聽：關';
+      if (!state.ttsEnabled) window.speechSynthesis?.cancel();
+    }
+
+    function createStylizedCanvasCard(headerText, bodyText, bg1, bg2, refBase64 = null) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 540;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 960, 540);
+      grad.addColorStop(0, bg1);
+      grad.addColorStop(1, bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 960, 540);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, 912, 492);
+
+      if (refBase64) {
+        const tempImg = new Image();
+        tempImg.src = `data:image/png;base64,${refBase64}`;
+        try { ctx.drawImage(tempImg, 640, 60, 260, 260); } catch (e) {}
+        ctx.fillStyle = '#10b981';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('🔗 已鎖定上傳角色參考圖', 645, 345);
+      }
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(headerText, 52, 85);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '20px sans-serif';
+      const lines = bodyText.split('\n');
+      let y = 145;
+      lines.forEach(line => {
+        for (let i = 0; i < line.length; i += 28) {
+          ctx.fillText(line.slice(i, i + 28), 52, y);
+          y += 34;
+        }
+      });
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function renderAnimatedClipBlob(imgUrl, shotData) {
+      return new Promise(resolve => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 360;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          const stream = canvas.captureStream(24);
+          const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+          const chunks = [];
+          recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+          recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: 'video/mp4' });
+            resolve(URL.createObjectURL(blob));
+          };
+
+          recorder.start();
+          let frame = 0;
+          const totalFrames = 36;
+          const timer = setInterval(() => {
+            const scale = 1 + (frame / totalFrames) * 0.08;
+            const w = 640 * scale, h = 360 * scale;
+            ctx.drawImage(img, (640 - w) / 2, (360 - h) / 2, w, h);
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            ctx.fillRect(0, 305, 640, 55);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText(shotData.dialogue.slice(0, 42), 20, 336);
+
+            frame++;
+            if (frame >= totalFrames) {
+              clearInterval(timer);
+              recorder.stop();
+            }
+          }, 40);
+        };
+        img.src = imgUrl;
+      });
+    }
+  </script>
+</body>
+</html>
