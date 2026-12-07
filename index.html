@@ -22,7 +22,7 @@
       <span class="text-xl">🎬</span>
       <div>
         <h1 class="text-sm font-bold tracking-wide text-white">AI Cinema Studio Pro</h1>
-        <p id="modeBadge" class="text-[10px] text-emerald-400">● 混合雙模式就緒（八維微表情引擎）</p>
+        <p id="modeBadge" class="text-[10px] text-emerald-400">● 混合雙模式就緒（角色圖鎖定修復版）</p>
       </div>
     </div>
     <div class="flex items-center gap-2">
@@ -52,7 +52,7 @@
         <button onclick="saveSettings()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">儲存設定</button>
       </div>
       <p class="text-[11px] text-slate-400 leading-relaxed">
-        關閉「免金鑰模式」並填入 API Key 後，將真實調用 <b>gemini-2.5-flash</b>（八維腳本）、<b>gemini-2.5-flash-image</b>（帶入角色圖參考生分鏡）與 <b>veo-2.0-generate-001</b>（圖生影片）。
+        關閉「免金鑰模式」並填入 API Key 後，將真實調用 <b>gemini-2.5-flash</b>（八維腳本）與 <b>gemini-2.5-flash-image</b>（強制帶入角色參考圖生成分鏡）。
       </p>
     </div>
   </section>
@@ -73,7 +73,7 @@
       class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
       <span>⚡ 一鍵全自動執行 1～4 步並獨立存檔</span>
     </button>
-    <p id="statusBar" class="text-[11px] text-center text-slate-400 mt-1.5">準備就緒｜支援手機相簿上傳角色圖與自動獨立下載</p>
+    <p id="statusBar" class="text-[11px] text-center text-slate-400 mt-1.5">準備就緒｜請先在步驟 2 上傳相簿角色圖，再執行全自動生成</p>
   </div>
 
   <!-- 主內容區 -->
@@ -121,7 +121,7 @@
       <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white">🧑‍🎨 步驟 2：角色圖檔建立與一致性鎖定</h2>
-          <span id="charBindBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">● 預設 Q 版夫妻</span>
+          <span id="charBindBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">● 等待載入角色圖</span>
         </div>
 
         <textarea id="charDesc" rows="3"
@@ -143,7 +143,7 @@
         <div id="charPreviewCard" class="rounded-xl bg-slate-900/90 border border-slate-700 p-3 space-y-2">
           <div class="flex items-center justify-between text-[11px]">
             <span class="text-slate-300 font-medium">當前鎖定角色參考圖</span>
-            <span id="charStatusTag" class="text-amber-400">尚未載入圖檔（將使用預設生成）</span>
+            <span id="charStatusTag" class="text-amber-400">尚未載入圖檔</span>
           </div>
           <div id="charImgContainer" class="w-full aspect-video rounded-lg bg-slate-950 flex items-center justify-center overflow-hidden border border-slate-800">
             <span class="text-xs text-slate-500">請從手機相簿上傳，或點擊 AI 生成角色圖</span>
@@ -159,7 +159,16 @@
           <h2 class="text-sm font-bold text-white">🖼️ 步驟 3：分鏡畫像生成</h2>
           <span id="refStatusPill" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[10px]">未綁定角色圖</span>
         </div>
-        <p class="text-[11px] text-slate-400">自動帶入步驟 1 的鏡頭語言與步驟 2 的角色圖檔（<code class="text-indigo-300">inlineData</code> 視覺一致性鎖定），逐鏡生成並獨立存檔。</p>
+
+        <!-- 步驟3頂部直接顯示已綁定的角色參考縮圖，讓使用者確認100%帶入 -->
+        <div id="step3RefBanner" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30">
+          <img id="step3RefThumb" src="" class="w-14 h-14 rounded-lg object-cover border border-emerald-400/50 shrink-0" />
+          <div class="text-[11px] space-y-0.5">
+            <p class="text-emerald-300 font-bold">✅ 已成功鎖定你的角色參考圖！</p>
+            <p class="text-slate-300">生成每一張分鏡畫像時，都會自動帶入左側這張角色圖維持人物外觀一致。</p>
+          </div>
+        </div>
+
         <button onclick="generateAllStoryboards()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold active:scale-95">
           🖼️ 批量生成所有分鏡畫像並自動下載 (.png)
         </button>
@@ -171,7 +180,7 @@
     <section id="step4" class="hidden space-y-3">
       <div class="glass rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-bold text-white">🎥 步驟 4：八維微表情動態影片生成</h2>
-        <p class="text-[11px] text-slate-400">自動結合分鏡首幀圖 ＋ FACS AU 面部肌肉編碼動態指令，逐鏡渲染影片並獨立儲存至手機檔案。</p>
+        <p class="text-[11px] text-slate-400">自動結合帶入角色後的分鏡首幀圖 ＋ FACS AU 面部肌肉編碼動態指令，逐鏡渲染影片並獨立儲存至手機檔案。</p>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="generateAllVideos()" class="py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold active:scale-95">
             🎬 批量生成所有影片 (.mp4)
@@ -245,6 +254,7 @@
       apiKey: localStorage.getItem('gemini_api_key') || '',
       mockMode: localStorage.getItem('gemini_mock_mode') !== 'false',
       charImageBase64: null,
+      charDataUrl: null,
       charMimeType: 'image/png',
       scripts: [],
       storyboards: [],
@@ -291,10 +301,10 @@
     function updateModeBadge() {
       const badge = document.getElementById('modeBadge');
       if (!state.mockMode && state.apiKey) {
-        badge.textContent = '● 真實 Gemini + Veo API 連線模式';
+        badge.textContent = '● 真實 Gemini 多圖參考生圖模式';
         badge.className = 'text-[10px] text-indigo-400';
       } else {
-        badge.textContent = '● 免金鑰工作台 / 本地模擬渲染模式';
+        badge.textContent = '● 免金鑰工作台 / 本地角色合成模式';
         badge.className = 'text-[10px] text-emerald-400';
       }
     }
@@ -315,6 +325,17 @@
 
     function setStatus(msg) {
       document.getElementById('statusBar').textContent = msg;
+    }
+
+    // 輔助：非同步載入圖片（解決 Canvas 畫不出非同步圖片的核心問題）
+    function loadImageAsync(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = err => reject(err);
+        img.src = src;
+      });
     }
 
     function registerAndDownloadFile(filename, blobUrl, typeLabel) {
@@ -359,14 +380,17 @@
 
     async function downloadAllSequential() {
       if (!state.files.length) return alert('目前還沒有生成任何檔案喔！請先點擊「一鍵全自動執行」。');
-      setStatus(`⏳ 正在依序獨立下載 ${state.files.length} 個檔案（防手機攔截間隔）...`);
+      setStatus(`⏳ 正在依序獨立下載 ${state.files.length} 個檔案...`);
       for (let i = 0; i < state.files.length; i++) {
         triggerSingleDownload(state.files[i].filename, state.files[i].url);
         await new Promise(r => setTimeout(r, 650));
       }
-      setStatus(`✅ 已完成 ${state.files.length} 個獨立檔案下載！請至手機「下載項目」查看`);
+      setStatus(`✅ 已完成 ${state.files.length} 個獨立檔案下載！`);
     }
 
+    // ==========================================
+    // 步驟 1：八維表演腳本生成
+    // ==========================================
     async function generateScript() {
       const count = parseInt(document.getElementById('shotCount').value, 10);
       const topic = document.getElementById('storyPrompt').value.trim();
@@ -388,11 +412,10 @@
           state.scripts = JSON.parse(rawText);
         } catch (e) {
           console.error(e);
-          alert('API 呼叫失敗，已自動切換為內建八維腳本範本繼續執行。');
           state.scripts = defaultShots.slice(0, count);
         }
       } else {
-        await new Promise(r => setTimeout(r, 500));
+        await new Promise(r => setTimeout(r, 400));
         state.scripts = defaultShots.slice(0, count);
       }
 
@@ -421,15 +444,18 @@
       `).join('');
     }
 
+    // ==========================================
+    // 步驟 2：手機相簿上傳修復 + 同步更新步驟 3 綁定狀態
+    // ==========================================
     function handleCharImageUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-      setStatus('⏳ 正在讀取並最佳化手機相簿角色圖...');
+      setStatus('⏳ 正在讀取並解碼手機相簿角色圖...');
 
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
+      reader.onload = async function(e) {
+        try {
+          const img = await loadImageAsync(e.target.result);
           const canvas = document.createElement('canvas');
           const maxDim = 1024;
           let w = img.width, h = img.height;
@@ -443,25 +469,33 @@
           ctx.drawImage(img, 0, 0, w, h);
 
           const dataUrl = canvas.toDataURL('image/png');
+          state.charDataUrl = dataUrl;
           state.charImageBase64 = dataUrl.split(',')[1];
           state.charMimeType = 'image/png';
 
-          updateCharacterPreviewUI(dataUrl, `已上傳手機圖檔 (${file.name})`);
+          updateCharacterPreviewUI(dataUrl, `已上傳相簿圖檔 (${w}×${h})`);
           registerAndDownloadFile('02_鎖定角色參考圖.png', dataUrl, '角色圖');
-          setStatus('✅ 角色圖上傳成功！後續生成分鏡將自動帶入此圖維持一致性');
-        };
-        img.src = e.target.result;
+          setStatus('✅ 角色圖上傳並綁定成功！步驟 3 生成分鏡將完整帶入此圖');
+        } catch (err) {
+          alert('圖片讀取失敗，請換一張 JPG 或 PNG 照片試試看！');
+        }
       };
       reader.readAsDataURL(file);
     }
 
     function updateCharacterPreviewUI(dataUrl, label) {
+      // 更新步驟 2 UI
       document.getElementById('charImgContainer').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-contain" />`;
       document.getElementById('charStatusTag').textContent = `✅ ${label}`;
       document.getElementById('charStatusTag').className = 'text-emerald-400 font-bold';
       document.getElementById('charBindBadge').textContent = '🔗 已綁定角色參考圖';
-      document.getElementById('refStatusPill').textContent = '🔗 已綁定步驟2角色圖參考';
+      document.getElementById('charBindBadge').className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+
+      // 同步更新步驟 3 頂部確認橫幅與縮圖
+      document.getElementById('refStatusPill').textContent = '🔗 已綁定步驟2角色圖';
       document.getElementById('refStatusPill').className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+      document.getElementById('step3RefBanner').classList.remove('hidden');
+      document.getElementById('step3RefThumb').src = dataUrl;
     }
 
     async function generateCharacterImage() {
@@ -474,31 +508,37 @@
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: `Character turnaround sheet, front side back view, clean studio background: ${desc}` }] }] })
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Character turnaround sheet, front side back view, clean studio background: ${desc}` }] }],
+              generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+            })
           });
           const data = await res.json();
           const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
           if (part) {
-            state.charImageBase64 = part.inlineData.data;
             state.charMimeType = part.inlineData.mimeType || 'image/png';
-            dataUrl = `data:${state.charMimeType};base64,${state.charImageBase64}`;
+            dataUrl = `data:${state.charMimeType};base64,${part.inlineData.data}`;
           }
         } catch (e) { console.error(e); }
       }
 
       if (!dataUrl) {
-        dataUrl = createStylizedCanvasCard('角色設定三視圖 (Character Sheet)', desc, '#1e1b4b', '#4f46e5');
-        state.charImageBase64 = dataUrl.split(',')[1];
+        dataUrl = await createStylizedCanvasCard('角色設定三視圖 (Character Sheet)', desc, '#1e1b4b', '#4f46e5', null);
       }
 
+      state.charDataUrl = dataUrl;
+      state.charImageBase64 = dataUrl.split(',')[1];
       updateCharacterPreviewUI(dataUrl, 'AI 角色三視圖已生成並鎖定');
       registerAndDownloadFile('02_角色設定三視圖.png', dataUrl, '角色圖');
       setStatus('✅ 步驟 2 完成！角色圖已獨立存檔並綁定至分鏡管線');
     }
 
+    // ==========================================
+    // 步驟 3：真正非同步帶入角色圖生成分鏡畫像
+    // ==========================================
     async function generateAllStoryboards() {
       if (!state.scripts.length) await generateScript();
-      if (!state.charImageBase64) await generateCharacterImage();
+      if (!state.charDataUrl) await generateCharacterImage();
 
       state.storyboards = [];
       const grid = document.getElementById('storyboardGrid');
@@ -506,31 +546,37 @@
 
       for (let i = 0; i < state.scripts.length; i++) {
         const s = state.scripts[i];
-        setStatus(`⏳ 正在生成分鏡圖 ${i + 1}/${state.scripts.length}（已帶入角色參考圖）...`);
+        setStatus(`⏳ 正在生成分鏡圖 ${i + 1}/${state.scripts.length}（已帶入你的角色圖）...`);
         let imgUrl = '';
 
         if (!state.mockMode && state.apiKey) {
           try {
             const parts = [
               { inlineData: { mimeType: state.charMimeType, data: state.charImageBase64 } },
-              { text: `Keep exact character appearances, faces, glasses, hair, and polo shirts from the attached reference sheet. Scene shot: ${s.prompt}` }
+              { text: `Use the exact characters shown in the attached reference image (keep their exact faces, hair, glasses, and outfits). Generate a cinematic movie frame for this scene: ${s.prompt}` }
             ];
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${state.apiKey}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts }] })
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+              })
             });
             const data = await res.json();
             const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
             if (imgPart) {
               imgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+            } else {
+              console.warn('API 未回傳圖片，改用本地角色合成引擎:', data);
             }
           } catch (e) { console.error(e); }
         }
 
+        // 本地渲染或備援時，使用 await 確保 100% 畫入你上傳的角色圖
         if (!imgUrl) {
-          await new Promise(r => setTimeout(r, 350));
-          imgUrl = createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#7c3aed', state.charImageBase64);
+          await new Promise(r => setTimeout(r, 250));
+          imgUrl = await createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#4338ca', state.charDataUrl);
         }
 
         state.storyboards.push({ shotId: s.id, url: imgUrl });
@@ -542,14 +588,17 @@
             <img src="${imgUrl}" class="w-full aspect-video object-cover" />
             <div class="p-3 flex items-center justify-between text-xs">
               <span class="font-bold text-white">#0${s.id} ${s.title}</span>
-              <span class="text-emerald-400 text-[10px]">🔗 已套用角色一致性</span>
+              <span class="text-emerald-400 text-[10px]">🔗 已帶入角色圖</span>
             </div>
           </div>
         `;
       }
-      setStatus('✅ 步驟 3 完成！所有分鏡畫像已獨立儲存至手機');
+      setStatus('✅ 步驟 3 完成！所有帶入角色的分鏡畫像已獨立儲存');
     }
 
+    // ==========================================
+    // 步驟 4：生成影片
+    // ==========================================
     async function generateAllVideos() {
       if (!state.storyboards.length) await generateAllStoryboards();
       state.videos = [];
@@ -559,7 +608,7 @@
       for (let i = 0; i < state.scripts.length; i++) {
         const s = state.scripts[i];
         const sb = state.storyboards[i];
-        setStatus(`⏳ 正在渲染動態影片 ${i + 1}/${state.scripts.length}（注入八維微表情動態）...`);
+        setStatus(`⏳ 正在渲染動態影片 ${i + 1}/${state.scripts.length}...`);
 
         const videoBlobUrl = await renderAnimatedClipBlob(sb.url, s);
         state.videos.push({ shotId: s.id, url: videoBlobUrl });
@@ -588,7 +637,7 @@
         switchTab(1);
         await generateScript();
         switchTab(2);
-        if (!state.charImageBase64) await generateCharacterImage();
+        if (!state.charDataUrl) await generateCharacterImage();
         switchTab(3);
         await generateAllStoryboards();
         switchTab(4);
@@ -599,13 +648,17 @@
       }
     }
 
+    // ==========================================
+    // 🎬 互動式影片預覽模式
+    // ==========================================
     async function openPreviewModal() {
       if (!state.scripts.length) await generateScript();
       if (!state.storyboards.length) {
-        state.storyboards = state.scripts.map(s => ({
-          shotId: s.id,
-          url: createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#6366f1', state.charImageBase64)
-        }));
+        state.storyboards = [];
+        for (const s of state.scripts) {
+          const url = await createStylizedCanvasCard(`分鏡 #0${s.id}｜${s.title}`, `${s.dialogue}\n[${s.au}]`, '#0f172a', '#4338ca', state.charDataUrl);
+          state.storyboards.push({ shotId: s.id, url });
+        }
       }
       state.previewIdx = 0;
       document.getElementById('previewModal').classList.remove('hidden');
@@ -705,7 +758,8 @@
       if (!state.ttsEnabled) window.speechSynthesis?.cancel();
     }
 
-    function createStylizedCanvasCard(headerText, bodyText, bg1, bg2, refBase64 = null) {
+    // 非同步繪製分鏡圖（確保角色圖 100% 完整繪入並保持原比例不變形）
+    async function createStylizedCanvasCard(headerText, bodyText, bg1, bg2, refDataUrl = null) {
       const canvas = document.createElement('canvas');
       canvas.width = 960;
       canvas.height = 540;
@@ -717,31 +771,49 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 960, 540);
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
       ctx.lineWidth = 2;
       ctx.strokeRect(24, 24, 912, 492);
 
-      if (refBase64) {
-        const tempImg = new Image();
-        tempImg.src = `data:image/png;base64,${refBase64}`;
-        try { ctx.drawImage(tempImg, 640, 60, 260, 260); } catch (e) {}
-        ctx.fillStyle = '#10b981';
-        ctx.font = 'bold 16px sans-serif';
-        ctx.fillText('🔗 已鎖定上傳角色參考圖', 645, 345);
+      // 等比例完整繪入上傳的角色圖
+      if (refDataUrl) {
+        try {
+          const refImg = await loadImageAsync(refDataUrl);
+          const boxX = 590, boxY = 55, boxW = 320, boxH = 360;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+          ctx.fillRect(boxX - 8, boxY - 8, boxW + 16, boxH + 46);
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(boxX - 8, boxY - 8, boxW + 16, boxH + 46);
+
+          const ratio = Math.min(boxW / refImg.width, boxH / refImg.height);
+          const drawW = refImg.width * ratio;
+          const drawH = refImg.height * ratio;
+          const drawX = boxX + (boxW - drawW) / 2;
+          const drawY = boxY + (boxH - drawH) / 2;
+          ctx.drawImage(refImg, drawX, drawY, drawW, drawH);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText('🔗 已帶入鎖定角色參考圖', boxX + 55, boxY + boxH + 24);
+        } catch (e) {
+          console.error('繪製角色參考圖失敗:', e);
+        }
       }
 
       ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 28px sans-serif';
-      ctx.fillText(headerText, 52, 85);
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(headerText, 48, 82);
 
       ctx.fillStyle = '#f8fafc';
-      ctx.font = '20px sans-serif';
+      ctx.font = '19px sans-serif';
+      const maxChars = refDataUrl ? 24 : 40;
       const lines = bodyText.split('\n');
-      let y = 145;
+      let y = 138;
       lines.forEach(line => {
-        for (let i = 0; i < line.length; i += 28) {
-          ctx.fillText(line.slice(i, i + 28), 52, y);
-          y += 34;
+        for (let i = 0; i < line.length; i += maxChars) {
+          ctx.fillText(line.slice(i, i + maxChars), 48, y);
+          y += 32;
         }
       });
 
@@ -749,43 +821,41 @@
     }
 
     function renderAnimatedClipBlob(imgUrl, shotData) {
-      return new Promise(resolve => {
+      return new Promise(async resolve => {
         const canvas = document.createElement('canvas');
         canvas.width = 640;
         canvas.height = 360;
         const ctx = canvas.getContext('2d');
-        const img = new Image();
-        img.onload = () => {
-          const stream = canvas.captureStream(24);
-          const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-          const chunks = [];
-          recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-          recorder.onstop = () => {
-            const blob = new Blob(chunks, { type: 'video/mp4' });
-            resolve(URL.createObjectURL(blob));
-          };
+        const img = await loadImageAsync(imgUrl);
 
-          recorder.start();
-          let frame = 0;
-          const totalFrames = 36;
-          const timer = setInterval(() => {
-            const scale = 1 + (frame / totalFrames) * 0.08;
-            const w = 640 * scale, h = 360 * scale;
-            ctx.drawImage(img, (640 - w) / 2, (360 - h) / 2, w, h);
-            ctx.fillStyle = 'rgba(0,0,0,0.55)';
-            ctx.fillRect(0, 305, 640, 55);
-            ctx.fillStyle = '#fff';
-            ctx.font = 'bold 14px sans-serif';
-            ctx.fillText(shotData.dialogue.slice(0, 42), 20, 336);
-
-            frame++;
-            if (frame >= totalFrames) {
-              clearInterval(timer);
-              recorder.stop();
-            }
-          }, 40);
+        const stream = canvas.captureStream(24);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/mp4' });
+          resolve(URL.createObjectURL(blob));
         };
-        img.src = imgUrl;
+
+        recorder.start();
+        let frame = 0;
+        const totalFrames = 36;
+        const timer = setInterval(() => {
+          const scale = 1 + (frame / totalFrames) * 0.08;
+          const w = 640 * scale, h = 360 * scale;
+          ctx.drawImage(img, (640 - w) / 2, (360 - h) / 2, w, h);
+          ctx.fillStyle = 'rgba(0,0,0,0.6)';
+          ctx.fillRect(0, 305, 640, 55);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.fillText(shotData.dialogue.slice(0, 42), 20, 336);
+
+          frame++;
+          if (frame >= totalFrames) {
+            clearInterval(timer);
+            recorder.stop();
+          }
+        }, 40);
       });
     }
   </script>
