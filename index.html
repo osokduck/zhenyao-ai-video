@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Cinema Studio｜Flow + Grok 免API批量自動化工作台</title>
+  <title>AI Cinema Studio｜多平台免API批量自動化工作台</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
@@ -16,20 +16,35 @@
 </head>
 <body class="min-h-screen pb-28">
 
-  <!-- 頂部導航列 -->
-  <header class="sticky top-0 z-40 glass px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <span class="text-xl">🚀</span>
-      <div>
-        <h1 class="text-sm font-bold tracking-wide text-white">Flow + Grok 批量自動化工作台</h1>
-        <p class="text-[10px] text-emerald-400 font-medium">● 免 API 費用｜八維表演公式 × 長時段雙軌擴充</p>
+  <!-- 頂部導航列：多平台免費圖生視頻快捷入口 -->
+  <header class="sticky top-0 z-40 glass px-4 py-3 space-y-2">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🚀</span>
+        <div>
+          <h1 class="text-sm font-bold tracking-wide text-white">Flow + 多平台免費批量工作台</h1>
+          <p class="text-[10px] text-emerald-400 font-medium">● 免 API 費用｜八維表演公式 × A/B雙軌免費配額分流</p>
+        </div>
       </div>
     </div>
-    <div class="flex items-center gap-1.5">
-      <a href="https://labs.google/fx/tools/flow" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300 text-xs font-bold">
-        Flow ↗
+    <!-- 免費平台一鍵直達列 -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] font-bold">
+      <a href="https://labs.google/fx/tools/flow" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300">
+        Flow 生圖/Veo ↗
       </a>
-      <a href="https://grok.com/" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-purple-600/20 border border-purple-400/40 text-purple-300 text-xs font-bold">
+      <a href="https://dreamina.capcut.com/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300">
+        即夢 Seedance ↗
+      </a>
+      <a href="https://pixverse.ai/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300">
+        PixVerse ↗
+      </a>
+      <a href="https://vidou.ai/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+        Vidou 無限免登入 ↗
+      </a>
+      <a href="https://flyne.ai/free-image-to-video/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-300">
+        Flyne 首尾幀 ↗
+      </a>
+      <a href="https://grok.com/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300">
         Grok ↗
       </a>
     </div>
@@ -41,7 +56,7 @@
       <button onclick="switchTab(1)" id="tabBtn1" class="tab-active py-2 rounded-xl transition">1.劇本規劃</button>
       <button onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.角色設定</button>
       <button onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.Flow生圖</button>
-      <button onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.Grok影片</button>
+      <button onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.多平台影片</button>
     </div>
   </nav>
 
@@ -49,9 +64,9 @@
   <div class="px-4 pt-3">
     <button onclick="generateAllPackages()"
       class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
-      <span>⚡ 一鍵生成全套指令並獨立下載 4 個檔案</span>
+      <span>⚡ 一鍵生成全套指令並獨立下載 5 個分類檔案</span>
     </button>
-    <p id="statusBar" class="text-[11px] text-center text-slate-300 mt-1.5">免 API 費用｜輸出格式已專為 Flow / Grok Automation 插件最佳化</p>
+    <p id="statusBar" class="text-[11px] text-center text-slate-300 mt-1.5">已自動將 B軌(演技特寫) 與 A軌(無限免登入空鏡) 分流輸出，徹底解決免費額度不足</p>
   </div>
 
   <!-- 主內容區 -->
@@ -76,12 +91,12 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-[11px] text-slate-400 block mb-1">分鏡規模（雙軌自動擴充）</label>
+            <label class="text-[11px] text-slate-400 block mb-1">分鏡規模（雙軌自動分流）</label>
             <select id="shotMode" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
-              <option value="8">8 鏡（48秒 核心B軌演技版）</option>
-              <option value="24" selected>24 鏡（約2.5分鐘 劇情+生活空鏡）</option>
-              <option value="48">48 鏡（約5分鐘 YouTube中長片）</option>
-              <option value="80">80 鏡（約8分鐘 完整長片批量包）</option>
+              <option value="8">8 鏡（48秒 純B軌演技版）</option>
+              <option value="24" selected>24 鏡（8鏡B軌 + 16鏡A軌）</option>
+              <option value="48">48 鏡（8鏡B軌 + 40鏡A軌）</option>
+              <option value="80">80 鏡（8鏡B軌 + 72鏡A軌）</option>
             </select>
           </div>
           <div>
@@ -129,7 +144,6 @@
           </div>
         </div>
 
-        <!-- 手機相簿參考圖預覽（方便核對已存好的角色圖） -->
         <div class="pt-1">
           <label for="charRefCheck" class="cursor-pointer w-full py-2.5 px-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium flex items-center justify-center gap-2">
             <span>🖼️ 載入已存好的 3D 角色圖做畫面核對（選填）</span>
@@ -171,30 +185,47 @@
       </div>
     </section>
 
-    <!-- STEP 4: Grok 批量圖生視頻代碼塊 -->
-    <section id="step4" class="hidden space-y-3">
-      <div class="glass rounded-2xl p-4 space-y-3">
+    <!-- STEP 4: 多平台免費圖生視頻分流代碼塊 -->
+    <section id="step4" class="hidden space-y-4">
+      <!-- B 軌：高精細微表情演技專用 -->
+      <div class="glass rounded-2xl p-4 space-y-3 border border-amber-500/30">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-white">🎥 步驟 4：Grok 批量圖生視頻代碼塊</h2>
-          <span id="grokCountTag" class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px]">0 條動態指令</span>
+          <h2 class="text-sm font-bold text-amber-300">🎭 B軌（8鏡核心演技）→ 即夢 / PixVerse / Flow</h2>
+          <span id="bTrackCountTag" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px]">8 條演技指令</span>
         </div>
-
-        <div class="bg-purple-950/40 border border-purple-500/30 rounded-xl p-2.5 text-[11px] text-purple-200 space-y-1">
-          <p class="font-bold">💡 Grok Automation 插件演技渲染設定建議：</p>
-          <p>• 每條皆包含 <b>0-2s 起始 → 2-4.5s 峰值 → 4.5-6s 消退</b> 與 <b>FACS AU 肌肉微表情</b>。</p>
-          <p>• 因為微表情指令較精細，建議將隨機延遲調高至 <b>35 – 50 秒</b>，避免渲染未完成就跳下一鏡。</p>
-        </div>
-
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          包含完整 <b>0-2s → 2-4.5s → 4.5-6s</b> 與 <b>FACS AU 肌肉微表情</b>，建議集中使用 <b>即夢 Dreamina (Seedance 2.5)</b>、<b>PixVerse</b> 或 <b>Google Flow</b> 的每日免費積分生成，確保眼神與嘴型演技精準。
+        </p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyText('grokCodeBlock')" class="py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold active:scale-95">
-            📋 一鍵複製全部動態指令
+          <button onclick="copyText('bTrackCodeBlock')" class="py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
+            📋 複製 B軌演技指令
           </button>
-          <button onclick="downloadSingleStepFile('grok')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
-            ⬇️ 獨立下載 Grok.txt
+          <button onclick="downloadSingleStepFile('btrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold active:scale-95">
+            ⬇️ 下載 B軌_演技影片.txt
           </button>
         </div>
+        <textarea id="bTrackCodeBlock" rows="7" readonly
+          class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
+      </div>
 
-        <textarea id="grokCodeBlock" rows="12" readonly
+      <!-- A 軌：無限免費免登入平台專用 -->
+      <div class="glass rounded-2xl p-4 space-y-3 border border-emerald-500/30">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-emerald-300">🌿 A軌（生活空鏡補位）→ Vidou / Flyne 無限免費</h2>
+          <span id="aTrackCountTag" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]">0 條空鏡指令</span>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          環境光影與細節過場鏡頭，直接丟入免登入無限制的 <b>Vidou AI</b> 或 <b>Flyne AI</b> 免費批量生成，<b>完全不消耗任何帳號積分</b>！
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyText('aTrackCodeBlock')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
+            📋 複製 A軌空鏡指令
+          </button>
+          <button onclick="downloadSingleStepFile('atrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
+            ⬇️ 下載 A軌_免費空鏡.txt
+          </button>
+        </div>
+        <textarea id="aTrackCodeBlock" rows="7" readonly
           class="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
       </div>
     </section>
@@ -226,7 +257,6 @@
       files: []
     };
 
-    // B 軌：8 個核心八維演技劇情鏡頭（骨幹）
     const coreBTrackShots = [
       {
         track: 'B軌-核心演技',
@@ -235,7 +265,7 @@
         action: 'Wife 抱胸挑眉；Husband 拍背包突然僵住，視線往左上方飄移回想。',
         au: 'Wife: AU2+AU12(B) / Husband: AU5+AU23',
         imgPrompt: 'medium shot in a cozy home entryway. The 3D chibi woman in a black polo shirt with white crest leans against the door with arms crossed, raising one eyebrow playfully. The 3D chibi man in glasses and light gray polo shirt freezes with one hand on his backpack zipper, looking upward as if suddenly remembering something.',
-        vidPrompt: '0-2s: The chibi woman slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while the man pats his backpack confidently. 2-4.5s: The man\'s smile abruptly vanishes into pressed lips (AU23), eyelids widening slightly (AU5) as he freezes in realization. 4.5-6s: His eyes dart upward in thought while the woman chuckles softly. Constraint: Subtle natural breathing, no exaggerated cartoon sweat drops. Static medium camera.'
+        vidPrompt: '0-2s: The chibi woman slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while the man pats his backpack confidently. 2-4.5s: The man's smile abruptly vanishes into pressed lips (AU23), eyelids widening slightly (AU5) as he freezes in realization. 4.5-6s: His eyes dart upward in thought while the woman chuckles softly. Constraint: Subtle natural breathing, no exaggerated cartoon sweat drops. Static medium camera.'
       },
       {
         track: 'B軌-核心演技',
@@ -271,7 +301,7 @@
         action: 'Husband 單手拍桌猛然前傾，語速加快並在「誰」字微破音，說完喘粗氣。',
         au: 'Husband: AU4(D)+AU7(C)+AU26',
         imgPrompt: 'medium close-up of the 3D chibi man in glasses and light gray polo shirt at the dining table. His eyebrows are knitted tightly downward in frustration, leaning abruptly forward with one hand resting heavily on the table, mouth open mid-argument.',
-        vidPrompt: '0-2s: The chibi man\'s expression shifts from shock to defensive frustration, brows pulling sharply down (AU4, intensity D) and lower eyelids tightening (AU7). 2-4.5s: He leans abruptly forward, placing one hand firmly on the table as he speaks rapidly with tense jaw movement (AU26). 4.5-6s: He stops speaking abruptly, holding his forward posture with visible heavy breathing. Constraint: Keep facial proportions stable, no table distortion. Slight handheld camera shake.'
+        vidPrompt: '0-2s: The chibi man's expression shifts from shock to defensive frustration, brows pulling sharply down (AU4, intensity D) and lower eyelids tightening (AU7). 2-4.5s: He leans abruptly forward, placing one hand firmly on the table as he speaks rapidly with tense jaw movement (AU26). 4.5-6s: He stops speaking abruptly, holding his forward posture with visible heavy breathing. Constraint: Keep facial proportions stable, no table distortion. Slight handheld camera shake.'
       },
       {
         track: 'B軌-核心演技',
@@ -302,7 +332,6 @@
       }
     ];
 
-    // A 軌：生活細節與情緒過場空鏡庫（供長時段影片自動穿插擴充）
     const aTrackCutaways = [
       { title: '生活空鏡：陽光灑落玄關鞋櫃與帆布袋', img: 'close-up of a folded canvas tote bag resting beside keys on a wooden entryway console table, warm morning sunbeams casting soft window shadows, peaceful cozy home atmosphere.', vid: 'Gentle morning sunlight shifts slowly across the wooden console table and canvas bag, subtle dust motes floating in the air. Slow cinematic push-in camera.' },
       { title: '生活細節：客廳角落疊放的網購紙箱', img: 'medium close-up of two neatly taped brown cardboard delivery boxes sitting on a warm wooden living room floor next to a potted indoor monstera plant, soft daylight.', vid: 'Soft natural window light flickers gently as plant leaves sway slightly beside the stacked delivery boxes. Slow pan camera.' },
@@ -339,7 +368,7 @@
       el.select();
       el.setSelectionRange(0, 99999);
       navigator.clipboard.writeText(el.value).then(() => {
-        setStatus('✅ 已複製到剪貼簿！可直接貼入插件批量框');
+        setStatus('✅ 已複製到剪貼簿！可直接貼入對應免費平台使用');
       });
     }
 
@@ -355,7 +384,6 @@
       reader.readAsDataURL(file);
     }
 
-    // 建構全套雙軌分鏡資料
     function buildAllData(triggerDownload = false) {
       const targetCount = parseInt(document.getElementById('shotMode').value, 10);
       const style = document.getElementById('visualStyle').value.trim();
@@ -384,11 +412,11 @@
             const cut = aTrackCutaways[(i + k) % aTrackCutaways.length];
             assembled.push({
               id: counter++,
-              track: 'A軌-生活空鏡',
+              track: 'A軌-免費空鏡',
               title: cut.title,
               dialogue: '（環境音效 / 輕柔背景音樂過場）',
               action: '環境光影與細節物件微幅動態',
-              au: 'N/A（空鏡過場）',
+              au: 'N/A（丟入 Vidou / Flyne 無限免費生成）',
               fullImgPrompt: `${style}, ${cut.img} ${ratio}.`,
               fullVidPrompt: cut.vid
             });
@@ -420,25 +448,34 @@
     function renderScriptCards() {
       const container = document.getElementById('scriptResultList');
       container.innerHTML = state.shots.map(s => `
-        <div class="glass rounded-2xl p-3 space-y-1 border ${s.track.includes('B軌') ? 'border-emerald-500/30' : 'border-slate-800'}">
+        <div class="glass rounded-2xl p-3 space-y-1 border ${s.track.includes('B軌') ? 'border-amber-500/30' : 'border-slate-800'}">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold ${s.track.includes('B軌') ? 'text-emerald-300' : 'text-slate-300'}">#${String(s.id).padStart(2, '0')} ${s.title}</span>
+            <span class="text-xs font-bold ${s.track.includes('B軌') ? 'text-amber-300' : 'text-emerald-300'}">#${String(s.id).padStart(2, '0')} ${s.title}</span>
             <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${s.track}</span>
           </div>
           <p class="text-xs text-white">${s.dialogue}</p>
-          ${s.track.includes('B軌') ? `<p class="text-[11px] text-amber-300 font-mono">🧬 ${s.au}</p>` : ''}
+          <p class="text-[11px] text-slate-400 font-mono">🧬 ${s.au}</p>
         </div>
       `).join('');
     }
 
     function renderCodeBlocks() {
       const flowText = state.shots.map(s => `[Shot ${String(s.id).padStart(2, '0')}] ${s.fullImgPrompt}`).join('\n\n');
-      const grokText = state.shots.map(s => `[Shot ${String(s.id).padStart(2, '0')} Video] ${s.fullVidPrompt}`).join('\n\n');
+      const bShots = state.shots.filter(s => s.track.includes('B軌'));
+      const aShots = state.shots.filter(s => s.track.includes('A軌'));
+
+      const bText = bShots.map(s => `[Shot ${String(s.id).padStart(2, '0')} - B軌演技] ${s.fullVidPrompt}`).join('\n\n');
+      const aText = aShots.length
+        ? aShots.map(s => `[Shot ${String(s.id).padStart(2, '0')} - A軌空鏡] ${s.fullVidPrompt}`).join('\n\n')
+        : '（目前選擇 8 鏡純演技模式，若需自動生成 A 軌空鏡，請於步驟 1 切換為 24 / 48 / 80 鏡）';
 
       document.getElementById('flowCodeBlock').value = flowText;
-      document.getElementById('grokCodeBlock').value = grokText;
-      document.getElementById('flowCountTag').textContent = `${state.shots.length} 條生圖指令（已空行分隔）`;
-      document.getElementById('grokCountTag').textContent = `${state.shots.length} 條動態指令（含八維拍點）`;
+      document.getElementById('bTrackCodeBlock').value = bText;
+      document.getElementById('aTrackCodeBlock').value = aText;
+
+      document.getElementById('flowCountTag').textContent = `${state.shots.length} 條生圖指令`;
+      document.getElementById('bTrackCountTag').textContent = `${bShots.length} 條核心演技指令`;
+      document.getElementById('aTrackCountTag').textContent = `${aShots.length} 條無限免費空鏡指令`;
     }
 
     function registerAndDownload(filename, content, typeLabel) {
@@ -477,23 +514,28 @@
       } else if (stepType === 'flow') {
         registerAndDownload('03_Google_Flow_批量生圖提示詞.txt', document.getElementById('flowCodeBlock').value, 'Flow生圖');
         setStatus('✅ 已獨立下載：03_Google_Flow_批量生圖提示詞.txt');
-      } else if (stepType === 'grok') {
-        registerAndDownload('04_Grok_批量圖生視頻提示詞.txt', document.getElementById('grokCodeBlock').value, 'Grok影片');
-        setStatus('✅ 已獨立下載：04_Grok_批量圖生視頻提示詞.txt');
+      } else if (stepType === 'btrack') {
+        registerAndDownload('04A_即夢PixVerse_B軌演技影片指令.txt', document.getElementById('bTrackCodeBlock').value, 'B軌演技');
+        setStatus('✅ 已獨立下載：04A_即夢PixVerse_B軌演技影片指令.txt');
+      } else if (stepType === 'atrack') {
+        registerAndDownload('04B_VidouFlyne_A軌免費空鏡指令.txt', document.getElementById('aTrackCodeBlock').value, 'A軌空鏡');
+        setStatus('✅ 已獨立下載：04B_VidouFlyne_A軌免費空鏡指令.txt');
       }
     }
 
     async function generateAllPackages() {
       buildAllData(false);
-      setStatus('⏳ 正在自動生成並依序獨立存檔 4 個專案檔案...');
+      setStatus('⏳ 正在自動生成並依序獨立存檔 5 個分類專案檔案...');
       downloadSingleStepFile('script');
       await new Promise(r => setTimeout(r, 600));
       downloadSingleStepFile('char');
       await new Promise(r => setTimeout(r, 600));
       downloadSingleStepFile('flow');
       await new Promise(r => setTimeout(r, 600));
-      downloadSingleStepFile('grok');
-      setStatus('🎉 4 個獨立檔案已全數生成並下載至手機！');
+      downloadSingleStepFile('btrack');
+      await new Promise(r => setTimeout(r, 600));
+      downloadSingleStepFile('atrack');
+      setStatus('🎉 5 個獨立分類檔案已全數生成並下載至手機！');
     }
 
     function renderVault() {
