@@ -8,7 +8,7 @@
   <style>
     * { -webkit-tap-highlight-color: transparent; }
     body { background-color: #0b0f19; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .glass { background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass { background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .tab-active { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
@@ -23,28 +23,28 @@
         <span class="text-xl">🚀</span>
         <div>
           <h1 class="text-sm font-bold tracking-wide text-white">Flow + 多平台免費批量工作台</h1>
-          <p class="text-[10px] text-emerald-400 font-medium">● 免 API 費用｜八維表演公式 × A/B雙軌免費配額分流</p>
+          <p class="text-[10px] text-emerald-400 font-medium">● 語法已修復｜免 API 費用 × 八維表演公式 × 雙軌分流</p>
         </div>
       </div>
     </div>
     <!-- 免費平台一鍵直達列 -->
     <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] font-bold">
-      <a href="https://labs.google/fx/tools/flow" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300">
+      <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-600/20 border border-blue-400/40 text-blue-300">
         Flow 生圖/Veo ↗
       </a>
-      <a href="https://dreamina.capcut.com/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300">
+      <a href="https://dreamina.capcut.com/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300">
         即夢 Seedance ↗
       </a>
-      <a href="https://pixverse.ai/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300">
+      <a href="https://pixverse.ai/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300">
         PixVerse ↗
       </a>
-      <a href="https://vidou.ai/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+      <a href="https://vidou.ai/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
         Vidou 無限免登入 ↗
       </a>
-      <a href="https://flyne.ai/free-image-to-video/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-300">
+      <a href="https://flyne.ai/free-image-to-video/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-300">
         Flyne 首尾幀 ↗
       </a>
-      <a href="https://grok.com/" target="_blank" class="shrink-0 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300">
+      <a href="https://grok.com/" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300">
         Grok ↗
       </a>
     </div>
@@ -53,20 +53,20 @@
   <!-- 步驟切換分頁 -->
   <nav class="px-4 pt-3">
     <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 text-[11px] font-medium">
-      <button onclick="switchTab(1)" id="tabBtn1" class="tab-active py-2 rounded-xl transition">1.劇本規劃</button>
-      <button onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.角色設定</button>
-      <button onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.Flow生圖</button>
-      <button onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.多平台影片</button>
+      <button type="button" onclick="switchTab(1)" id="tabBtn1" class="tab-active py-2 rounded-xl transition">1.劇本規劃</button>
+      <button type="button" onclick="switchTab(2)" id="tabBtn2" class="py-2 rounded-xl text-slate-400 transition">2.角色設定</button>
+      <button type="button" onclick="switchTab(3)" id="tabBtn3" class="py-2 rounded-xl text-slate-400 transition">3.Flow生圖</button>
+      <button type="button" onclick="switchTab(4)" id="tabBtn4" class="py-2 rounded-xl text-slate-400 transition">4.多平台影片</button>
     </div>
   </nav>
 
   <!-- 一鍵全自動生成並獨立存檔 -->
   <div class="px-4 pt-3">
-    <button onclick="generateAllPackages()"
+    <button type="button" onclick="generateAllPackages()"
       class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
-      <span>⚡ 一鍵生成全套指令並獨立下載 5 個分類檔案</span>
+      <span>⚡ 一鍵生成全套指令並存入底部檔案庫</span>
     </button>
-    <p id="statusBar" class="text-[11px] text-center text-slate-300 mt-1.5">已自動將 B軌(演技特寫) 與 A軌(無限免登入空鏡) 分流輸出，徹底解決免費額度不足</p>
+    <p id="statusBar" class="text-[11px] text-center text-slate-300 mt-1.5">系統就緒｜支持一鍵複製代碼塊與 iPhone 原生儲存檔案</p>
   </div>
 
   <!-- 主內容區 -->
@@ -77,7 +77,7 @@
       <div class="glass rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white">📝 步驟 1：八維表演劇本與長時段擴充</h2>
-          <select id="aspectRatio" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
+          <select id="aspectRatio" onchange="buildAllData(false)" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
             <option value="16:9">16:9 YouTube橫式</option>
             <option value="9:16">9:16 Shorts直式</option>
           </select>
@@ -92,7 +92,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="text-[11px] text-slate-400 block mb-1">分鏡規模（雙軌自動分流）</label>
-            <select id="shotMode" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <select id="shotMode" onchange="buildAllData(false)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
               <option value="8">8 鏡（48秒 純B軌演技版）</option>
               <option value="24" selected>24 鏡（8鏡B軌 + 16鏡A軌）</option>
               <option value="48">48 鏡（8鏡B軌 + 40鏡A軌）</option>
@@ -101,13 +101,13 @@
           </div>
           <div>
             <label class="text-[11px] text-slate-400 block mb-1">3D 視覺風格鎖定</label>
-            <input id="visualStyle" type="text" value="3D blind-box chibi animation style, smooth clay render, warm cozy lighting"
+            <input id="visualStyle" type="text" onchange="buildAllData(false)" value="3D blind-box chibi animation style, smooth clay render, warm cozy lighting"
               class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-emerald-300" />
           </div>
         </div>
 
-        <button onclick="buildAllData(true)" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold active:scale-95">
-          ✨ 生成分鏡腳本並獨立下載 (.txt)
+        <button type="button" onclick="buildAllData(true)" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold active:scale-95">
+          ✨ 重新整理分鏡腳本並存檔 (.txt)
         </button>
       </div>
 
@@ -130,7 +130,7 @@
           <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-indigo-300">👨 Husband（男主角 3D 三視圖 Prompt）</span>
-              <button onclick="copyText('husbandPrompt')" class="px-2 py-1 rounded bg-slate-800 text-[11px] text-emerald-400 font-bold">📋 複製</button>
+              <button type="button" onclick="copyText('husbandPrompt')" class="px-2.5 py-1 rounded bg-slate-800 text-[11px] text-emerald-400 font-bold active:scale-95">📋 複製</button>
             </div>
             <textarea id="husbandPrompt" rows="3" class="w-full bg-slate-950 p-2 rounded-lg text-[11px] text-slate-200 border border-slate-800">Character turnaround sheet (front, side, back view), 3D blind-box chibi man, short neat black hair, rectangular dark-rimmed glasses, light gray polo shirt with dark chest crest, dark pants, clean neutral studio background, smooth clay render texture.</textarea>
           </div>
@@ -138,7 +138,7 @@
           <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-pink-300">👩 Wife（女主角 3D 三視圖 Prompt）</span>
-              <button onclick="copyText('wifePrompt')" class="px-2 py-1 rounded bg-slate-800 text-[11px] text-emerald-400 font-bold">📋 複製</button>
+              <button type="button" onclick="copyText('wifePrompt')" class="px-2.5 py-1 rounded bg-slate-800 text-[11px] text-emerald-400 font-bold active:scale-95">📋 複製</button>
             </div>
             <textarea id="wifePrompt" rows="3" class="w-full bg-slate-950 p-2 rounded-lg text-[11px] text-slate-200 border border-slate-800">Character turnaround sheet (front, side, back view), 3D blind-box chibi woman, slender melon-seed face shape, large expressive eyes, fuller lips, long straight dark brown hair with side-swept bangs, black polo shirt with white chest crest, dark blue pants, clean neutral studio background, smooth clay render texture.</textarea>
           </div>
@@ -172,11 +172,11 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyText('flowCodeBlock')" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold active:scale-95">
+          <button type="button" onclick="copyText('flowCodeBlock')" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold active:scale-95">
             📋 一鍵複製全部生圖指令
           </button>
-          <button onclick="downloadSingleStepFile('flow')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
-            ⬇️ 獨立下載 Flow.txt
+          <button type="button" onclick="downloadSingleStepFile('flow')" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
+            💾 儲存 Flow.txt
           </button>
         </div>
 
@@ -197,11 +197,11 @@
           包含完整 <b>0-2s → 2-4.5s → 4.5-6s</b> 與 <b>FACS AU 肌肉微表情</b>，建議集中使用 <b>即夢 Dreamina (Seedance 2.5)</b>、<b>PixVerse</b> 或 <b>Google Flow</b> 的每日免費積分生成，確保眼神與嘴型演技精準。
         </p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyText('bTrackCodeBlock')" class="py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
+          <button type="button" onclick="copyText('bTrackCodeBlock')" class="py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
             📋 複製 B軌演技指令
           </button>
-          <button onclick="downloadSingleStepFile('btrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold active:scale-95">
-            ⬇️ 下載 B軌_演技影片.txt
+          <button type="button" onclick="downloadSingleStepFile('btrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold active:scale-95">
+            💾 儲存 B軌_演技影片.txt
           </button>
         </div>
         <textarea id="bTrackCodeBlock" rows="7" readonly
@@ -218,11 +218,11 @@
           環境光影與細節過場鏡頭，直接丟入免登入無限制的 <b>Vidou AI</b> 或 <b>Flyne AI</b> 免費批量生成，<b>完全不消耗任何帳號積分</b>！
         </p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="copyText('aTrackCodeBlock')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
+          <button type="button" onclick="copyText('aTrackCodeBlock')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
             📋 複製 A軌空鏡指令
           </button>
-          <button onclick="downloadSingleStepFile('atrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
-            ⬇️ 下載 A軌_免費空鏡.txt
+          <button type="button" onclick="downloadSingleStepFile('atrack')" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold active:scale-95">
+            💾 儲存 A軌_免費空鏡.txt
           </button>
         </div>
         <textarea id="aTrackCodeBlock" rows="7" readonly
@@ -239,12 +239,12 @@
         <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold" id="fileCountBadge">0 個獨立檔案</span>
         <span class="text-xs text-slate-300">點擊展開手機獨立檔案庫 ▲</span>
       </div>
-      <button onclick="downloadAllSequential()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
-        ⬇️ 依序全存手機
+      <button type="button" onclick="toggleVaultDrawer()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold active:scale-95">
+        📂 查看並儲存檔案
       </button>
     </div>
 
-    <div id="vaultDrawer" class="hidden mt-3 max-h-52 overflow-y-auto space-y-1.5 pt-2 border-t border-slate-800">
+    <div id="vaultDrawer" class="hidden mt-3 max-h-60 overflow-y-auto space-y-1.5 pt-2 border-t border-slate-800">
       <div id="fileVaultList" class="space-y-1.5 text-xs">
         <p class="text-slate-500 text-center py-3">尚未產生檔案，點擊上方綠色按鈕即可一鍵生成並存檔</p>
       </div>
@@ -259,117 +259,125 @@
 
     const coreBTrackShots = [
       {
-        track: 'B軌-核心演技',
-        title: '拌嘴起手式：玄關出門前',
-        dialogue: 'Wife：「你確定環保袋有放包包？」 Husband：「拜託，我是那種會忘記的人嗎——呃，等一下。」',
-        action: 'Wife 抱胸挑眉；Husband 拍背包突然僵住，視線往左上方飄移回想。',
-        au: 'Wife: AU2+AU12(B) / Husband: AU5+AU23',
-        imgPrompt: 'medium shot in a cozy home entryway. The 3D chibi woman in a black polo shirt with white crest leans against the door with arms crossed, raising one eyebrow playfully. The 3D chibi man in glasses and light gray polo shirt freezes with one hand on his backpack zipper, looking upward as if suddenly remembering something.',
-        vidPrompt: '0-2s: The chibi woman slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while the man pats his backpack confidently. 2-4.5s: The man's smile abruptly vanishes into pressed lips (AU23), eyelids widening slightly (AU5) as he freezes in realization. 4.5-6s: His eyes dart upward in thought while the woman chuckles softly. Constraint: Subtle natural breathing, no exaggerated cartoon sweat drops. Static medium camera.'
+        track: "B軌-核心演技",
+        title: "拌嘴起手式：玄關出門前",
+        dialogue: "Wife：「你確定環保袋有放包包？」 Husband：「拜託，我是那種會忘記的人嗎——呃，等一下。」",
+        action: "Wife 抱胸挑眉；Husband 拍背包突然僵住，視線往左上方飄移回想。",
+        au: "Wife: AU2+AU12(B) / Husband: AU5+AU23",
+        imgPrompt: "medium shot in a cozy home entryway. The 3D chibi woman in a black polo shirt with white crest leans against the door with arms crossed, raising one eyebrow playfully. The 3D chibi man in glasses and light gray polo shirt freezes with one hand on his backpack zipper, looking upward as if suddenly remembering something.",
+        vidPrompt: "0-2s: The chibi woman slowly raises one eyebrow (AU2) with a knowing smirk (AU12) while the man pats his backpack confidently. 2-4.5s: The man's smile abruptly vanishes into pressed lips (AU23), eyelids widening slightly (AU5) as he freezes in realization. 4.5-6s: His eyes dart upward in thought while the woman chuckles softly. Constraint: Subtle natural breathing, no exaggerated cartoon sweat drops. Static medium camera."
       },
       {
-        track: 'B軌-核心演技',
-        title: '玩笑試探：沙發快遞攻防',
-        dialogue: 'Husband：「這兩個箱子……該不會又是買一送一吧？」 Wife：「這是幫家裡省錢，你不懂啦！」',
-        action: 'Husband 晃紙箱前傾試探；Wife 抱緊抱枕當盾牌，睜大眼嘟嘴裝無辜。',
-        au: 'Husband: AU1 / Wife: AU5(B)+AU12+AU17',
-        imgPrompt: 'medium shot in a warm living room. The 3D chibi man in glasses and light gray polo shirt holds two cardboard delivery boxes, leaning forward with a teasing half-smile. The 3D chibi woman in a black polo shirt sits on the sofa hugging a cushion tightly to her chest, widening her big eyes and pouting her full lips innocently.',
-        vidPrompt: '0-2s: The chibi man shakes the delivery boxes gently, tilting his head with raised inner eyebrows (AU1) in a teasing tone. 2-4.5s: The chibi woman widens her large eyes (AU5) and pouts her full lips (AU17), hugging the cushion closer and leaning slightly back. 4.5-6s: She quickly looks down at her phone to dodge his gaze while hiding a tiny smile. Constraint: Keep cushion and hands solid without morphing. Slow push-in camera.'
+        track: "B軌-核心演技",
+        title: "玩笑試探：沙發快遞攻防",
+        dialogue: "Husband：「這兩個箱子……該不會又是買一送一吧？」 Wife：「這是幫家裡省錢，你不懂啦！」",
+        action: "Husband 晃紙箱前傾試探；Wife 抱緊抱枕當盾牌，睜大眼嘟嘴裝無辜。",
+        au: "Husband: AU1 / Wife: AU5(B)+AU12+AU17",
+        imgPrompt: "medium shot in a warm living room. The 3D chibi man in glasses and light gray polo shirt holds two cardboard delivery boxes, leaning forward with a teasing half-smile. The 3D chibi woman in a black polo shirt sits on the sofa hugging a cushion tightly to her chest, widening her big eyes and pouting her full lips innocently.",
+        vidPrompt: "0-2s: The chibi man shakes the delivery boxes gently, tilting his head with raised inner eyebrows (AU1) in a teasing tone. 2-4.5s: The chibi woman widens her large eyes (AU5) and pouts her full lips (AU17), hugging the cushion closer and leaning slightly back. 4.5-6s: She quickly looks down at her phone to dodge his gaze while hiding a tiny smile. Constraint: Keep cushion and hands solid without morphing. Slow push-in camera."
       },
       {
-        track: 'B軌-核心演技',
-        title: '觀念溝通（起）：餐桌記帳分歧',
-        dialogue: 'Husband：「我不是不讓你買，只是這個月固定支出真的超標了。」',
-        action: 'Husband 收起笑容，雙手交握放桌上，身體前傾誠懇說理，說完輕嘆口氣。',
-        au: 'Husband: AU4(B)+AU17+AU25',
-        imgPrompt: 'over-the-shoulder close-up at a wooden dining table. The 3D chibi man in glasses and light gray polo shirt leans forward with clasped hands on the table, brows slightly furrowed in a serious, calm expression, looking sincerely at the woman.',
-        vidPrompt: '0-2s: The chibi man keeps his face calm and serious, brows gently knitted together (AU4, intensity B) as he begins speaking calmly. 2-4.5s: He leans slightly forward over the table, maintaining steady eye contact with controlled lip movement (AU25). 4.5-6s: He finishes speaking, pauses, and lets out a subtle, gentle sigh while waiting. Constraint: Keep glasses aligned, no aggressive hand gestures. Static close-up camera.'
+        track: "B軌-核心演技",
+        title: "觀念溝通（起）：餐桌記帳分歧",
+        dialogue: "Husband：「我不是不讓你買，只是這個月固定支出真的超標了。」",
+        action: "Husband 收起笑容，雙手交握放桌上，身體前傾誠懇說理，說完輕嘆口氣。",
+        au: "Husband: AU4(B)+AU17+AU25",
+        imgPrompt: "over-the-shoulder close-up at a wooden dining table. The 3D chibi man in glasses and light gray polo shirt leans forward with clasped hands on the table, brows slightly furrowed in a serious, calm expression, looking sincerely at the woman.",
+        vidPrompt: "0-2s: The chibi man keeps his face calm and serious, brows gently knitted together (AU4, intensity B) as he begins speaking calmly. 2-4.5s: He leans slightly forward over the table, maintaining steady eye contact with controlled lip movement (AU25). 4.5-6s: He finishes speaking, pauses, and lets out a subtle, gentle sigh while waiting. Constraint: Keep glasses aligned, no aggressive hand gestures. Static close-up camera."
       },
       {
-        track: 'B軌-核心演技',
-        title: '觀念溝通（承）：情緒價值反擊',
-        dialogue: 'Wife：「你每次只看數字！我買的這些哪一樣不是為了這個家？」',
-        action: 'Wife 先垂眼吞嚥 1 秒，隨即抬眼直視，肩膀微聳向後靠上椅背。',
-        au: 'Wife: AU1+AU4(C)+AU15(B)+AU23',
-        imgPrompt: 'close-up of the 3D chibi woman with a slender melon-seed face, large eyes, and full lips, wearing a black polo shirt. Sitting at the dining table, she leans back slightly with tense shoulders, inner eyebrows raised in quiet hurt and frustration, corners of her mouth slightly downturned.',
-        vidPrompt: '0-2s: The chibi woman looks down silently for a second and swallows subtly, shoulders slightly tensed. 2-4.5s: She lifts her gaze to look directly at him, inner eyebrows lifting and drawing together in hurt (AU1+AU4, intensity C), corners of her mouth pulling slightly down (AU15). 4.5-6s: She finishes speaking and presses her lips firmly together (AU23), chest rising gently. Constraint: Eyes glisten slightly, but tears must not fall. Slow push-in camera.'
+        track: "B軌-核心演技",
+        title: "觀念溝通（承）：情緒價值反擊",
+        dialogue: "Wife：「你每次只看數字！我買的這些哪一樣不是為了這個家？」",
+        action: "Wife 先垂眼吞嚥 1 秒，隨即抬眼直視，肩膀微聳向後靠上椅背。",
+        au: "Wife: AU1+AU4(C)+AU15(B)+AU23",
+        imgPrompt: "close-up of the 3D chibi woman with a slender melon-seed face, large eyes, and full lips, wearing a black polo shirt. Sitting at the dining table, she leans back slightly with tense shoulders, inner eyebrows raised in quiet hurt and frustration, corners of her mouth slightly downturned.",
+        vidPrompt: "0-2s: The chibi woman looks down silently for a second and swallows subtly, shoulders slightly tensed. 2-4.5s: She lifts her gaze to look directly at him, inner eyebrows lifting and drawing together in hurt (AU1+AU4, intensity C), corners of her mouth pulling slightly down (AU15). 4.5-6s: She finishes speaking and presses her lips firmly together (AU23), chest rising gently. Constraint: Eyes glisten slightly, but tears must not fall. Slow push-in camera."
       },
       {
-        track: 'B軌-核心演技',
-        title: '吵架升溫（轉）：防禦機制爆發',
-        dialogue: 'Husband：「我省吃儉用是為了誰？上個月你說要換家電我也沒說半句話啊！」',
-        action: 'Husband 單手拍桌猛然前傾，語速加快並在「誰」字微破音，說完喘粗氣。',
-        au: 'Husband: AU4(D)+AU7(C)+AU26',
-        imgPrompt: 'medium close-up of the 3D chibi man in glasses and light gray polo shirt at the dining table. His eyebrows are knitted tightly downward in frustration, leaning abruptly forward with one hand resting heavily on the table, mouth open mid-argument.',
-        vidPrompt: '0-2s: The chibi man's expression shifts from shock to defensive frustration, brows pulling sharply down (AU4, intensity D) and lower eyelids tightening (AU7). 2-4.5s: He leans abruptly forward, placing one hand firmly on the table as he speaks rapidly with tense jaw movement (AU26). 4.5-6s: He stops speaking abruptly, holding his forward posture with visible heavy breathing. Constraint: Keep facial proportions stable, no table distortion. Slight handheld camera shake.'
+        track: "B軌-核心演技",
+        title: "吵架升溫（轉）：防禦機制爆發",
+        dialogue: "Husband：「我省吃儉用是為了誰？上個月你說要換家電我也沒說半句話啊！」",
+        action: "Husband 單手拍桌猛然前傾，語速加快並在「誰」字微破音，說完喘粗氣。",
+        au: "Husband: AU4(D)+AU7(C)+AU26",
+        imgPrompt: "medium close-up of the 3D chibi man in glasses and light gray polo shirt at the dining table. His eyebrows are knitted tightly downward in frustration, leaning abruptly forward with one hand resting heavily on the table, mouth open mid-argument.",
+        vidPrompt: "0-2s: The chibi man's expression shifts from shock to defensive frustration, brows pulling sharply down (AU4, intensity D) and lower eyelids tightening (AU7). 2-4.5s: He leans abruptly forward, placing one hand firmly on the table as he speaks rapidly with tense jaw movement (AU26). 4.5-6s: He stops speaking abruptly, holding his forward posture with visible heavy breathing. Constraint: Keep facial proportions stable, no table distortion. Slight handheld camera shake."
       },
       {
-        track: 'B軌-核心演技',
-        title: '吵架冷戰：背對背沉默低氣壓',
-        dialogue: '（無台詞｜時鐘滴答聲與極輕鼻息嘆氣）',
-        action: '兩人背對背坐沙發兩端；Wife 手指摳抱枕邊緣，眼神餘光悄悄瞥向後方。',
-        au: 'Wife: AU15(B) / Husband: AU4 漸消退',
-        imgPrompt: 'wide-medium shot of the living room sofa. The 3D chibi woman in a black polo shirt sits on the left end facing away, looking down quietly with a melancholic expression, picking at a cushion. In the softly blurred background on the right, the 3D chibi man sits facing the opposite way, rubbing his forehead.',
-        vidPrompt: '0-2s: Quiet stillness in the living room; the chibi woman sits facing away, her gaze lowered with slightly downturned mouth corners (AU15). 2-4.5s: Her fingers subtly fidget with the edge of the sofa cushion while she exhales a soft sigh; in the background, the man lowers his hand from his forehead. 4.5-6s: She shifts her eyes slightly toward the corner to glance back at him without turning her head. Constraint: Very slow, quiet pacing, no sudden turns. Static wide-medium camera.'
+        track: "B軌-核心演技",
+        title: "吵架冷戰：背對背沉默低氣壓",
+        dialogue: "（無台詞｜時鐘滴答聲與極輕鼻息嘆氣）",
+        action: "兩人背對背坐沙發兩端；Wife 手指摳抱枕邊緣，眼神餘光悄悄瞥向後方。",
+        au: "Wife: AU15(B) / Husband: AU4 漸消退",
+        imgPrompt: "wide-medium shot of the living room sofa. The 3D chibi woman in a black polo shirt sits on the left end facing away, looking down quietly with a melancholic expression, picking at a cushion. In the softly blurred background on the right, the 3D chibi man sits facing the opposite way, rubbing his forehead.",
+        vidPrompt: "0-2s: Quiet stillness in the living room; the chibi woman sits facing away, her gaze lowered with slightly downturned mouth corners (AU15). 2-4.5s: Her fingers subtly fidget with the edge of the sofa cushion while she exhales a soft sigh; in the background, the man lowers his hand from his forehead. 4.5-6s: She shifts her eyes slightly toward the corner to glance back at him without turning her head. Constraint: Very slow, quiet pacing, no sudden turns. Static wide-medium camera."
       },
       {
-        track: 'B軌-核心演技',
-        title: '破冰和解：一盤草莓的無聲台階',
-        dialogue: 'Husband：「……剛才語氣太衝了，吃點水果，你最愛的草莓。」',
-        action: 'Husband 輕手輕腳端草莓放茶几，雙手微搓偷瞄 Wife 臉色。',
-        au: 'Husband: AU1(B)+AU12(A)',
-        imgPrompt: 'medium shot by the living room coffee table. The 3D chibi man in glasses and light gray polo shirt bends slightly forward, gently placing a white plate of fresh red strawberries on the table, looking toward the woman with a soft, apologetic half-smile.',
-        vidPrompt: '0-2s: The chibi man walks carefully to the coffee table and bends down slowly to set the plate of strawberries down. 2-4.5s: He straightens up slightly, raising his inner eyebrows gently (AU1, intensity B) with a cautious, apologetic smile (AU12, intensity A) as he speaks softly. 4.5-6s: He clasps his hands lightly in front of himself, glancing at the woman nervously waiting for her reaction. Constraint: Smooth gentle body motion, keep strawberries detailed. Slow pan camera.'
+        track: "B軌-核心演技",
+        title: "破冰和解：一盤草莓的無聲台階",
+        dialogue: "Husband：「……剛才語氣太衝了，吃點水果，你最愛的草莓。」",
+        action: "Husband 輕手輕腳端草莓放茶几，雙手微搓偷瞄 Wife 臉色。",
+        au: "Husband: AU1(B)+AU12(A)",
+        imgPrompt: "medium shot by the living room coffee table. The 3D chibi man in glasses and light gray polo shirt bends slightly forward, gently placing a white plate of fresh red strawberries on the table, looking toward the woman with a soft, apologetic half-smile.",
+        vidPrompt: "0-2s: The chibi man walks carefully to the coffee table and bends down slowly to set the plate of strawberries down. 2-4.5s: He straightens up slightly, raising his inner eyebrows gently (AU1, intensity B) with a cautious, apologetic smile (AU12, intensity A) as he speaks softly. 4.5-6s: He clasps his hands lightly in front of himself, glancing at the woman nervously waiting for her reaction. Constraint: Smooth gentle body motion, keep strawberries detailed. Slow pan camera."
       },
       {
-        track: 'B軌-核心演技',
-        title: '甜蜜收尾：嘴硬心軟的拌嘴和解',
-        dialogue: 'Wife：「哼，看在草莓的份上原諒你……下不為例喔！」',
-        action: 'Wife 嘴角失守揚起笑意，叉起草莓吃一口並用肩膀輕撞 Husband。',
-        au: 'Wife: AU6+AU12(C)',
-        imgPrompt: 'medium close-up on the sofa. The 3D chibi woman in a black polo shirt holds a fork with a strawberry, turning toward the man with a playful, tsundere smile, her large eyes curved happily and full lips smiling. The 3D chibi man sits beside her smiling warmly.',
-        vidPrompt: '0-2s: The chibi woman keeps a mock-serious pouting face (AU23) for a moment before her full lips soften into a smile. 2-4.5s: She takes a bite of a strawberry, her cheeks lifting (AU6) and large eyes curving happily as she turns toward the man with a playful smile (AU12, intensity C). 4.5-6s: She playfully nudges his shoulder with hers while both share a warm, relaxed laugh. Constraint: Natural joyful expression, warm consistent lighting. Static medium close-up camera.'
+        track: "B軌-核心演技",
+        title: "甜蜜收尾：嘴硬心軟的拌嘴和解",
+        dialogue: "Wife：「哼，看在草莓的份上原諒你……下不為例喔！」",
+        action: "Wife 嘴角失守揚起笑意，叉起草莓吃一口並用肩膀輕撞 Husband。",
+        au: "Wife: AU6+AU12(C)",
+        imgPrompt: "medium close-up on the sofa. The 3D chibi woman in a black polo shirt holds a fork with a strawberry, turning toward the man with a playful, tsundere smile, her large eyes curved happily and full lips smiling. The 3D chibi man sits beside her smiling warmly.",
+        vidPrompt: "0-2s: The chibi woman keeps a mock-serious pouting face (AU23) for a moment before her full lips soften into a smile. 2-4.5s: She takes a bite of a strawberry, her cheeks lifting (AU6) and large eyes curving happily as she turns toward the man with a playful smile (AU12, intensity C). 4.5-6s: She playfully nudges his shoulder with hers while both share a warm, relaxed laugh. Constraint: Natural joyful expression, warm consistent lighting. Static medium close-up camera."
       }
     ];
 
     const aTrackCutaways = [
-      { title: '生活空鏡：陽光灑落玄關鞋櫃與帆布袋', img: 'close-up of a folded canvas tote bag resting beside keys on a wooden entryway console table, warm morning sunbeams casting soft window shadows, peaceful cozy home atmosphere.', vid: 'Gentle morning sunlight shifts slowly across the wooden console table and canvas bag, subtle dust motes floating in the air. Slow cinematic push-in camera.' },
-      { title: '生活細節：客廳角落疊放的網購紙箱', img: 'medium close-up of two neatly taped brown cardboard delivery boxes sitting on a warm wooden living room floor next to a potted indoor monstera plant, soft daylight.', vid: 'Soft natural window light flickers gently as plant leaves sway slightly beside the stacked delivery boxes. Slow pan camera.' },
-      { title: '情緒鋪墊：餐桌上的手寫記帳本與熱咖啡', img: 'top-down angled close-up of an open household budget notebook with a pen and a steaming ceramic mug of coffee on a warm oak dining table, cozy evening lamp glow.', vid: 'Delicate wisps of steam rise slowly from the ceramic coffee mug beside the open budget notebook in warm evening light. Static macro close-up.' },
-      { title: '氛圍過場：牆上掛鐘秒針滴答走動', img: 'close-up of a minimalist wooden wall clock in a softly lit cozy living room during twilight, warm amber lamp light contrasting with cool blue evening window tint.', vid: 'The thin second hand of the wall clock ticks forward steadily in the quiet room, subtle ambient light shift. Static close-up camera.' },
-      { title: '和解細節：廚房流理台清洗新鮮紅草莓', img: 'macro close-up of fresh red strawberries being rinsed in a white ceramic colander under gentle running water droplets in a warm sunlit kitchen.', vid: 'Crystal water droplets glisten and roll off the bright red strawberries as the colander is gently lifted. Slow motion close-up.' },
-      { title: '溫暖收尾：客廳落地窗外的傍晚晚霞', img: 'wide shot looking past a cozy living room sofa toward a large window showing a warm golden-pink sunset sky over a quiet neighborhood.', vid: 'Warm golden sunset clouds drift slowly outside the window while cozy indoor lamp light illuminates the room. Slow tilt-up camera.' }
+      { title: "生活空鏡：陽光灑落玄關鞋櫃與帆布袋", img: "close-up of a folded canvas tote bag resting beside keys on a wooden entryway console table, warm morning sunbeams casting soft window shadows, peaceful cozy home atmosphere.", vid: "Gentle morning sunlight shifts slowly across the wooden console table and canvas bag, subtle dust motes floating in the air. Slow cinematic push-in camera." },
+      { title: "生活細節：客廳角落疊放的網購紙箱", img: "medium close-up of two neatly taped brown cardboard delivery boxes sitting on a warm wooden living room floor next to a potted indoor monstera plant, soft daylight.", vid: "Soft natural window light flickers gently as plant leaves sway slightly beside the stacked delivery boxes. Slow pan camera." },
+      { title: "情緒鋪墊：餐桌上的手寫記帳本與熱咖啡", img: "top-down angled close-up of an open household budget notebook with a pen and a steaming ceramic mug of coffee on a warm oak dining table, cozy evening lamp glow.", vid: "Delicate wisps of steam rise slowly from the ceramic coffee mug beside the open budget notebook in warm evening light. Static macro close-up." },
+      { title: "氛圍過場：牆上掛鐘秒針滴答走動", img: "close-up of a minimalist wooden wall clock in a softly lit cozy living room during twilight, warm amber lamp light contrasting with cool blue evening window tint.", vid: "The thin second hand of the wall clock ticks forward steadily in the quiet room, subtle ambient light shift. Static close-up camera." },
+      { title: "和解細節：廚房流理台清洗新鮮紅草莓", img: "macro close-up of fresh red strawberries being rinsed in a white ceramic colander under gentle running water droplets in a warm sunlit kitchen.", vid: "Crystal water droplets glisten and roll off the bright red strawberries as the colander is gently lifted. Slow motion close-up." },
+      { title: "溫暖收尾：客廳落地窗外的傍晚晚霞", img: "wide shot looking past a cozy living room sofa toward a large window showing a warm golden-pink sunset sky over a quiet neighborhood.", vid: "Warm golden sunset clouds drift slowly outside the window while cozy indoor lamp light illuminates the room. Slow tilt-up camera." }
     ];
 
-    window.onload = () => {
+    document.addEventListener("DOMContentLoaded", () => {
       buildAllData(false);
-    };
+    });
 
     function switchTab(step) {
       for (let i = 1; i <= 4; i++) {
-        document.getElementById(`step${i}`).classList.toggle('hidden', i !== step);
+        document.getElementById(`step${i}`).classList.toggle("hidden", i !== step);
         const btn = document.getElementById(`tabBtn${i}`);
         if (i === step) {
-          btn.classList.add('tab-active');
-          btn.classList.remove('text-slate-400');
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-slate-400");
         } else {
-          btn.classList.remove('tab-active');
-          btn.classList.add('text-slate-400');
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-slate-400");
         }
       }
     }
 
     function setStatus(msg) {
-      document.getElementById('statusBar').textContent = msg;
+      document.getElementById("statusBar").textContent = msg;
     }
 
     function copyText(elementId) {
       const el = document.getElementById(elementId);
       el.select();
       el.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(el.value).then(() => {
-        setStatus('✅ 已複製到剪貼簿！可直接貼入對應免費平台使用');
-      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.value).then(() => {
+          setStatus("✅ 已成功複製到剪貼簿！");
+        }).catch(() => {
+          document.execCommand("copy");
+          setStatus("✅ 已複製到剪貼簿！");
+        });
+      } else {
+        document.execCommand("copy");
+        setStatus("✅ 已複製到剪貼簿！");
+      }
     }
 
     function previewLocalRef(event) {
@@ -377,17 +385,17 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
-        document.getElementById('localRefImg').src = e.target.result;
-        document.getElementById('localRefBox').classList.remove('hidden');
-        setStatus('✅ 已載入本地 3D 角色參考圖');
+        document.getElementById("localRefImg").src = e.target.result;
+        document.getElementById("localRefBox").classList.remove("hidden");
+        setStatus("✅ 已載入本地 3D 角色參考圖");
       };
       reader.readAsDataURL(file);
     }
 
-    function buildAllData(triggerDownload = false) {
-      const targetCount = parseInt(document.getElementById('shotMode').value, 10);
-      const style = document.getElementById('visualStyle').value.trim();
-      const ratio = document.getElementById('aspectRatio').value;
+    function buildAllData(triggerSave = false) {
+      const targetCount = parseInt(document.getElementById("shotMode").value, 10);
+      const style = document.getElementById("visualStyle").value.trim();
+      const ratio = document.getElementById("aspectRatio").value;
       const assembled = [];
 
       if (targetCount === 8) {
@@ -412,11 +420,11 @@
             const cut = aTrackCutaways[(i + k) % aTrackCutaways.length];
             assembled.push({
               id: counter++,
-              track: 'A軌-免費空鏡',
+              track: "A軌-免費空鏡",
               title: cut.title,
-              dialogue: '（環境音效 / 輕柔背景音樂過場）',
-              action: '環境光影與細節物件微幅動態',
-              au: 'N/A（丟入 Vidou / Flyne 無限免費生成）',
+              dialogue: "（環境音效 / 輕柔背景音樂過場）",
+              action: "環境光影與細節物件微幅動態",
+              au: "N/A（丟入 Vidou / Flyne 無限免費生成）",
               fullImgPrompt: `${style}, ${cut.img} ${ratio}.`,
               fullVidPrompt: cut.vid
             });
@@ -440,59 +448,59 @@
       renderScriptCards();
       renderCodeBlocks();
 
-      if (triggerDownload) {
-        downloadSingleStepFile('script');
+      if (triggerSave) {
+        downloadSingleStepFile("script");
       }
     }
 
     function renderScriptCards() {
-      const container = document.getElementById('scriptResultList');
+      const container = document.getElementById("scriptResultList");
       container.innerHTML = state.shots.map(s => `
-        <div class="glass rounded-2xl p-3 space-y-1 border ${s.track.includes('B軌') ? 'border-amber-500/30' : 'border-slate-800'}">
+        <div class="glass rounded-2xl p-3 space-y-1 border ${s.track.includes("B軌") ? "border-amber-500/30" : "border-slate-800"}">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold ${s.track.includes('B軌') ? 'text-amber-300' : 'text-emerald-300'}">#${String(s.id).padStart(2, '0')} ${s.title}</span>
+            <span class="text-xs font-bold ${s.track.includes("B軌") ? "text-amber-300" : "text-emerald-300"}">#${String(s.id).padStart(2, "0")} ${s.title}</span>
             <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">${s.track}</span>
           </div>
           <p class="text-xs text-white">${s.dialogue}</p>
           <p class="text-[11px] text-slate-400 font-mono">🧬 ${s.au}</p>
         </div>
-      `).join('');
+      `).join("");
     }
 
     function renderCodeBlocks() {
-      const flowText = state.shots.map(s => `[Shot ${String(s.id).padStart(2, '0')}] ${s.fullImgPrompt}`).join('\n\n');
-      const bShots = state.shots.filter(s => s.track.includes('B軌'));
-      const aShots = state.shots.filter(s => s.track.includes('A軌'));
+      const flowText = state.shots.map(s => `[Shot ${String(s.id).padStart(2, "0")}] ${s.fullImgPrompt}`).join("\n\n");
+      const bShots = state.shots.filter(s => s.track.includes("B軌"));
+      const aShots = state.shots.filter(s => s.track.includes("A軌"));
 
-      const bText = bShots.map(s => `[Shot ${String(s.id).padStart(2, '0')} - B軌演技] ${s.fullVidPrompt}`).join('\n\n');
+      const bText = bShots.map(s => `[Shot ${String(s.id).padStart(2, "0")} - B軌演技] ${s.fullVidPrompt}`).join("\n\n");
       const aText = aShots.length
-        ? aShots.map(s => `[Shot ${String(s.id).padStart(2, '0')} - A軌空鏡] ${s.fullVidPrompt}`).join('\n\n')
-        : '（目前選擇 8 鏡純演技模式，若需自動生成 A 軌空鏡，請於步驟 1 切換為 24 / 48 / 80 鏡）';
+        ? aShots.map(s => `[Shot ${String(s.id).padStart(2, "0")} - A軌空鏡] ${s.fullVidPrompt}`).join("\n\n")
+        : "（目前選擇 8 鏡純演技模式，若需自動生成 A 軌空鏡，請於步驟 1 切換為 24 / 48 / 80 鏡）";
 
-      document.getElementById('flowCodeBlock').value = flowText;
-      document.getElementById('bTrackCodeBlock').value = bText;
-      document.getElementById('aTrackCodeBlock').value = aText;
+      document.getElementById("flowCodeBlock").value = flowText;
+      document.getElementById("bTrackCodeBlock").value = bText;
+      document.getElementById("aTrackCodeBlock").value = aText;
 
-      document.getElementById('flowCountTag').textContent = `${state.shots.length} 條生圖指令`;
-      document.getElementById('bTrackCountTag').textContent = `${bShots.length} 條核心演技指令`;
-      document.getElementById('aTrackCountTag').textContent = `${aShots.length} 條無限免費空鏡指令`;
+      document.getElementById("flowCountTag").textContent = `${state.shots.length} 條生圖指令`;
+      document.getElementById("bTrackCountTag").textContent = `${bShots.length} 條核心演技指令`;
+      document.getElementById("aTrackCountTag").textContent = `${aShots.length} 條無限免費空鏡指令`;
     }
 
-    function registerAndDownload(filename, content, typeLabel) {
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    function registerFile(filename, content, typeLabel, autoDownload = true) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
 
       const idx = state.files.findIndex(f => f.filename === filename);
-      const item = { filename, url, type: typeLabel };
+      const item = { filename, content, blob, url, type: typeLabel };
       if (idx >= 0) state.files[idx] = item;
       else state.files.push(item);
 
       renderVault();
-      triggerDownload(filename, url);
+      if (autoDownload) triggerDownload(filename, url);
     }
 
     function triggerDownload(filename, url) {
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
@@ -500,71 +508,79 @@
       document.body.removeChild(a);
     }
 
-    function downloadSingleStepFile(stepType) {
+    async function shareOrSaveFile(index) {
+      const item = state.files[index];
+      if (!item) return;
+      const fileObj = new File([item.blob], item.filename, { type: "text/plain" });
+      if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+        try {
+          await navigator.share({
+            files: [fileObj],
+            title: item.filename
+          });
+          setStatus(`✅ 已開啟 iPhone 分享選單：${item.filename}`);
+          return;
+        } catch (err) {
+          console.log("Share cancelled or fallback to download", err);
+        }
+      }
+      triggerDownload(item.filename, item.url);
+      setStatus(`✅ 已觸發下載：${item.filename}`);
+    }
+
+    function downloadSingleStepFile(stepType, autoDownload = true) {
       if (!state.shots.length) buildAllData(false);
-      if (stepType === 'script') {
+      if (stepType === "script") {
         const txt = state.shots.map(s =>
-          `【鏡頭 ${String(s.id).padStart(2, '0')}】(${s.track}) ${s.title}\n台詞/音效：${s.dialogue}\n動作指導：${s.action}\n面部AU：${s.au}\n----------------------------------------`
-        ).join('\n\n');
-        registerAndDownload('01_中文八維表演導演腳本.txt', txt, '導演腳本');
-        setStatus('✅ 已獨立下載：01_中文八維表演導演腳本.txt');
-      } else if (stepType === 'char') {
-        const txt = `【Husband 3D 角色設定】\n${document.getElementById('husbandPrompt').value}\n\n【Wife 3D 角色設定】\n${document.getElementById('wifePrompt').value}`;
-        registerAndDownload('02_3D角色設定與鎖定指令.txt', txt, '角色設定');
-      } else if (stepType === 'flow') {
-        registerAndDownload('03_Google_Flow_批量生圖提示詞.txt', document.getElementById('flowCodeBlock').value, 'Flow生圖');
-        setStatus('✅ 已獨立下載：03_Google_Flow_批量生圖提示詞.txt');
-      } else if (stepType === 'btrack') {
-        registerAndDownload('04A_即夢PixVerse_B軌演技影片指令.txt', document.getElementById('bTrackCodeBlock').value, 'B軌演技');
-        setStatus('✅ 已獨立下載：04A_即夢PixVerse_B軌演技影片指令.txt');
-      } else if (stepType === 'atrack') {
-        registerAndDownload('04B_VidouFlyne_A軌免費空鏡指令.txt', document.getElementById('aTrackCodeBlock').value, 'A軌空鏡');
-        setStatus('✅ 已獨立下載：04B_VidouFlyne_A軌免費空鏡指令.txt');
+          `【鏡頭 ${String(s.id).padStart(2, "0")}】(${s.track}) ${s.title}\n台詞/音效：${s.dialogue}\n動作指導：${s.action}\n面部AU：${s.au}\n----------------------------------------`
+        ).join("\n\n");
+        registerFile("01_中文八維表演導演腳本.txt", txt, "導演腳本", autoDownload);
+        if (autoDownload) setStatus("✅ 已儲存：01_中文八維表演導演腳本.txt");
+      } else if (stepType === "char") {
+        const txt = `【Husband 3D 角色設定】\n${document.getElementById("husbandPrompt").value}\n\n【Wife 3D 角色設定】\n${document.getElementById("wifePrompt").value}`;
+        registerFile("02_3D角色設定與鎖定指令.txt", txt, "角色設定", autoDownload);
+      } else if (stepType === "flow") {
+        registerFile("03_Google_Flow_批量生圖提示詞.txt", document.getElementById("flowCodeBlock").value, "Flow生圖", autoDownload);
+        if (autoDownload) setStatus("✅ 已儲存：03_Google_Flow_批量生圖提示詞.txt");
+      } else if (stepType === "btrack") {
+        registerFile("04A_即夢PixVerse_B軌演技影片指令.txt", document.getElementById("bTrackCodeBlock").value, "B軌演技", autoDownload);
+        if (autoDownload) setStatus("✅ 已儲存：04A_即夢PixVerse_B軌演技影片指令.txt");
+      } else if (stepType === "atrack") {
+        registerFile("04B_VidouFlyne_A軌免費空鏡指令.txt", document.getElementById("aTrackCodeBlock").value, "A軌空鏡", autoDownload);
+        if (autoDownload) setStatus("✅ 已儲存：04B_VidouFlyne_A軌免費空鏡指令.txt");
       }
     }
 
-    async function generateAllPackages() {
+    function generateAllPackages() {
       buildAllData(false);
-      setStatus('⏳ 正在自動生成並依序獨立存檔 5 個分類專案檔案...');
-      downloadSingleStepFile('script');
-      await new Promise(r => setTimeout(r, 600));
-      downloadSingleStepFile('char');
-      await new Promise(r => setTimeout(r, 600));
-      downloadSingleStepFile('flow');
-      await new Promise(r => setTimeout(r, 600));
-      downloadSingleStepFile('btrack');
-      await new Promise(r => setTimeout(r, 600));
-      downloadSingleStepFile('atrack');
-      setStatus('🎉 5 個獨立分類檔案已全數生成並下載至手機！');
+      downloadSingleStepFile("script", false);
+      downloadSingleStepFile("char", false);
+      downloadSingleStepFile("flow", false);
+      downloadSingleStepFile("btrack", false);
+      downloadSingleStepFile("atrack", false);
+
+      document.getElementById("vaultDrawer").classList.remove("hidden");
+      setStatus("🎉 5 個獨立分類檔案已全部生成並展開於下方檔案庫！請點擊個別儲存");
     }
 
     function renderVault() {
-      document.getElementById('fileCountBadge').textContent = `${state.files.length} 個獨立檔案`;
-      const list = document.getElementById('fileVaultList');
-      list.innerHTML = state.files.map(f => `
-        <div class="flex items-center justify-between bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-800">
+      document.getElementById("fileCountBadge").textContent = `${state.files.length} 個獨立檔案`;
+      const list = document.getElementById("fileVaultList");
+      list.innerHTML = state.files.map((f, idx) => `
+        <div class="flex items-center justify-between bg-slate-900/95 px-3 py-2 rounded-xl border border-slate-800">
           <div class="truncate pr-2">
             <span class="text-emerald-400 font-bold">[${f.type}]</span>
             <span class="text-slate-200">${f.filename}</span>
           </div>
-          <button onclick="triggerDownload('${f.filename}', '${f.url}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400 font-medium">
-            ⬇️ 下載
+          <button type="button" onclick="shareOrSaveFile(${idx})" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 font-bold active:scale-95">
+            📤 存入手機
           </button>
         </div>
-      `).join('');
+      `).join("");
     }
 
     function toggleVaultDrawer() {
-      document.getElementById('vaultDrawer').classList.toggle('hidden');
-    }
-
-    async function downloadAllSequential() {
-      if (!state.files.length) return generateAllPackages();
-      for (let i = 0; i < state.files.length; i++) {
-        triggerDownload(state.files[i].filename, state.files[i].url);
-        await new Promise(r => setTimeout(r, 650));
-      }
-      setStatus('✅ 已依序完成所有獨立檔案下載！');
+      document.getElementById("vaultDrawer").classList.toggle("hidden");
     }
   </script>
 </body>
